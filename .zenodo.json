@@ -23,7 +23,7 @@
     "formal verification",
     "Lean 4"
   ],
-  "description": "<p>This preprint determines the exterior sign threshold of the mixed Gauss–Bonnet and Chern–Pontryagin invariant on Kerr and Kerr–Newman. It proves sharp near-onset coupling laws in the axisymmetric sector.</p><p>Version 3 gives the charged coefficient with two-sided error bounds. A uniform estimate through the Reissner–Nordström endpoint recovers Hod’s leading coefficient in the fractional charge excess. It also explains the different scaling for spin excess. The geometric criteria, real analyticity of the critical spin in signed charge below the endpoint and an exterior sign threshold for a mixed Maxwell invariant are verified in Lean 4. The coupling estimates are analytical proofs. The Supplemental Material includes the full charged argument.</p><p>Companion software and computational checks: doi:10.5281/zenodo.25134593. The acknowledgments describe the use of AI systems.</p>",
+  "description": "<p>This preprint determines the exterior sign threshold of the mixed Gauss–Bonnet and Chern–Pontryagin invariant on Kerr and Kerr–Newman. It proves sharp near-onset coupling laws in the axisymmetric sector.</p><p>Version 3 gives the charged coefficient with two-sided error bounds. A uniform estimate through the Reissner–Nordström endpoint recovers Hod’s leading coefficient in the fractional charge excess. It also explains the different scaling for spin excess. The geometric criteria, real analyticity of the critical spin in signed charge below the endpoint and an exterior sign threshold for a mixed Maxwell invariant are verified in Lean 4. The coupling estimates are analytical proofs. The Supplemental Material includes the full charged argument.</p><p>Version 3.1 makes minor corrections: it states the constant in the appendix proof of the sharp coupling with the horizon value at threshold, defines the localised function before it is used, requires a positive shift in the Gronwall argument of the Supplemental Material, fixes the date and cites the public Lean snapshot tag v0.5.0-research.74a325d.</p><p>Companion software and computational checks: doi:10.5281/zenodo.25134593.</p><p>AI-assistance disclosure: large language models (Anthropic Claude, OpenAI Codex and ChatGPT, and Google Gemini) assisted substantially with the analysis, prose proofs, Lean formalisation, numerical and symbolic checks, literature review and drafting, under the author's direction. The author is responsible for the choice of problems, the definitions, the statements of the results and their interpretation. The acknowledgments of the paper give details.</p>",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25134593",
@@ -32,5 +32,5 @@
       "resource_type": "software"
     }
   ],
-  "version": "3"
+  "version": "v3.1"
 }

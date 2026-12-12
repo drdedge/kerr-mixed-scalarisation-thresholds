@@ -11,6 +11,11 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \makeatletter
 \renewcommand{\p@subsection}{}
+% BibTeX control entry with the jnrlst bit set explicitly (author="48" instead of revtex's "08").
+% apsrev4-2.bst otherwise warns "jnrlst (dependency: not reversed) set 1" and sets the same bit,
+% so the formatted bibliography is unchanged.
+\def\@bibdataout@aps{\immediate\write\@bibdataout{@CONTROL{apsrev42Control,author="48",editor="1",pages="0",title="0",year="1"}}%
+ \if@filesw\immediate\write\@auxout{\string\citation{apsrev42Control}}\fi}
 \makeatother
 
 \newtheorem{lemma}{Lemma}
@@ -48,7 +53,7 @@ Chern--Pontryagin couplings on Kerr and Kerr--Newman black holes}
 \author{David S. Edgeley}
 \affiliation{Independent Researcher}
 
-\date{\today}
+\date{12 December 2026}
 
 \begin{abstract}
 Section~\ref{Ssec:sharp} gives a complete proof of Theorem~3 of the main text (sharp
@@ -1019,10 +1024,10 @@ the support away from the horizon and from infinity for finite Boyer--Lindquist 
 By Lemma~\ref{Slem:axis} and the uniform support bound, $u_{\rm cl}\in C(\mathbb{R};D(T_\eta))\cap
 C^{1}(\mathbb{R};\Qf)\cap C^{2}(\mathbb{R};\Lw)$ (all norms involved are dominated by $C^{2}$ norms on
 $[R_1,R_2]\times S^{2}$) and $u_{\rm cl}''+T_\eta u_{\rm cl}=0$. The same holds for $u$, since
-$C_c^\infty(\Omega)\subset D(T_\eta)$. Let $z=u-u_{\rm cl}$ and fix $c$ with $T_\eta+c\ge1$. Then
+$C_c^\infty(\Omega)\subset D(T_\eta)$. Let $z=u-u_{\rm cl}$ and fix $c>0$ with $T_\eta+c\ge1$ (possible since $T_\eta$ is bounded below). Then
 $\mathcal{N}(t)=\|z'(t)\|^{2}+\|(T_\eta+c)^{1/2}z(t)\|^{2}$ satisfies $\mathcal{N}(0)=0$ and
 $\mathcal{N}'=2\,\mathrm{Re}\langle z''+(T_\eta+c)z,z'\rangle=2c\,\mathrm{Re}\langle z,z'\rangle
-\le c\,\mathcal{N}$, because $\|z\|^{2}\le\|(T_\eta+c)^{1/2}z\|^{2}$. Gronwall's inequality (in both
+\le c\,\mathcal{N}$, because $c>0$, $2\,\mathrm{Re}\langle z,z'\rangle\le\|z\|^{2}+\|z'\|^{2}$ and $\|z\|^{2}\le\|(T_\eta+c)^{1/2}z\|^{2}$. Gronwall's inequality (in both
 time directions) gives $\mathcal{N}\equiv0$.
 \end{proof}
 
