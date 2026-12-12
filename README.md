@@ -2,6 +2,12 @@
 
 **Author:** David S. Edgeley, Independent Researcher
 
+**Version 2** (2026-12-12; changes since version 1, [doi:10.5281/zenodo.25122908](https://doi.org/10.5281/zenodo.25122908)): Proposition 6
+(Kerr–Newman onset location and monotonicity) is now verified in Lean (rows 47–49); the description of Hod's results is made more precise (his inverse-square
+law and WKB coefficient; the horizon-pole value of 𝒢 vanishes at both a/M = 1/2 and a/M = 1); the extremal-Kerr
+β = 0 exception is repeated in the abstract and Discussion; one reference added (Hod, JHEP 09 (2023) 140);
+`check_paper_C.py` now has 79 checks; three wording corrections in the Supplemental Material.
+
 ## Summary
 
 For a scalar field coupled to the Gauss–Bonnet density 𝒢 and the Chern–Pontryagin density 𝒫 through the
@@ -11,8 +17,8 @@ is negative somewhere outside the horizon if and only if the spin ratio χ = a/M
 threshold χ_c(β), given in closed form and by a cubic. The paper also gives the later shape transitions of
 the negative region and, on paper, the sharp near-threshold critical coupling and the associated spectral
 statements for the axisymmetric sector. On Kerr–Newman, it proves the exact criterion for every β and every
-charge. The threshold statements for Kerr and Kerr–Newman, and a Wald-entropy computation, are
-machine-checked in Lean 4; the remaining statements are proved on paper, checked in exact arithmetic with
+charge, and locates the onset and its monotonicity in the charge (Proposition 6). The threshold statements for
+Kerr and Kerr–Newman, Proposition 6 and a Wald-entropy computation are machine-checked in Lean 4; the remaining statements are proved on paper, checked in exact arithmetic with
 SymPy, or supported numerically. Each claim below is tagged with its evidence level.
 
 ## Files in this record
@@ -22,10 +28,10 @@ SymPy, or supported numerically. Each claim below is tagged with its evidence le
 | `src/paper_C.pdf` | The paper. |
 | `src/supplement_C.pdf` | Supplemental Material: full proofs of Theorem 3 (S1), Theorem 4 (S2) and Proposition 6 (S3), and what remains open (S4). |
 | `src/paper_C.tex`, `src/supplement_C.tex`, `src/references.bib` | LaTeX sources and bibliography. Compile with `pdflatex paper_C; bibtex paper_C; pdflatex paper_C; pdflatex paper_C` (class `revtex4-2`), and likewise for `supplement_C`. |
-| `src/check_paper_C.py` | Exact and 40-digit spot-check of the displayed formulas, table entries and constants of the paper (72 checks). |
+| `src/check_paper_C.py` | Exact and 40-digit spot-check of the displayed formulas, table entries and constants of the paper (79 checks). |
 
 The software record that holds the Lean library and the other scripts is the companion record
-[doi:10.5281/zenodo.25122818](https://doi.org/10.5281/zenodo.25122818) (GitHub `drdedge/pseudo-riemannian-lean`, release `v0.5.0-research.8c1eb6b`). All Lean file paths and script paths below are relative to the
+[doi:10.5281/zenodo.25128119](https://doi.org/10.5281/zenodo.25128119) (GitHub `drdedge/pseudo-riemannian-lean`, release `v0.5.0-research.0926c31`). All Lean file paths and script paths below are relative to the
 root of that archive.
 
 ## Evidence levels
@@ -92,7 +98,7 @@ and monotonicity.
 | 28 | Thm 3(ii): lim δ² η_c = C(β), with the stated rates | P (proof: appendix of the paper and Supplemental Material S1) and N | none | `chk` (Taylor coefficients, closed form and oscillator form of C) |
 | 29 | Closed form of C(β) equals the oscillator form; C depends on α_c only | S | none | `chk` |
 | 30 | C(0) = 0.2050494, C(0.3) = 0.1902616, C(1) = 0.1060754, C(3) = 0.0215204 | S (mpmath) | none | `chk` |
-| 31 | Hod's constant π(3+2√3)/96 = 0.2115372 lies 3.2 % above C(0) | S (unit conversion) | none | `chk` |
+| 31 | Hod's WKB coefficient π(3+2√3)/96 = 0.2115372 lies 3.2 % above C(0) | S (unit conversion) | none | `chk` |
 | 32 | Table I: η_c at δ = 10⁻¹ … 10⁻⁴ from finite elements | N | none | `chk` checks the 10⁻⁴ rows against C + C₁δ. The finite-element solver and the data are in the software record under `research/experiments/A22_critical_coupling/`. |
 | 33 | Thm 4(a): σ_ess ⊂ [0, ∞); negative spectrum iff η > η_c; finitely many eigenvalues | P (Supplemental Material S2, modulo Weyl, Rellich and min–max) | none | none |
 | 34 | Thm 4(b): growing mode; purely imaginary unstable frequencies; generic-data growth ‖u(t)‖ ≥ c e^{kt}; k → 0 as η ↓ η_c | P (Supplemental Material S2, modulo elliptic regularity) | none | none |
@@ -113,10 +119,10 @@ and monotonicity.
 | 44 | q_RN = √(18 + 2√6)/5 | S and L | `rn_gaussBonnet_add_pontryagin_exterior_neg_iff` as in row 40 | `chk` |
 | 45 | Small-q slope (3 − √3)/6 at β = 0 | S | none | `chk`, `E08` (S7b) |
 | 46 | Large-β law c(q) | S and N | none | `chk`, `E08` (S4f, N6a) |
-| 47 | Prop 6(a): at onset the negative set first appears at the horizon pole | P (Supplemental Material S3) and N | none | `E08` (N3) |
-| 48 | Prop 6(b): the interval in χ; χ_c² < (1 − q²)/2 | P (Supplemental Material S3) and N | none | `E08` (N4c, N4e) |
-| 49 | Prop 6(c): χ_c strictly decreasing in q; ∂_q χ_c(0) = 0; χ_c → 0 at q_RN | P (Supplemental Material S3) and N | none | `chk` (grid of 59 points, four values of β), `E08` (N4a) |
-| 50 | Table II (25 entries) and agreement with the Zhang–Jiang point (0.41748 at q = 0.58263) | N (roots of the exact criterion) | none | `chk` (all 25 entries to 6 decimals), `E08` |
+| 47 | Prop 6(a): at threshold the only zeros of Σ⁶(𝒢 + β𝒫) on the closed exterior are the horizon poles with zero pole value, only the pole with sign(a cos θ) = sign β if βa ≠ 0; the smaller pole value vanishes at χ_c(q; β). Stated for the polynomial: the continuous extension of 𝒢 + β𝒫 to the horizon and axis is not formalised | L (polynomial form); also P (Supplemental Material S3) and N | `knMixedPoly_eq_zero_iff_of_horizon_poles`, `knMixedPoly_eq_zero_imp_horizon_pole` in `PseudoRiemannian/Solutions/KerrNewmanThresholdConverse.lean`; `knCriticalSpin_poleH_min_eq_zero` in `PseudoRiemannian/Solutions/KerrNewmanThresholdMonotone.lean` | `E08` (N3) |
+| 48 | Prop 6(b): negativity iff χ ∈ (χ_c(q; β), √(1 − q²)]; χ_c² < (1 − q²)/2 | L; also P (Supplemental Material S3) and N | `kn_gaussBonnet_add_pontryagin_exterior_neg_iff_criticalSpin_lt_abs`, `knCriticalSpin_sq_lt` in `PseudoRiemannian/Solutions/KerrNewmanThresholdMonotone.lean` | `E08` (N4c, N4e) |
+| 49 | Prop 6(c): χ_c(0; β) = χ_c(β); χ_c strictly decreasing in q on [0, q_RN); ∂_q χ_c(0) = 0; χ_c → 0 as q ↑ q_RN | L; also P (Supplemental Material S3) and N | `knCriticalSpin_charge_zero`, `knCriticalSpin_strictAntiOn`, `hasDerivAt_knCriticalSpin_zero`, `tendsto_knCriticalSpin_rnThreshold` in `PseudoRiemannian/Solutions/KerrNewmanThresholdMonotone.lean` | `chk` (grid of 59 points, four values of β), `E08` (N4a) |
+| 50 | Table II (25 entries) and agreement with the Zhang–Jiang point (0.41748 at q = 0.58263) | N (roots of the exact criterion) | none | `research/verification/C_kn_table.py` (generates the table), `chk` (all 25 entries to 6 decimals), `E08` |
 
 ### VI. Wald entropy (Discussion)
 
@@ -126,7 +132,7 @@ and monotonicity.
 | 52 | The 𝒫 density on the horizon is nonzero off the equator for a ≠ 0 | L | `waldContraction_pontryagin_kerrHorizonFrameR_ne_zero` in `PseudoRiemannian/Thermo/KerrWaldEntropy.lean` | `WALD` |
 | 53 | The 𝒢 contribution is 64π² λ_G f(Φ_H); total entropy | L | `kerr_waldEntropy_gaussBonnet`, `kerr_waldEntropy` in `PseudoRiemannian/Thermo/KerrWaldEntropy.lean` | `WALD` |
 
-Counts: 53 rows. Level L: rows 1–7, 10–18, 20, 23, 36–41, 44 and 51–53 (some with an S cross-check); all
+Counts: 53 rows. Level L: rows 1–7, 10–18, 20, 23, 36–41, 44, 47–49 and 51–53 (some with an S cross-check); all
 other rows are S, N or P as marked. Every Lean declaration listed above was found in the archive at the
 path given.
 
@@ -158,13 +164,13 @@ python research/verification/HIJ_H_wald_entropy.py
 ```
 
 Each prints a pass/fail summary. Under SymPy 1.14 the scripts `A01`, `E07`, `E08` and `Z` report 15/15, 30/30,
-41/41 and all checks passed; `chk` reports 72/72. If SymPy is installed in the user site-packages,
+41/41 and all checks passed; `chk` reports 79/79. If SymPy is installed in the user site-packages,
 do not use `python -I`.
 
 **Paper formulas.** In this record, `cd src` and run `python check_paper_C.py`. It checks the displayed
-formulas, the constants C(β), the Kerr–Newman boundary and the tables, and prints `72/72 PASS`.
+formulas, the constants C(β), the Kerr–Newman boundary and the tables, and prints `79/79 PASS`.
 
-**Companion software record:** [doi:10.5281/zenodo.25122818](https://doi.org/10.5281/zenodo.25122818)
+**Companion software record:** [doi:10.5281/zenodo.25128119](https://doi.org/10.5281/zenodo.25128119)
 
 ## Trust base
 
@@ -175,8 +181,9 @@ The Lean statements are about the library's definitions: the Boyer–Lindquist K
 in the chart {Σ > 0, Δ > 0, sin θ ≠ 0}, the coordinate Gauss–Bonnet density, and 𝒫 as the Carter-frame
 contraction with ε₀₁₂₃ = +1. The paper states that the identification of this 𝒫 with the coordinate
 contraction is not itself a Lean theorem (row 8). Statements on the horizon and the axis are made through
-polynomials defined on the closed exterior. Theorems 3 and 4, and Proposition 6 beyond the parts marked L,
-are not formalised. See Sec. VI of the paper.
+polynomials defined on the closed exterior. Theorems 3 and 4 are not formalised.
+Proposition 6 is formalised, with part (a) stated for the polynomial Σ⁶(𝒢 + β𝒫); the continuous extension of
+𝒢 + β𝒫 to the horizon and the axis is not formalised. See Sec. VI of the paper.
 
 ## Use of AI systems
 

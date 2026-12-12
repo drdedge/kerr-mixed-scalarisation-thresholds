@@ -55,8 +55,13 @@ Section~\ref{Ssec:sharp} gives a complete proof of Theorem~3 of the main text (s
 near-threshold coupling). Section~\ref{Ssec:spectral} proves Theorem~4, gives short arguments for
 the classical-solution and axis statements of Sec.~IV~D, and shows that for $\eta<\etac$ the
 evolution extends to a unitary group on the finite-energy space. Section~\ref{Ssec:kn} proves
-Proposition~6 (Kerr--Newman onset and monotonicity) and labels each part.
+Proposition~6 (Kerr--Newman onset and monotonicity) and labels each part; Proposition~6 is also
+formalised in Lean, parts~(b) and~(c) by a different route.
 Section~\ref{Ssec:gaps} lists what remains open.
+
+\noindent\emph{Version~2} (2026-12-12).
+Changes since version~1: Proposition~6 is now verified in Lean (status line, status table and a paragraph on the Lean
+proof in Sec.~S3); three wording corrections in Sec.~S3.
 \end{abstract}
 
 \maketitle
@@ -66,7 +71,8 @@ Section~\ref{Ssec:gaps} lists what remains open.
 
 \paragraph*{Evidence labels.} \emph{Proved}: the argument is complete here. It uses only
 elementary analysis and the Lean-verified Theorems~1 and~5 of the main text, where these are
-named. \emph{Proved modulo standard results}: the argument is complete except for textbook
+named. \emph{Lean}: also formalised in the Lean library of the main text (Table~III there).
+\emph{Proved modulo standard results}: the argument is complete except for textbook
 theorems, each of which is named (Sec.~\ref{Ssec:standard}). \emph{Verified numerically}: no
 proof is given. \emph{Not proved}: neither.
 
@@ -1106,8 +1112,10 @@ That is, charge lowers the critical spin for every $\beta$.
 \end{minipage}
 \end{center}
 
-\noindent\emph{Status: proved} (all parts; (b) and (a) use the Lean-verified Theorems~1 and~5 of
-the main text). See the table in Sec.~\ref{Ssec:knstatus}. In this section $\alpha_q$ denotes the
+\noindent\emph{Status: proved on paper and formalised in Lean} (all parts; (a) for the polynomial
+$\Sigma^{6}(\GB+\beta\Pont)$). The paper proof below uses the Lean-verified Theorems~1 and~5 of the
+main text; the Lean proof of (b) and (c) takes a different route (Sec.~\ref{Ssec:knstatus}). See the table in
+Sec.~\ref{Ssec:knstatus}. In this section $\alpha_q$ denotes the
 zero of $h_+$ at fixed $q$ (Sec.~\ref{Ssec:knb}), so $\chic(q;\beta)=\varrho\sin\alpha_q$; at $q=0$,
 $\alpha_0$ is the Kerr angle $\alpha_c$ of Sec.~\ref{Ssec:sharp}.
 
@@ -1231,8 +1239,11 @@ south pole, where $h=h_-=h_++24\beta AB$. Since $A\ge B=\chi(2\rp-1)>0$, this is
 $\beta>0$.
 \end{proof}
 
-The non-strict statement $h\ge h_+$ is the converse half of Theorem~5 of the main text (Lean).
-The strict form is used for part~(a).
+Lean contains the zero-level form of this lemma: if $h_\pm\ge0$ then $h\ge0$ on $\Ext$ (the
+converse half of Theorem~5), and $h=0$ only at a horizon pole, at the pole with
+$\mathrm{sign}\,y=\mathrm{sign}\,\beta$ if $\beta\chi\ne0$
+(\texttt{knMixedPoly\_eq\_zero\_imp\_horizon\_pole}). The inequality $h\ge h_+$ for $h_+>0$ is
+proved here on paper only. Part~(a) uses the case $h_+=0$.
 
 \subsection{Proof of part (b) (proved)}
 \label{Ssec:knb}
@@ -1319,7 +1330,7 @@ For every $\beta$, $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$.
 \begin{proof}
 Take $\beta\ge0$. The identities of Sec.~\ref{Ssec:knsetting} hold for every $q\in[0,1)$. So do the following
 parts of the proof of (b): the existence of $\alpha^*$, the strict decrease of $h_+$ on
-$[0,\alpha^*]$, and the second and third cases of ``Above $\alpha^*$'. (The claims there that
+$[0,\alpha^*]$, and the second and third cases of ``Above $\alpha_q$''. (The claims there that
 $h_+(0)>0$ and that $h_+$ has a zero $\alpha_q$ are not used here; they fail at $q_{\rm RN}$.)
 In particular these hold at $q=q_{\rm RN}$, where
 $\varrho_{\rm RN}:=\sqrt{1-q_{\rm RN}^{2}}=1/(1+\sqrt6)>0$. There Eq.~\eqref{Seq:h0} gives
@@ -1346,16 +1357,47 @@ Together with Eq.~\eqref{Seq:dchic} this proves part~(c). \hfill$\square$
 Statement & Status\\
 \hline
 Polar form, pole identity, Eqs.~\eqref{Seq:hpm}--\eqref{Seq:dqh} & proved (algebra; also checked numerically)\\
-Phase bound, strict converse (Lemmas~\ref{Slem:phase}, \ref{Slem:strict}) & proved; non-strict converse is Lean (Theorem~5)\\
-(a) only zero at threshold is the onset pole(s) & proved\\
-(b) interval $(\chic,\varrho]$, persistence to extremality, $\chic^{2}<(1-q^{2})/2$ & proved (uses Theorem~5)\\
-(c) $\chic(0;\beta)=\chic(\beta)$, strict decrease on $[0,q_{\rm RN})$, $\partial_q\chic(0;\beta)=0$ & proved\\
-(c) $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$ (Lemma~\ref{Slem:endpoint}) & proved\\
+Phase bound, strict converse (Lemmas~\ref{Slem:phase}, \ref{Slem:strict}) & proved; the case $h\ge0$ with zeros only at the poles is Lean\\
+(a) only zero at threshold is the onset pole(s) & proved; Lean (polynomial form, including the vanishing of $\min(h_+,h_-)$ at $\chic$)\\
+(b) interval $(\chic,\varrho]$, persistence to extremality, $\chic^{2}<(1-q^{2})/2$ & proved (uses Theorem~5); Lean\\
+(c) $\chic(0;\beta)=\chic(\beta)$, strict decrease on $[0,q_{\rm RN})$, $\partial_q\chic(0;\beta)=0$ & proved; Lean\\
+(c) $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$ (Lemma~\ref{Slem:endpoint}) & proved; Lean\\
 $\partial_qh_+<0$ & proved where $\Psi_++\gamma\le\pi/2$ (incl.\ threshold surface); false in general\\
 \hline
 \end{tabular}
 \end{center}
 Independent numerical checks of all parts are listed after Proposition~6 in the main text.
+
+\paragraph*{The Lean proof.} The Lean proof of parts~(b) and~(c) of Proposition~6 (main text,
+Table~III) starts from Theorem~5 and then uses neither the implicit-function theorem nor the phase
+function $\Psi$; the Lean proof of part~(a) is the strict form of the phase argument of
+Lemma~\ref{Slem:strict}. Write
+$\phi(A,B)=A^{2}-B^{2}-2\beta AB$, so that $h_+=6\phi-q^{4}$. The proof of (b) and (c) rests on
+the identity
+\begin{equation}
+A^{2}\phi(A',B')-A'^{2}\phi(A,B)=(A'B-AB')(A'B+AB')+2\beta AA'(A'B-AB'),
+\label{Seq:leanmono}
+\end{equation}
+applied along the horizon, where $A=\rp^{2}-\rp-\chi^{2}$ (equal to $\rp-q^{2}-2\chi^{2}$ there):
+once at fixed spin, to compare charges, and once at fixed charge, to compare spins. This identity
+gives the interval structure of part~(b) and the strict decrease in part~(c). In Lean,
+$\chic(q;\beta)$ is defined as the supremum of the spins $\chi\in[0,\varrho]$ with no negative
+point outside the horizon; by Theorem~5 and the vanishing of $\min(h_+,h_-)$ there it is a root of
+the criterion with equality. Strict decrease in $q$ follows from three facts: the supremum is
+attained, the charge step is strict, and the pole values are continuous in $\chi$. The derivative
+$\partial_q\chic(0;\beta)=0$ follows from a two-sided bound
+$\chic(0;\beta)-Cq^{2}\le\chic(q;\beta)\le\chic(0;\beta)$ for small $q$ (in Lean, a two-sided
+derivative in $Q$ at $Q=0$, equivalent to the one-sided statement because $\chic$ is even in $Q$),
+and the limit $\chic\to0$ as $q\uparrow q_{\rm RN}$ from an explicit upper bound on $\chic^{2}$.
+What Lean does not contain: the continuous extension of $\GB+\beta\Pont$ itself to the horizon and
+the axis, so (a) is stated for the polynomial $\Sigma^{6}(\GB+\beta\Pont)$; strict positivity of
+$\min(h_+,h_-)$ for $\chi<\chic$ (uniqueness of the root; proved on paper in
+Sec.~\ref{Ssec:knb}); continuity and differentiability of $q\mapsto\chic(q;\beta)$ for $q>0$,
+including the $C^{1}$ regularity on $[0,q_{\rm RN})$ and the implicit-function formula,
+Eq.~\eqref{Seq:dchic}, which remain paper proofs; and the small-charge coefficient
+$(3-\sqrt3)/6$ of the main text, which is a SymPy result. Proposition~6 claims none of these beyond
+the first; the Lean entry in the status table for part~(c) refers to the statements of the
+proposition, not to Eq.~\eqref{Seq:dchic}.
 
 %=====================================================================================
 \section{What remains open}

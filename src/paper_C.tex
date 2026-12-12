@@ -28,7 +28,7 @@
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 \newcommand{\repourl}{\url{https://github.com/drdedge/pseudo-riemannian-lean}}
 % Zenodo software DOI: one-line change at deposit.
-\newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25122818}{10.5281/zenodo.25122818}}
+\newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25128119}{10.5281/zenodo.25128119}}
 
 \begin{document}
 
@@ -49,13 +49,26 @@ $|a|/M>\chic(\beta)=\sin(\pi/6-\arctan|\beta|/3)$, or equivalently $|a|/M>1/2$ o
 $(1+\beta^{2})\chi^{2}(3-4\chi^{2})^{2}>1$ with $\chi=|a|/M$. We also locate the first
 negative region and give the later transitions of its shape in closed form. In the axisymmetric
 sector we prove that the critical coupling obeys $(\chi-\chic)^{2}\etac/M^{2}\to C(\beta)$ and
-give $C(\beta)$ in closed form, with $C(0)=0.2050494$. At $\beta=0$ this sharpens an earlier
-approximate analytic constant, $\pi(3+2\sqrt3)/96\approx0.2115$, which is accurate to $3.2\%$. On Kerr--Newman we
-prove that negativity outside the horizon is decided exactly by the sign of $\GB+\beta\Pont$ at
-the horizon poles, for every $\beta$, and we write the threshold surface in closed form. The
-threshold statements on Kerr and Kerr--Newman, and the closed forms of the invariants, are
+give $C(\beta)$ in closed form, with $C(0)=0.2050494$. For pure Gauss--Bonnet coupling ($\beta=0$)
+this is the limiting coefficient of Hod's inverse-square law; his WKB coefficient,
+$\pi(3+2\sqrt3)/96\simeq0.2115$ in our normalisation, lies $3.2\%$ above it. On Kerr--Newman we prove that, except
+for extremal Kerr at $\beta=0$, negativity outside the horizon is decided exactly by the sign of
+$\GB+\beta\Pont$ at the horizon poles, for every $\beta$, and we write the threshold surface in
+closed form. The
+threshold statements on Kerr and Kerr--Newman, the location of the Kerr--Newman onset and the
+monotonicity of the critical spin in the charge, and the closed forms of the invariants, are
 machine-checked in Lean~4 with Mathlib; the asymptotic constant is proved analytically (full
 proof in the Supplemental Material) and confirmed numerically to a few parts in $10^{9}$.
+
+\noindent\emph{Version~2} (2026-12-12).
+Changes since version~1 (doi:10.5281/zenodo.25122908): Proposition~6, the
+Kerr--Newman onset location and the monotonicity of the critical spin in the charge, is now
+verified in Lean, with the new names in Table~III and the status table of the
+Supplemental Material updated; the description of Hod's results is made more precise (his
+inverse-square law and WKB coefficient, the polar approximation, and the horizon-pole value of
+$\GB$, which vanishes at both $a/M=1/2$ and $a/M=1$); the extremal-Kerr exception of
+Theorem~5 is repeated in the abstract and the Discussion; a reference on the Maxwell invariant (Hod, JHEP 09 (2023) 140) is added; and
+three wording corrections are made in the Supplemental Material.
 \end{abstract}
 
 \maketitle
@@ -69,14 +82,16 @@ linearly unstable and lead to scalarised solutions~\cite{DonevaYazadjiev2018,Sil
 black holes exist for a wide class of such couplings~\cite{AntoniouBakopoulosKanti2018}.
 If the coupling has the sign for which a Schwarzschild black hole is stable, an instability can
 still appear at high spin, because the Gauss--Bonnet density $\GB$ becomes negative close to a
-rapidly rotating horizon~\cite{Dima2020,Herdeiro2021PRL,Berti2021PRL}. Hod showed that in the
-large-$l$ limit, where the modes localise at the poles, this ``spin-induced'' regime begins at
-$a/M=1/2$~\cite{Hod2020}. He later obtained the near-critical law for the critical coupling,
-with an approximate analytic constant, by a WKB analysis~\cite{Hod2022PRD105_024074}. In
-closed form, he showed that $\GB$ has no local extremum inside the Kerr exterior, that its value
-at the horizon poles is negative exactly when $a/M>1/2$, and that its minimum leaves the poles
-for $a/M\gtrsim0.7818$~\cite{Hod2022Nontrivial}. In the large-mass regime this produces scalar
-rings away from the equator~\cite{Hod2024Rings}. The Kerr--Newman
+rapidly rotating horizon~\cite{Dima2020,Herdeiro2021PRL,Berti2021PRL}. Using a
+large-$l$ polar approximation for axisymmetric modes, Hod found that this ``spin-induced'' regime
+begins at $a/M=1/2$~\cite{Hod2020}. He later derived the near-critical inverse-square law for the
+critical coupling and its WKB coefficient~\cite{Hod2022PRD105_024074}. In closed form, he showed
+that $\GB$ has no local extremum in the interior of the $(r,\cos^{2}\theta)$ domain, that its
+value at the horizon poles is negative for $1/2<a/M<1$ and zero at both endpoints
+(Eq.~(40) of Ref.~\cite{Hod2022Nontrivial}), and that its minimum leaves the poles for
+$a/M\gtrsim0.7818$~\cite{Hod2022Nontrivial}. For a massive scalar with negative coupling, in the
+large-$M\mu$, near-critical regime, he showed that this produces a pair of thin scalar rings away
+from the equator~\cite{Hod2024Rings}. The Kerr--Newman
 generalisation at the level of the Gauss--Bonnet coupling alone is due to Zhang and
 Jiang~\cite{ZhangJiang2023} and Herdeiro, Pombo and Radu~\cite{Herdeiro2021Universe}.
 
@@ -108,8 +123,9 @@ its closed form $48M^{2}/(r+ia\cos\theta)^{6}$ (up to orientation), whose phase 
 recover $a\cos\theta/r$~\cite{AbdelqaderLake2015};
 \item the threshold $\chi>1/2$ at $\beta=0$~\cite{Hod2020,Hod2022Nontrivial};
 \item the numerical value $0.26$ at $\beta=1$~\cite{ZouMyung2021};
-\item the inverse-square law for the critical coupling at $\beta=0$, obtained by Hod with an
-approximate analytic constant that is accurate to about $3\%$~\cite{Hod2022PRD105_024074};
+\item the inverse-square law for the critical coupling at $\beta=0$, derived by Hod together with
+its WKB coefficient~\cite{Hod2022PRD105_024074}; Theorem~\ref{thm:sharp} reproduces the law, and
+its limit $C(0)$ is compared with the WKB coefficient in Sec.~\ref{sec:sharp};
 \item the $\beta=0$ Kerr--Newman horizon-pole onset curve~\cite{ZhangJiang2023,Herdeiro2021Universe}
 and its Reissner--Nordstr\"om endpoint~\cite{Herdeiro2021Universe,Hod2023RN}.
 \end{itemize}
@@ -119,17 +135,20 @@ and its Reissner--Nordstr\"om endpoint~\cite{Herdeiro2021Universe,Hod2023RN}.
 \item the closed form $\chic(\beta)$ for $\beta\neq0$, its polynomial form, the hemisphere in
 which the negative region first appears, and the transition values
 $\sin(\pi/6+\gamma/3)$ and $\cos(\gamma/3)$ (Theorem~\ref{thm:kerr}, Proposition~\ref{prop:transitions});
-\item the exact constant $C(\beta)$ in $(\chi-\chic)^{2}\etac\to C(\beta)$, with a proof
-(Theorem~\ref{thm:sharp}). At $\beta=0$ this is a sharpening, with proof, of Hod's estimate. For
+\item the exact constant $C(\beta)$ in $(\chi-\chic)^{2}\etac/M^{2}\to C(\beta)$ for the full
+axisymmetric problem, with a proof (Theorem~\ref{thm:sharp}). At $\beta=0$ this determines the
+limiting coefficient in Hod's inverse-square law~\cite{Hod2022PRD105_024074}. For
 $\beta\neq0$ we found no earlier result;
-\item on Kerr--Newman, for every $\beta$ (including $\beta=0$), the proof that the sign of
-$\GB+\beta\Pont$ at the horizon poles decides whether it is negative anywhere outside the
-horizon; for $\beta\neq0$, the threshold surface and its asymptotics (Theorem~\ref{thm:kn}).
+\item on Kerr--Newman, for every $\beta$ (including $\beta=0$) and with the single exception of
+extremal Kerr at $\beta=0$, the proof that the sign of $\GB+\beta\Pont$ at the horizon poles
+decides whether it is negative anywhere outside the horizon; for $\beta\neq0$, the threshold surface and its asymptotics (Theorem~\ref{thm:kn}).
 \end{itemize}
 
 \emph{Formal verification.} Theorem~\ref{thm:kerr}, the closed forms of $\GB+\beta\Pont$ on Kerr
 and Kerr--Newman, and the exact Kerr--Newman criterion of Theorem~\ref{thm:kn} are checked in
-Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib2020} (Sec.~\ref{sec:formal}). We found no earlier
+Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib2020} (Sec.~\ref{sec:formal}), and so are the onset location
+and the monotonicity in the charge of the Kerr--Newman critical spin
+(Proposition~\ref{prop:knmono}). We found no earlier
 formalisation of these statements; this is a statement about our searches, not a priority claim.
 The asymptotic results of Sec.~\ref{sec:sharp} and parts of Sec.~\ref{sec:kn} are proved on paper
 only, and we say so where they appear.
@@ -330,11 +349,14 @@ the negative set outside the horizon is:
 \end{itemize}
 For $\chi>\chi^{(3)}$ the north region no longer contains the horizon pole. Its trace on the
 horizon changes from a disc to an annulus, and a bounded positive pocket sits on the pole. The
-south region never acquires an annular trace. At $\beta=0$ the formulas give
-$\chi^{(1)}=\chi^{(2)}=\frac12$ and $\chi^{(3)}=1$: the two polar regions appear together and
-both contain the horizon pole up to extremality, as Hod's closed form for $\GB$ at the horizon
-pole shows~\cite{Hod2022Nontrivial}.
+south region never acquires an annular trace.
 \end{proposition}
+
+\emph{Limiting remark.} At $\beta=0$, which the proposition excludes, the formulas give
+$\chi^{(1)}=\chi^{(2)}=\frac12$ and $\chi^{(3)}=1$. The two polar regions then appear together
+above $\chi=\frac12$, and their horizon traces contain the poles for $\frac12<\chi<1$. At $\chi=1$
+the pole values vanish (Eq.~(40) of Ref.~\cite{Hod2022Nontrivial}), but both regions persist
+outside the horizon.
 
 Evidence for Proposition~\ref{prop:transitions} is mixed. The root statement is exact (SymPy).
 The statement that no negative point lies in the south hemisphere for $\chi\le\chi^{(2)}$ is
@@ -469,8 +491,9 @@ C(1)=0.1060754,\quad C(3)=0.0215204 .
 In physical units, $\etac\simeq C(\beta)M^{2}/(\chi-\chic)^{2}$.
 
 \paragraph*{Mechanism.}
-At $\chi=\chic$ the invariant vanishes at one horizon pole (Theorem~\ref{thm:kerr}(ii)). Just
-above it, $V$ has a Taylor expansion along the moving pole, with $\rho=r-\rp$:
+At $\chi=\chic$ the invariant vanishes at one horizon pole for $\beta\ne0$, and at both poles
+for $\beta=0$ (Theorem~\ref{thm:kerr}(ii)); for $\beta=0$ each pole carries its own cap, and the
+analysis below applies to each. Just above $\chic$, $V$ has a Taylor expansion along the moving pole, with $\rho=r-\rp$:
 \begin{equation}
 V=-c_\chi\,\delta+c_\theta\,\theta^{2}+c_\rho\,\rho+O\big((\delta+\theta^{2}+\rho)^{2}\big).
 \label{eq:taylor}
@@ -487,7 +510,7 @@ $\sqrt{\eta\kappa_c c_\rho}+2\sqrt{\eta c_\theta}$, with no boundary condition a
 the axis, because the boundary terms carry a factor $\rho$ or $\theta^{2}$. The form is negative
 exactly when $\eta c_\chi\delta$ exceeds this energy, which is Eq.~\eqref{eq:Cosc}. The radial
 zero-point term $\sqrt{\kappa_c c_\rho}$ is about $40\%$ of the numerator's square root at
-$\beta=0$. A purely angular reduction misses it.
+$\beta=0$: both the radial and the angular terms contribute at leading order.
 
 \paragraph*{Proof outline.}
 Part (i) follows from Theorem~\ref{thm:kerr}. If $V\ge0$ then $q_\eta\ge D\ge0$. If $V<0$ on an
@@ -495,8 +518,8 @@ open set, a bump function supported there makes $q_\eta$ negative for large $\et
 bound in (ii), take as trial function the oscillator ground state $e^{-p\rho-q\theta^{2}}$, cut
 off smoothly at a fixed distance from the pole, and control the error terms: the Taylor
 remainder, $\rho^{2}$ in $\Delta$, $\sin\theta\ne\theta$, and the cut-off. The lower bound uses
-an IMS partition of unity on the scale $Z=\rho+\theta^{2}\sim L^{2}\delta$. Outside the cap,
-$V\ge0$ exactly (the negative set lies in the box above), and on the overlap annulus $\eta V$
+an IMS partition of unity on the scale $Z=\rho+\theta^{2}\sim L^{2}\delta$. Outside the cap (outside both caps when $\beta=0$),
+$V\ge0$ exactly (the negative set lies in the box above, one such box at each pole when $\beta=0$), and on the overlap annulus $\eta V$
 dominates the localisation error. Inside, the oscillator bound applies with constants
 $1+O(\delta^{1/3})$ for $L=\delta^{-1/6}$. Appendix~\ref{app:sharp} summarises the argument; the
 complete proof, with every constant defined and each error term bounded, is in the
@@ -504,23 +527,24 @@ Supplemental Material. The only
 non-explicit constant is a bound on the second derivatives of $V$ on a fixed compact box. It
 exists by analyticity, but we have not certified it by interval arithmetic.
 
-\subsection{Comparison with Hod's estimate and numerics}
+\subsection{Comparison with Hod's WKB result and numerics}
 
-Hod~\cite{Hod2022PRD105_024074} studied the same equation at $\beta=0$ in the regime
-$|\bar\eta|\gg\varepsilon^{-1}\gg l^{2}\gg1$, where $\varepsilon=(\chi-\frac12)/\frac12$. He
-replaced $Y_{l0}^{2}$ by a $\delta$-function at the poles and applied a radial WKB quantisation.
-His WKB formula for the fundamental resonance,
-$\bar\eta_{\rm H}\simeq-2\pi(3+2\sqrt3)/(48\,\varepsilon^{2})$ with
+For the massless $\beta=0$, $m=0$ problem, Hod~\cite{Hod2022PRD105_024074} used a large-$l$
+polar approximation, in which $Y_{l0}$ ``approaches a delta-function which is peaked around the
+angular poles'' (his text between Eqs.~(21) and~(22)), and a radial WKB quantisation in the
+hierarchy $|\bar\eta|\gg\varepsilon^{-1}\gg l^{2}\gg1$, where $\varepsilon=(\chi-\frac12)/\frac12$.
+His WKB formula for the fundamental resonance (his Eq.~(46)),
+$\bar\eta_{\rm H}/2\pi=-(3+2\sqrt3)/(48\,\varepsilon^{2})$ with
 $\bar\eta_{\rm H}=\eta_{\rm H}/M^{2}=-\bar\eta$, reads in our variables
 \begin{equation}
-\bar\eta_c\,(\chi-\tfrac12)^{2}\ \simeq\ \frac{\pi(3+2\sqrt3)}{96}=0.2115372 .
+\bar\eta_c\,(\chi-\tfrac12)^{2}\ \simeq\ \frac{\pi(3+2\sqrt3)}{96}\simeq0.2115372 .
 \label{eq:hod}
 \end{equation}
-The exponent $-2$, the near-critical large-coupling regime and an approximate analytic constant,
-accurate to about $3\%$, are therefore Hod's. Theorem~\ref{thm:sharp} proves that the limit exists, gives its exact value $C(0)=0.2050494$,
-and extends the result to every $\beta$; Hod's value is $3.2\%$ above it. Reference~\cite{Hod2022PRD105_024074}
-states the regime of validity but no error estimate, so the $3.2\%$ figure is our comparison,
-not a claim of that paper. Elley et al.~\cite{Elley2022} fitted an inverse-square divergence at
+Hod derived the inverse-square divergence in the near-critical, large-coupling regime and the
+WKB coefficient in Eq.~\eqref{eq:hod}. Theorem~\ref{thm:sharp} determines the limit for the full
+axisymmetric problem, $C(0)=0.2050494$, and extends it to every $\beta$. The WKB coefficient is
+$3.2\%$ above $C(0)$. This percentage compares the two leading coefficients;
+Ref.~\cite{Hod2022PRD105_024074} gives no bound on their difference. Elley et al.~\cite{Elley2022} fitted an inverse-square divergence at
 $\chi=\frac12$ plus a power-law term to the numerical critical couplings of
 Ref.~\cite{Herdeiro2021PRL}. Their effective mass is $-\frac12\beta_{\rm E}M^{2}\GB$, so
 $\bar\eta=|\beta_{\rm E}|/2$, and in our normalisation the coefficient of their inverse-square term
@@ -665,10 +689,13 @@ criterion reads $Q^{2}/M^{2}>(18+2\sqrt6)/25$, independent of $\beta$.
 \end{theorem}
 
 The excluded point is genuine. Extremal Kerr with $\beta=0$ has $h_\pm=0$ and yet is negative
-outside the horizon, since $\chi=1>\frac12$. The theorem says that the horizon-pole sign, which
-is the large-$l$ onset condition of Refs.~\cite{Hod2020,ZhangJiang2023} (and of
-its Maxwell-coupling analogue~\cite{Hod2022KN}), is also
-the \emph{global} criterion for negativity outside the horizon. The ``if'' direction follows
+outside the horizon, since $\chi=1>\frac12$. The horizon-pole sign of $\GB$ is the large-$l$ onset
+condition for Kerr~\cite{Hod2020} and Kerr--Newman~\cite{ZhangJiang2023}. For a scalar coupled to
+the Maxwell invariant, Hod obtained the analogous threshold $(a/\rp)_{\rm crit}=\sqrt2-1$ from the
+sign change of that invariant at $a^{2}\cos^{2}\theta/r^{2}=3-2\sqrt2$, a value first reached at
+the horizon poles~\cite{Hod2022KN}, and later separated this sign threshold at the poles from the
+larger spin, $a/\rp=\sqrt{5-2\sqrt5}$, at which its maximum leaves the poles~\cite{Hod2023Maxwell}. The theorem says that for $\GB+\beta\Pont$ the horizon-pole
+sign is also the \emph{global} criterion for negativity outside the horizon. The ``if'' direction follows
 from Eq.~\eqref{eq:pole} and continuity. The converse needs a monotonicity argument
 (Appendix~\ref{app:kn}). Above threshold the most negative point need not stay at the pole; on
 Kerr with $\beta=0$ it leaves the pole for $a/M\gtrsim0.7818$~\cite{Hod2022Nontrivial}. The
@@ -700,7 +727,7 @@ c(q)=\frac{(1+\varrho)(6\varrho^{2}-(1-\varrho)^{2})}{12\varrho(1+2\varrho)},\qq
 so that $c(0)=\frac13$ and $c(q_{\rm RN})=0$.
 \end{itemize}
 
-\begin{proposition}[Onset location and monotonicity; proved on paper, Supplemental Material]
+\begin{proposition}[Onset location and monotonicity; Lean, part~(a) for $\Sigma^{6}(\GB+\beta\Pont)$]
 \label{prop:knmono}
 For $0\le q<q_{\rm RN}$ and every $\beta$:
 \begin{enumerate}
@@ -714,10 +741,22 @@ That is, charge lowers the critical spin for every $\beta$.
 \end{enumerate}
 \end{proposition}
 
-Appendix~\ref{app:kn} sketches the argument, and the Supplemental Material writes it out, stating
-for each part whether it is proved on paper or verified numerically. The argument was checked
-step by step by a second AI model instance that did not write it (see the Acknowledgments). These
-statements are \emph{not} formalised. Numerically:
+Parts~(a)--(c) are formalised (Lean, general $M$; Table~\ref{tab:lean}). Part~(a) is formalised for
+the polynomial $\Sigma^{6}(\GB+\beta\Pont)$ on the closed exterior: whenever both pole values are
+non-negative (extremal Kerr with $\beta=0$ excluded), it vanishes exactly at the horizon poles
+whose pole value is zero (for $a=0$, which needs $q=q_{\rm RN}$, on the whole horizon), and for $\beta a\ne0$ only at the pole with
+$\mathrm{sign}(a\cos\theta)=\mathrm{sign}\,\beta$; at $\chi=\chic(q;\beta)$ the smaller pole value
+is zero. The continuous extension of $\GB+\beta\Pont$ itself to the horizon and the axis is not
+formalised. In Lean, $\chic(q;\beta)$ is defined as the supremum of the spins
+$\chi\in[0,\sqrt{1-q^{2}}]$ with no negative point outside the horizon; (b) and (c) are then
+proved without the implicit-function theorem. The interval structure and the strict decrease
+follow from an algebraic monotonicity identity for $h_+$ along the horizon;
+$\partial_q\chic(0;\beta)=0$ follows from the bound
+$\chic(0;\beta)-Cq^{2}\le\chic(q;\beta)\le\chic(0;\beta)$ for small $q$; and the limit at
+$q_{\rm RN}$ from an explicit upper bound on $\chic^{2}$. The formal statements give the
+derivative at $q=0$ only, not differentiability of $\chic$ for $q>0$. The Lean proof of~(a) is the strict form of the
+phase argument sketched in Appendix~\ref{app:kn}; the Supplemental Material writes out the paper
+proof of all three parts. Numerically:
 \begin{itemize}
 \item a $7\times25\times25$ grid of $(\beta,q,\chi)$, with the exterior minimised directly, shows
 no mismatch with Eq.~\eqref{eq:kncrit} (4374 points; one point within $10^{-6}$ of the threshold
@@ -761,13 +800,15 @@ The Lean statements are part of \texttt{PseudoRiemannian}, a Lean~4 library of
 pseudo-Riemannian geometry built on Mathlib~\cite{PseudoRiemannianLean,Lean4,Mathlib2020} (Lean
 toolchain \texttt{v4.36.0}, Mathlib revision \texttt{fc4f59e}). The source is at \repourl{}
 (software DOI: \softwaredoi). The results of this paper are verified at research-branch commit
-\texttt{a7a290d}. At that commit \texttt{lake build} completes all 7{,}686 jobs with no errors.
-The audit file \texttt{PseudoRiemannian/Test/Audit.lean} runs \texttt{\#print axioms} on 1{,}440
+\texttt{0926c31}.
+At that commit \texttt{lake build} completes all 7{,}688 jobs with no errors.
+The audit file \texttt{PseudoRiemannian/Test/Audit.lean} runs \texttt{\#print axioms} on 1{,}467
 named declarations, including every theorem in Table~\ref{tab:lean}. Each depends only on the
 standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and none on
-\texttt{sorryAx}. A second audit, \texttt{Test/FullAudit.lean}, checks all 9{,}197 constants of
-the 169 library modules against the same three axioms. Replaying the compiled declarations
-through the Lean kernel succeeds for all 161 modules checked. The development contains no
+\texttt{sorryAx}. A second audit, \texttt{Test/FullAudit.lean}, checks all 9{,}270 constants of
+the 170 library modules against the same three axioms. Replaying the compiled declarations
+through the Lean kernel succeeds for all 162 modules checked.
+The development contains no
 \texttt{sorry}, no added axioms and no \texttt{native\_decide}.
 
 \paragraph*{What is verified.}
@@ -788,8 +829,9 @@ the coordinate contraction $\frac12\epsilon_{abef}R^{ef}{}_{cd}R^{abcd}$ with
 $\epsilon_{tr\theta\phi}=+\sqrt{-g}$ is standard, and was checked independently at 40 digits,
 but it is not a Lean theorem.
 \item Theorem~\ref{thm:sharp}, Theorem~\ref{thm:spectral}, the asymptotics after
-Theorem~\ref{thm:kn}, and Propositions~\ref{prop:transitions} and~\ref{prop:knmono} (apart from the
-parts marked Lean) are not formalised.
+Theorem~\ref{thm:kn}, and Proposition~\ref{prop:transitions} (apart from the part contained in
+Theorem~\ref{thm:kerr}(iii)) are not formalised. Proposition~\ref{prop:knmono} is formalised in full, with
+part~(a) stated for the polynomial $\Sigma^{6}(\GB+\beta\Pont)$, as in item~1.
 \end{enumerate}
 
 \paragraph*{Proof engineering.}
@@ -826,6 +868,9 @@ Lean-verified, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.
 \rr Thm.~\ref{thm:kn}, criterion~\eqref{eq:kncrit} & \rr \lean{kn_gaussBonnet_add_pontryagin_exterior_neg_iff}\\
 \rr Thm.~\ref{thm:kn}, closed exterior & \rr \lean{knMixedPoly_nonneg_of_horizon_poles}\\
 \rr Thm.~\ref{thm:kn}, $a=0$ case & \rr \lean{rn_gaussBonnet_add_pontryagin_exterior_neg_iff}\\
+\rr Prop.~\ref{prop:knmono}(a), exact zero set on the closed exterior; sign rule; vanishing at threshold; $\chic>0$ & \rr \lean{knMixedPoly_eq_zero_iff_of_horizon_poles}, \lean{knMixedPoly_eq_zero_imp_horizon_pole}, \lean{knCriticalSpin_poleH_min_eq_zero}, \lean{knCriticalSpin_pos}\\
+\rr Prop.~\ref{prop:knmono}(b), interval $(\chic,\sqrt{1-q^2}]$ and $\chic^2<(1-q^2)/2$ & \rr \lean{kn_gaussBonnet_add_pontryagin_exterior_neg_iff_criticalSpin_lt_abs}, \lean{knCriticalSpin_sq_lt}\\
+\rr Prop.~\ref{prop:knmono}(c), $\chic(0;\beta)=\chic(\beta)$, strict decrease, $\partial_q\chic(0;\beta)=0$, $\chic\to0$ at $q_{\rm RN}$ & \rr \lean{knCriticalSpin_charge_zero}, \lean{knCriticalSpin_strictAntiOn}, \lean{hasDerivAt_knCriticalSpin_zero}, \lean{tendsto_knCriticalSpin_rnThreshold}\\
 \rr Wald entropy: $\Pont$ part vanishes; density nonzero off the equator; $\GB$ part $64\pi^{2}$; total & \rr \lean{kerr_waldEntropy_pontryagin_eq_zero}, \lean{waldContraction_pontryagin_kerrHorizonFrameR_ne_zero}, \lean{kerr_waldEntropy_gaussBonnet}, \lean{kerr_waldEntropy}
 \end{tabular}
 \end{ruledtabular}
@@ -840,7 +885,8 @@ Everything above is controlled by the phase of $(1+i\beta)\Psi_2^{2}$. On Kerr t
 $6\arg\zeta+\arctan\beta$, and $\arg\zeta$ is confined to $(-\alpha/2,\alpha/2)$ outside the
 horizon. This gives the threshold $3\alpha+\gamma=\pi/2$ and its later transitions. On
 Kerr--Newman the extra factor $(M\zeta-Q^{2})^{2}/\zeta^{2}$ and the Ricci term $-8Q^{4}/\Sigma^{4}$
-break homogeneity, but Theorem~\ref{thm:kn} shows that the horizon poles still decide.
+break homogeneity, but Theorem~\ref{thm:kn} shows that the horizon poles still decide, with the
+single exception of extremal Kerr at $\beta=0$.
 
 \paragraph*{Entropy.}
 For the unscalarised branch of Eq.~\eqref{eq:action}, $\Phi\equiv0$ and $f(0)=0$, so neither
@@ -863,8 +909,9 @@ limit $r\to\rp$ of the Carter-frame curvature are inputs.
 Theorems~\ref{thm:sharp} and~\ref{thm:spectral} concern the linear $m=0$ sector of Kerr. They say
 nothing about $m\ne0$ modes, nonlinear scalarisation, or the coupling at which the first
 instability of any $m$ sets in. The constant $C(\beta)$ refers to the $\beta$-dependent threshold
-$\chic(\beta)$. For $\beta\ne0$ the estimates are not uniform as $\beta\to0$, where a second polar
-cap merges with the first. Natural next steps are: the first correction $C_1$, which the Gaussian
+$\chic(\beta)$. For $\beta\ne0$ the estimates are not uniform as $\beta\to0$: the two onset spins
+$\chi^{(1)}$ and $\chi^{(2)}$ coincide at $\beta=0$, where separate caps appear together at
+opposite poles. Natural next steps are: the first correction $C_1$, which the Gaussian
 trial function already reproduces numerically; the Kerr--Newman analogue of $C(\beta)$, including
 the Reissner--Nordstr\"om endpoint, where Hod has obtained a WKB inverse-square law near the
 critical charge~\cite{Hod2023RN}; a formal
@@ -907,9 +954,10 @@ Supplemental Material were written by Claude Fable~5.2. No human referee has yet
 
 The author is responsible for the choice of problems, the definitions, the statements of the
 results and their interpretation. The Lean kernel checks the formalised statements
-(Table~\ref{tab:lean}) relative to the library's definitions. The prose proofs (Theorems~\ref{thm:sharp}
-and~\ref{thm:spectral}, Proposition~\ref{prop:knmono} and the Supplemental Material) are not
+(Table~\ref{tab:lean}) relative to the library's definitions. The prose proofs of Theorems~\ref{thm:sharp}
+and~\ref{thm:spectral}, and the corresponding parts of the Supplemental Material, are not
 formalised; they were checked by independent AI referees and by numerics.
+Proposition~\ref{prop:knmono} has both a prose proof (Supplemental Material) and a Lean proof.
 
 We thank S.~Hod for providing a copy of Ref.~\cite{Hod2022PRD105_024074}.
 \end{acknowledgments}
@@ -1037,9 +1085,9 @@ $y\in[0,a]$ and that $\mathcal{F}(\cdot,a)$ increases on $[\rp,\infty)$.
 \item Hence $\mathcal{F}(r,y)\ge\mathcal{F}(r,a)\ge\mathcal{F}(\rp,a)$, and
 $6\mathcal{F}(\rp,a)-q^{4}=h_+\ge0$.
 \end{enumerate}
-This is the argument formalised in Lean. Proposition~\ref{prop:knmono} rests on the same phase
-representation. We sketch the steps here; the Supplemental Material writes them out and says which
-are proved and which are verified numerically.
+This is the argument formalised in Lean. The paper proof of Proposition~\ref{prop:knmono} rests on
+the same phase representation. We sketch its steps here, and the Supplemental Material writes them
+out. The Lean proof of parts~(b) and~(c) of Proposition~\ref{prop:knmono} takes a different route (Sec.~\ref{sec:kn}); that of part~(a) is the strict form of steps 1--5.
 \begin{itemize}
 \item At fixed $q$, $h_+$ decreases strictly in $\chi$ while the pole phase is below $\pi/2$.
 \item $h_+(\chi=0)=(1+\varrho)^{2}[6\varrho^{2}-(1-\varrho)^{2}]>0$ for $q<q_{\rm RN}$.
