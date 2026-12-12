@@ -1,4 +1,4 @@
-% paper_C.tex -- Paper C draft (revtex4-2, PRD style)
+% paper_C.tex -- Paper C v3 (revtex4-2, PRD style)
 % Claim-to-evidence map: README.md in this directory. Formula spot-checks: check_paper_C.py.
 \documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,longbibliography]{revtex4-2}
 
@@ -28,7 +28,7 @@
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 \newcommand{\repourl}{\url{https://github.com/drdedge/pseudo-riemannian-lean}}
 % Zenodo software DOI: one-line change at deposit.
-\newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25128119}{10.5281/zenodo.25128119}}
+\newcommand{\softwaredoi}{\href{https://doi.org/10.5281/zenodo.25134593}{10.5281/zenodo.25134593}}
 
 \begin{document}
 
@@ -54,21 +54,17 @@ this is the limiting coefficient of Hod's inverse-square law; his WKB coefficien
 $\pi(3+2\sqrt3)/96\simeq0.2115$ in our normalisation, lies $3.2\%$ above it. On Kerr--Newman we prove that, except
 for extremal Kerr at $\beta=0$, negativity outside the horizon is decided exactly by the sign of
 $\GB+\beta\Pont$ at the horizon poles, for every $\beta$, and we write the threshold surface in
-closed form. The
-threshold statements on Kerr and Kerr--Newman, the location of the Kerr--Newman onset and the
-monotonicity of the critical spin in the charge, and the closed forms of the invariants, are
-machine-checked in Lean~4 with Mathlib; the asymptotic constant is proved analytically (full
-proof in the Supplemental Material) and confirmed numerically to a few parts in $10^{9}$.
+closed form. We give a sharp Kerr--Newman coefficient $C(q;\beta)$ for the
+axisymmetric quadratic-form threshold. For fixed charge below the
+Reissner--Nordstr\"om endpoint, the rescaled threshold has a two-sided
+error linear in the spin excess. A uniform estimate in the potential depth extends to
+Reissner--Nordstr\"om and recovers Hod's coefficient $1/[4(96+6\sqrt6)]$ in the
+fractional charge excess. Lean~4 verifies the geometric criteria, real analyticity
+of the critical spin in signed charge below this endpoint, and a mixed Maxwell
+sign criterion. The coupling estimates are analytical proofs.
 
-\noindent\emph{Version~2} (2026-12-12).
-Changes since version~1 (doi:10.5281/zenodo.25122908): Proposition~6, the
-Kerr--Newman onset location and the monotonicity of the critical spin in the charge, is now
-verified in Lean, with the new names in Table~III and the status table of the
-Supplemental Material updated; the description of Hod's results is made more precise (his
-inverse-square law and WKB coefficient, the polar approximation, and the horizon-pole value of
-$\GB$, which vanishes at both $a/M=1/2$ and $a/M=1$); the extremal-Kerr exception of
-Theorem~5 is repeated in the abstract and the Discussion; a reference on the Maxwell invariant (Hod, JHEP 09 (2023) 140) is added; and
-three wording corrections are made in the Supplemental Material.
+\noindent\emph{Version~3.} Previous version
+\href{https://doi.org/10.5281/zenodo.25128213}{10.5281/zenodo.25128213}.
 \end{abstract}
 
 \maketitle
@@ -110,10 +106,11 @@ This paper answers three exact questions about $\GB+\beta\Pont$ for every real $
 is the negative region (Sec.~\ref{sec:kerr})?
 \item In the axisymmetric sector, how does the critical coupling for a tachyonic instability
 behave as the spin decreases to that threshold (Sec.~\ref{sec:sharp})?
-\item What replaces the threshold on Kerr--Newman (Sec.~\ref{sec:kn})?
+\item How do charge and mixing affect the threshold and the sharp coefficient
+(Secs.~\ref{sec:kn}--\ref{sec:chargedMaxwell})?
 \end{enumerate}
 
-\paragraph*{What is new, and what is not.}
+\paragraph*{Relation to earlier work.}
 We keep three categories apart.
 
 \emph{Prior results reproduced as special cases.} These are:
@@ -130,28 +127,29 @@ its limit $C(0)$ is compared with the WKB coefficient in Sec.~\ref{sec:sharp};
 and its Reissner--Nordstr\"om endpoint~\cite{Herdeiro2021Universe,Hod2023RN}.
 \end{itemize}
 
-\emph{New mathematics,} to the best of our searches. These are:
+\emph{Results proved here.} The main results are
 \begin{itemize}
 \item the closed form $\chic(\beta)$ for $\beta\neq0$, its polynomial form, the hemisphere in
 which the negative region first appears, and the transition values
 $\sin(\pi/6+\gamma/3)$ and $\cos(\gamma/3)$ (Theorem~\ref{thm:kerr}, Proposition~\ref{prop:transitions});
 \item the exact constant $C(\beta)$ in $(\chi-\chic)^{2}\etac/M^{2}\to C(\beta)$ for the full
 axisymmetric problem, with a proof (Theorem~\ref{thm:sharp}). At $\beta=0$ this determines the
-limiting coefficient in Hod's inverse-square law~\cite{Hod2022PRD105_024074}. For
-$\beta\neq0$ we found no earlier result;
+limiting coefficient in Hod's inverse-square law~\cite{Hod2022PRD105_024074}.
 \item on Kerr--Newman, for every $\beta$ (including $\beta=0$) and with the single exception of
-extremal Kerr at $\beta=0$, the proof that the sign of $\GB+\beta\Pont$ at the horizon poles
-decides whether it is negative anywhere outside the horizon; for $\beta\neq0$, the threshold surface and its asymptotics (Theorem~\ref{thm:kn}).
+extremal Kerr at $\beta=0$, the criterion that the sign of $\GB+\beta\Pont$ at the horizon poles
+decides whether it is negative anywhere outside the horizon, together with the
+threshold surface and its asymptotics (Theorem~\ref{thm:kn}).
+\item the charged coefficient, its endpoint limits (Theorem~\ref{thm:charged})
+and the mixed Maxwell criterion (Sec.~\ref{sec:chargedMaxwell}).
 \end{itemize}
 
 \emph{Formal verification.} Theorem~\ref{thm:kerr}, the closed forms of $\GB+\beta\Pont$ on Kerr
 and Kerr--Newman, and the exact Kerr--Newman criterion of Theorem~\ref{thm:kn} are checked in
 Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib2020} (Sec.~\ref{sec:formal}), and so are the onset location
 and the monotonicity in the charge of the Kerr--Newman critical spin
-(Proposition~\ref{prop:knmono}). We found no earlier
-formalisation of these statements; this is a statement about our searches, not a priority claim.
-The asymptotic results of Sec.~\ref{sec:sharp} and parts of Sec.~\ref{sec:kn} are proved on paper
-only, and we say so where they appear.
+(Proposition~\ref{prop:knmono}). Lean also verifies the charge regularity
+and the algebraic Maxwell threshold in the Carter frame. We found no formal precedent for these statements.
+The estimates for the critical coupling are proved on paper.
 
 %=====================================================================================
 \section{Setting and conventions}
@@ -364,9 +362,14 @@ part of Theorem~\ref{thm:kerr}(iii) and is checked in Lean. The rest is proved o
 ray $a\cos\theta=ur$ the sign of $\GB+\beta\Pont$ is constant, so every component is a union of
 ray segments. For $u=y/r>0$ these have $\tau_0<u<\tau_1$, where
 $6\arctan\tau_k=(k+\frac12)\pi-\gamma$ ($k=0,1$); for $u<0$ they have
-$-(3\pi/2+\gamma)<6\arctan u<-(\pi/2+\gamma)$. Each component
-is convex in the coordinates $(r,\cos\theta)$. The count and shape of the components were
-confirmed numerically on 36 parameter cases. In the pure Chern--Pontryagin limit
+$-(3\pi/2+\gamma)<6\arctan u<-(\pi/2+\gamma)$. Each interval of slopes cuts out an intersection of half-planes
+in $(r,\cos\theta)$, hence a single convex component whenever nonempty.
+Intersecting with $r=\rp$ and rotating about the axis gives a disc
+when the interval includes the pole and an annulus when its upper
+endpoint falls below the pole. In the latter case the positive
+polar region lies at $r< a/\tau_1$. The southern interval cannot
+lose its pole in this way, since $6\arctan(|a|/\rp)\le3\pi/2$.
+We checked these shapes on 36 numerical cases. In the pure Chern--Pontryagin limit
 $\gamma\to\pi/2$, $\chi^{(3)}\to\sqrt3/2\approx0.866$. Myung and Zou found this value both
 numerically, as the spin at which $\Pont$ changes sign on the axis at the horizon, and as a root
 of their large-$l$ horizon-pole condition~\cite{MyungZou2021CS}. It is the $\gamma\to\pi/2$ limit
@@ -476,8 +479,9 @@ C(\beta)=\frac{\sin\alpha_c\cos^{2}\!\alpha_c\,(1+\cos\alpha_c)^{2}}{18\Bb}
 \Big[1+\sqrt{\frac{\cos\alpha_c}{1+\cos\alpha_c}}\,\Big]^{2}.
 \label{eq:Cclosed}
 \end{equation}
-More precisely, for fixed $\beta$ there are constants $K,K'$ such that
-$C-K\delta^{1/3}\le\delta^{2}\bar\eta_c\le C+K'\delta$ for all small $\delta>0$.
+In fact $|\delta^2\bar\eta_c-C(\beta)|\le K\delta$ for small
+$\delta>0$, uniformly for $\beta$ in bounded sets, by
+Theorem~\ref{thm:charged} at $q=0$.
 \end{enumerate}
 \end{theorem}
 
@@ -521,11 +525,30 @@ remainder, $\rho^{2}$ in $\Delta$, $\sin\theta\ne\theta$, and the cut-off. The l
 an IMS partition of unity on the scale $Z=\rho+\theta^{2}\sim L^{2}\delta$. Outside the cap (outside both caps when $\beta=0$),
 $V\ge0$ exactly (the negative set lies in the box above, one such box at each pole when $\beta=0$), and on the overlap annulus $\eta V$
 dominates the localisation error. Inside, the oscillator bound applies with constants
-$1+O(\delta^{1/3})$ for $L=\delta^{-1/6}$. Appendix~\ref{app:sharp} summarises the argument; the
-complete proof, with every constant defined and each error term bounded, is in the
-Supplemental Material. The only
-non-explicit constant is a bound on the second derivatives of $V$ on a fixed compact box. It
-exists by analyticity, but we have not certified it by interval arithmetic.
+$1+O(\delta^{1/3})$ for $L=\delta^{-1/6}$. Appendix~\ref{app:sharp} summarises this
+first proof, which gives an $O(\delta^{1/3})$ lower error for fixed
+$\beta$. Section~S1 of the Supplemental Material gives the details.
+The square completion in Sec.~S4 gives the stronger uniform
+$O(\delta)$ bound used in the theorem. The constants are non-effective.
+
+\begin{table}[t]
+\caption{Axisymmetric critical coupling $\bar\eta_c$ from the finite-element solver (numerics),
+and $\delta^{2}\bar\eta_c$ against the exact limit $C(\beta)$ of Eq.~\eqref{eq:Cclosed}.}
+\label{tab:numerics}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+ & \multicolumn{2}{c}{$\beta=0$} & \multicolumn{2}{c}{$\beta=1$}\\
+$\delta$ & $\bar\eta_c$ & $\delta^{2}\bar\eta_c$ & $\bar\eta_c$ & $\delta^{2}\bar\eta_c$\\
+\hline
+$10^{-1}$ & $21.772944$ & $0.217729$ & $14.463928$ & $0.144639$\\
+$10^{-2}$ & $2070.0991$ & $0.207010$ & $1102.9355$ & $0.110294$\\
+$10^{-3}$ & $205252.39$ & $0.205252$ & $106500.94$ & $0.106501$\\
+$10^{-4}$ & $20506976$ & $0.205070$ & $10611799$ & $0.106118$\\
+\hline
+$\delta\to0$ & & $0.205049$ & & $0.106075$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \subsection{Comparison with Hod's WKB result and numerics}
 
@@ -543,8 +566,14 @@ $\bar\eta_{\rm H}=\eta_{\rm H}/M^{2}=-\bar\eta$, reads in our variables
 Hod derived the inverse-square divergence in the near-critical, large-coupling regime and the
 WKB coefficient in Eq.~\eqref{eq:hod}. Theorem~\ref{thm:sharp} determines the limit for the full
 axisymmetric problem, $C(0)=0.2050494$, and extends it to every $\beta$. The WKB coefficient is
-$3.2\%$ above $C(0)$. This percentage compares the two leading coefficients;
-Ref.~\cite{Hod2022PRD105_024074} gives no bound on their difference. Elley et al.~\cite{Elley2022} fitted an inverse-square divergence at
+$3.2\%$ above $C(0)$. In fact at $\beta=0$,
+\[
+\frac{\pi(3+2\sqrt3)}{96}=2\pi\,\frac{\kappa_c c_\rho}{c_\chi^2}.
+\]
+Thus the WKB number is $2\pi$ times the radial contribution alone.
+The full form has the angular term inside the square in
+Eq.~\eqref{eq:Cosc}. The numerical proximity of these leading
+coefficients gives no error bound on the polar approximation. Elley et al.~\cite{Elley2022} fitted an inverse-square divergence at
 $\chi=\frac12$ plus a power-law term to the numerical critical couplings of
 Ref.~\cite{Herdeiro2021PRL}. Their effective mass is $-\frac12\beta_{\rm E}M^{2}\GB$, so
 $\bar\eta=|\beta_{\rm E}|/2$, and in our normalisation the coefficient of their inverse-square term
@@ -566,25 +595,6 @@ logarithmic corrections and gives $C$ equal to Eq.~\eqref{eq:Cclosed} to a few p
 with $C_1\approx0.204$ ($\beta=0$) and $0.426$ ($\beta=1$). The Gaussian trial
 function of the upper bound, with $(p,q)$ optimised, satisfies $\bar\eta_{\rm trial}\ge\bar\eta_c$
 in every case, and its ratio to $\bar\eta_c$ tends to $1$.
-
-\begin{table}[t]
-\caption{Axisymmetric critical coupling $\bar\eta_c$ from the finite-element solver (numerics),
-and $\delta^{2}\bar\eta_c$ against the exact limit $C(\beta)$ of Eq.~\eqref{eq:Cclosed}.}
-\label{tab:numerics}
-\begin{ruledtabular}
-\begin{tabular}{rrrrr}
- & \multicolumn{2}{c}{$\beta=0$} & \multicolumn{2}{c}{$\beta=1$}\\
-$\delta$ & $\bar\eta_c$ & $\delta^{2}\bar\eta_c$ & $\bar\eta_c$ & $\delta^{2}\bar\eta_c$\\
-\hline
-$10^{-1}$ & $21.772944$ & $0.217729$ & $14.463928$ & $0.144639$\\
-$10^{-2}$ & $2070.0991$ & $0.207010$ & $1102.9355$ & $0.110294$\\
-$10^{-3}$ & $205252.39$ & $0.205252$ & $106500.94$ & $0.106501$\\
-$10^{-4}$ & $20506976$ & $0.205070$ & $10611799$ & $0.106118$\\
-\hline
-$\delta\to0$ & & $0.205049$ & & $0.106075$
-\end{tabular}
-\end{ruledtabular}
-\end{table}
 
 \subsection{Spectral and dynamical meaning}
 
@@ -741,6 +751,24 @@ That is, charge lowers the critical spin for every $\beta$.
 \end{enumerate}
 \end{proposition}
 
+\begin{table}[t]
+\caption{Critical spin $\chic(q;\beta)$ on Kerr--Newman, the root of Eq.~\eqref{eq:kncrit} with
+equality (numerical root of an exact criterion). The $q=0$ column is
+$\sin(\pi/6-\arctan|\beta|/3)$.}
+\label{tab:kn}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$\beta\backslash q$ & $0$ & $0.4$ & $0.8$ & $0.9$ & $0.95$\\
+\hline
+$0$   & $0.500000$ & $0.464120$ & $0.310257$ & $0.204918$ & $0.076646$\\
+$0.5$ & $0.360729$ & $0.334943$ & $0.221466$ & $0.139592$ & $0.037251$\\
+$1$   & $0.258819$ & $0.240347$ & $0.157932$ & $0.096967$ & $0.022197$\\
+$2$   & $0.153935$ & $0.142959$ & $0.093522$ & $0.056369$ & $0.011798$\\
+$5$   & $0.065751$ & $0.061065$ & $0.039867$ & $0.023829$ & $0.004811$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 Parts~(a)--(c) are formalised (Lean, general $M$; Table~\ref{tab:lean}). Part~(a) is formalised for
 the polynomial $\Sigma^{6}(\GB+\beta\Pont)$ on the closed exterior: whenever both pole values are
 non-negative (extremal Kerr with $\beta=0$ excluded), it vanishes exactly at the horizon poles
@@ -753,8 +781,10 @@ proved without the implicit-function theorem. The interval structure and the str
 follow from an algebraic monotonicity identity for $h_+$ along the horizon;
 $\partial_q\chic(0;\beta)=0$ follows from the bound
 $\chic(0;\beta)-Cq^{2}\le\chic(q;\beta)\le\chic(0;\beta)$ for small $q$; and the limit at
-$q_{\rm RN}$ from an explicit upper bound on $\chic^{2}$. The formal statements give the
-derivative at $q=0$ only, not differentiability of $\chic$ for $q>0$. The Lean proof of~(a) is the strict form of the
+$q_{\rm RN}$ from an explicit upper bound on $\chic^{2}$. A further Lean proof uses the
+nonzero spin derivative of the pole equation at onset. It establishes that
+$Q\mapsto\chic(|Q|/M;\beta)$ is real analytic on $|Q|<M q_{\rm RN}$ and gives
+the derivative $-f_Q/f_\chi$ for the pole equation $f(Q,\chi)=0$. The Lean proof of~(a) is the strict form of the
 phase argument sketched in Appendix~\ref{app:kn}; the Supplemental Material writes out the paper
 proof of all three parts. Numerically:
 \begin{itemize}
@@ -774,42 +804,23 @@ known~\cite{ZhangJiang2023,Herdeiro2021Universe}. Our curve passes through the p
 Ref.~\cite{ZhangJiang2023}, for instance $\chic=0.41748$ at $q=0.58263$. Table~\ref{tab:kn} lists
 values.
 
-\begin{table}[t]
-\caption{Critical spin $\chic(q;\beta)$ on Kerr--Newman, the root of Eq.~\eqref{eq:kncrit} with
-equality (numerical root of an exact criterion). The $q=0$ column is
-$\sin(\pi/6-\arctan|\beta|/3)$.}
-\label{tab:kn}
-\begin{ruledtabular}
-\begin{tabular}{cccccc}
-$\beta\backslash q$ & $0$ & $0.4$ & $0.8$ & $0.9$ & $0.95$\\
-\hline
-$0$   & $0.500000$ & $0.464120$ & $0.310257$ & $0.204918$ & $0.076646$\\
-$0.5$ & $0.360729$ & $0.334943$ & $0.221466$ & $0.139592$ & $0.037251$\\
-$1$   & $0.258819$ & $0.240347$ & $0.157932$ & $0.096967$ & $0.022197$\\
-$2$   & $0.153935$ & $0.142959$ & $0.093522$ & $0.056369$ & $0.011798$\\
-$5$   & $0.065751$ & $0.061065$ & $0.039867$ & $0.023829$ & $0.004811$
-\end{tabular}
-\end{ruledtabular}
-\end{table}
-
 %=====================================================================================
+\input{charged_results}
+
 \section{Formal verification}
 \label{sec:formal}
 
 The Lean statements are part of \texttt{PseudoRiemannian}, a Lean~4 library of
 pseudo-Riemannian geometry built on Mathlib~\cite{PseudoRiemannianLean,Lean4,Mathlib2020} (Lean
-toolchain \texttt{v4.36.0}, Mathlib revision \texttt{fc4f59e}). The source is at \repourl{}
-(software DOI: \softwaredoi). The results of this paper are verified at research-branch commit
-\texttt{0926c31}.
-At that commit \texttt{lake build} completes all 7{,}688 jobs with no errors.
-The audit file \texttt{PseudoRiemannian/Test/Audit.lean} runs \texttt{\#print axioms} on 1{,}467
-named declarations, including every theorem in Table~\ref{tab:lean}. Each depends only on the
-standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and none on
-\texttt{sorryAx}. A second audit, \texttt{Test/FullAudit.lean}, checks all 9{,}270 constants of
-the 170 library modules against the same three axioms. Replaying the compiled declarations
-through the Lean kernel succeeds for all 162 modules checked.
-The development contains no
-\texttt{sorry}, no added axioms and no \texttt{native\_decide}.
+toolchain \texttt{v4.36.0}, Mathlib revision \texttt{fc4f59e}). The public library is at \repourl{}.
+The accompanying software archive \softwaredoi{} contains the Lean
+sources at research commit \texttt{74a325d}. The library and both audits built
+successfully (7{,}704 jobs). The named audit makes 1{,}491 checks on
+1{,}483 distinct declarations. The full audit covers 9{,}352 constants in
+173 modules, with dependencies confined to \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+Kernel replay passed for all 165 leaf modules at this commit. The
+nine import-only umbrella modules were skipped.
 
 \paragraph*{What is verified.}
 The curvature is not assumed. The Kerr and Kerr--Newman metrics are defined in Boyer--Lindquist
@@ -828,7 +839,7 @@ $\Sigma^{6}(\GB+\beta\Pont)$, which are defined everywhere.
 the coordinate contraction $\frac12\epsilon_{abef}R^{ef}{}_{cd}R^{abcd}$ with
 $\epsilon_{tr\theta\phi}=+\sqrt{-g}$ is standard, and was checked independently at 40 digits,
 but it is not a Lean theorem.
-\item Theorem~\ref{thm:sharp}, Theorem~\ref{thm:spectral}, the asymptotics after
+\item Theorems~\ref{thm:sharp}, \ref{thm:spectral} and~\ref{thm:charged}, the asymptotics after
 Theorem~\ref{thm:kn}, and Proposition~\ref{prop:transitions} (apart from the part contained in
 Theorem~\ref{thm:kerr}(iii)) are not formalised. Proposition~\ref{prop:knmono} is formalised in full, with
 part~(a) stated for the polynomial $\Sigma^{6}(\GB+\beta\Pont)$, as in item~1.
@@ -871,6 +882,8 @@ Lean-verified, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.
 \rr Prop.~\ref{prop:knmono}(a), exact zero set on the closed exterior; sign rule; vanishing at threshold; $\chic>0$ & \rr \lean{knMixedPoly_eq_zero_iff_of_horizon_poles}, \lean{knMixedPoly_eq_zero_imp_horizon_pole}, \lean{knCriticalSpin_poleH_min_eq_zero}, \lean{knCriticalSpin_pos}\\
 \rr Prop.~\ref{prop:knmono}(b), interval $(\chic,\sqrt{1-q^2}]$ and $\chic^2<(1-q^2)/2$ & \rr \lean{kn_gaussBonnet_add_pontryagin_exterior_neg_iff_criticalSpin_lt_abs}, \lean{knCriticalSpin_sq_lt}\\
 \rr Prop.~\ref{prop:knmono}(c), $\chic(0;\beta)=\chic(\beta)$, strict decrease, $\partial_q\chic(0;\beta)=0$, $\chic\to0$ at $q_{\rm RN}$ & \rr \lean{knCriticalSpin_charge_zero}, \lean{knCriticalSpin_strictAntiOn}, \lean{hasDerivAt_knCriticalSpin_zero}, \lean{tendsto_knCriticalSpin_rnThreshold}\\
+\rr Real analyticity and derivative in signed charge & \rr \lean{analyticOnNhd_knCriticalSpin}, \lean{hasDerivAt_knCriticalSpin}\\
+\rr Maxwell contraction and exterior criterion~\eqref{eq:Maxwellmixed} & \rr \lean{frameMaxwellMixed_radial}, \lean{knMaxwellMixed_eq_poly}, \lean{knMaxwellMixed_exterior_pos_iff}\\
 \rr Wald entropy: $\Pont$ part vanishes; density nonzero off the equator; $\GB$ part $64\pi^{2}$; total & \rr \lean{kerr_waldEntropy_pontryagin_eq_zero}, \lean{waldContraction_pontryagin_kerrHorizonFrameR_ne_zero}, \lean{kerr_waldEntropy_gaussBonnet}, \lean{kerr_waldEntropy}
 \end{tabular}
 \end{ruledtabular}
@@ -909,18 +922,15 @@ limit $r\to\rp$ of the Carter-frame curvature are inputs.
 Theorems~\ref{thm:sharp} and~\ref{thm:spectral} concern the linear $m=0$ sector of Kerr. They say
 nothing about $m\ne0$ modes, nonlinear scalarisation, or the coupling at which the first
 instability of any $m$ sets in. The constant $C(\beta)$ refers to the $\beta$-dependent threshold
-$\chic(\beta)$. For $\beta\ne0$ the estimates are not uniform as $\beta\to0$: the two onset spins
-$\chi^{(1)}$ and $\chi^{(2)}$ coincide at $\beta=0$, where separate caps appear together at
-opposite poles. Natural next steps are: the first correction $C_1$, which the Gaussian
-trial function already reproduces numerically; the Kerr--Newman analogue of $C(\beta)$, including
-the Reissner--Nordstr\"om endpoint, where Hod has obtained a WKB inverse-square law near the
-critical charge~\cite{Hod2023RN}; a formal
-proof of the oscillator algebra (Lemmas~\ref{lem:radial}--\ref{lem:angular}); and the $m\neq0$
-sectors.
+$\chic(\beta)$. Theorem~\ref{thm:charged} gives uniform control for bounded
+mixing in terms of the depth, including the merger of the two onset spins
+at $\beta=0$. The first correction $C_1$, a formal proof of the oscillator
+estimates, and the $m\ne0$ sectors remain open. The charged result is
+a statement about the sign of a quadratic form.
 
 \paragraph*{Data and code availability.}
-The software archive \softwaredoi{} contains the Lean sources at the commit cited in
-Sec.~\ref{sec:formal}, together with the code and data for this paper:
+The archive \softwaredoi{} includes the charged runs and independent formula checks in
+\nolinkurl{research/programmes/P1/}. The earlier calculations use
 \begin{itemize}
 \item the finite-element solver, the $\delta$ scans behind Table~\ref{tab:numerics}, the
 convergence study, the fits and the Laguerre--Rayleigh--Ritz cross-check, in
@@ -938,25 +948,27 @@ rest~\cite{PseudoRiemannianLean} was developed with substantial assistance from 
 models. Gemini Neon (Google) drafted most of its Lean code; ChatGPT Astra~6.2 and GPT-6.3 Astra
 (OpenAI) reviewed it; OpenAI Codex drafted corrections and further proofs; and Claude Opus~5.5
 (Anthropic) drafted the additions in version~0.5.0.
-For this paper, the following were produced by Anthropic Claude models (Claude Opus~5.5, Claude
-Sonnet~5.5 and Claude Fable~5.2), working as coordinated agents under the author's direction:
-\begin{itemize}
-\item the analysis;
-\item the prose proofs, including the Supplemental Material;
-\item the new Lean formalisations listed in Table~\ref{tab:lean};
-\item the SymPy and numerical checks, including the finite-element and Rayleigh--Ritz codes;
-\item the literature searches and bibliography checks;
-\item the draft of this manuscript.
-\end{itemize}
-The threshold of Theorem~\ref{thm:kerr} was derived twice, by two model instances, the second of
-which was not shown the first derivation. The internal referee reports on the manuscript and the
-Supplemental Material were written by Claude Fable~5.2. No human referee has yet seen the work.
+For versions~1 and~2, Anthropic Claude models (Opus~5.5, Sonnet~5.5
+and Fable~5.2) worked as coordinated agents under the author's direction.
+They produced the analysis, prose proofs and Supplemental Material,
+the Lean formalisations then listed in Table~\ref{tab:lean}, the SymPy,
+finite-element and Rayleigh--Ritz checks, literature searches,
+bibliography checks and manuscript draft.
+Two instances independently derived the threshold of
+Theorem~\ref{thm:kerr}. Claude Fable~5.2 reviewed the earlier
+manuscript and supplement. For this revision, OpenAI Codex and its
+subagents assisted with the charged estimates, Lean Maxwell proof,
+numerical and symbolic checks, literature review and drafting.
+Claude Sonnet assisted with the initial literature and numerical work.
+Separate Claude Fable~5.2 sessions reviewed the version~3 draft
+and the revised proof of Theorem~\ref{thm:charged}. These were
+internal AI reviews.
 
 The author is responsible for the choice of problems, the definitions, the statements of the
 results and their interpretation. The Lean kernel checks the formalised statements
-(Table~\ref{tab:lean}) relative to the library's definitions. The prose proofs of Theorems~\ref{thm:sharp}
-and~\ref{thm:spectral}, and the corresponding parts of the Supplemental Material, are not
-formalised; they were checked by independent AI referees and by numerics.
+(Table~\ref{tab:lean}) relative to the library's definitions. Theorems~\ref{thm:sharp}, \ref{thm:spectral}
+and~\ref{thm:charged} rely on analytical arguments outside Lean.
+AI review and numerical checks provide additional tests of those arguments.
 Proposition~\ref{prop:knmono} has both a prose proof (Supplemental Material) and a Lean proof.
 
 We thank S.~Hod for providing a copy of Ref.~\cite{Hod2022PRD105_024074}.
@@ -1050,7 +1062,9 @@ below by
 where we use $\sqrt{\kappa c_\rho}+2\sqrt{c_\theta}=c_\chi\sqrt C$. Taking $L=\delta^{-1/6}$, the
 bracket is non-negative for $\sqrt\Lambda=\sqrt C-O(\delta^{1/3})$, so
 $\delta^{2}\etac\ge C-K\delta^{1/3}$. For $\beta=0$ we use three cut-offs, one for each pole cap
-and one for the rest. $\square$
+and one for the rest. This completes the IMS proof of the limit.
+The linear lower error in Theorem~\ref{thm:sharp} follows separately
+from Sec.~S4 of the Supplemental Material. $\square$
 
 \paragraph*{Spectral part.}
 For Theorem~\ref{thm:spectral}(a), split $V\sin\theta/w$ into a part supported on

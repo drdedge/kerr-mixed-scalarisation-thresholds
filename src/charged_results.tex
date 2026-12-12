@@ -1,0 +1,157 @@
+\section{Sharp coupling on Kerr--Newman}
+\label{sec:charged}
+Measure lengths in units of $M$ and write $g_c=\etac/M^2$.
+For $m=0$ let $g_c$ be the infimum of $g>0$ for which
+$D[v]+gW[v]<0$ for some $v\in\Hd$, with $\inf\varnothing=+\infty$.
+Use $\Delta=r^2-2r+\chi^2+q^2$ in $D$ and the potential $U$ below
+in $W$. Here $\Hd$ is the completion of smooth compactly supported
+tests on $(\rp,\infty)\times(0,\pi)$ in the norm with square
+$D[v]+\int r^{-4}v^2\dd\mu$, $\dd\mu=\sin\theta\,\dd r\,\dd\theta$.
+We make no charged analogue of the dynamical assertions of
+Theorem~\ref{thm:spectral}. By reflection take $a=\chi$ and
+replace $\beta$ by $|\beta|$. Put
+\begin{align*}
+R&=1+\sqrt{1-q^2-\chi^2},\qquad \kappa=2(R-1),\\
+U(r,y)&=(r^2+y^2)(\GB+|\beta|\Pont),\qquad y=\chi\cos\theta,\\
+d&=-U(R,\chi),\quad P=U_r(R,\chi),\quad N=-U_y(R,\chi).
+\end{align*}
+The depth $d$ measures the distance to onset in potential units.
+For fixed charge the horizon moves with the spin, so
+$d_\chi=N+2\chi P/\kappa$.
+
+\begin{theorem}[Charged form threshold, proved in the Supplemental Material]
+\label{thm:charged}
+For $0\le q<q_0=q_{\rm RN}$ put $t=\chic(q;\beta)$ and
+$\delta=\chi-t$. Evaluate subscripted quantities at $\chi=t$.
+As $\delta\downarrow0$,
+\begin{align}
+\delta^2 g_c&=C(q;\beta)+O(\delta),\nonumber\\
+C(q;\beta)&=\frac{(\sqrt{\kappa_c P_c}+\sqrt{2tN_c})^2}
+{(N_c+2tP_c/\kappa_c)^2}.
+\label{eq:chargedC}
+\end{align}
+The two-sided error is uniform on compact sets of $(q,\beta)$ in this range.
+For every finite bound on $|\beta|$ there is a neighbourhood of the onset
+graph, including $(q_0,0)$ in $(q,\chi)$, in which, for $d>0$,
+\begin{equation}
+\left|d^2g_c-(\sqrt{\kappa P}+\sqrt{2\chi N})^2\right|\le Kd
+\label{eq:chargeddepth}
+\end{equation}
+with one constant $K$. For $d\le0$ there is no negative test there.
+These estimates give no numerical value of $K$ or of the neighbourhood size.
+The spin error in Eq.~\eqref{eq:chargedC} need not be uniform at $q_0$.
+\end{theorem}
+
+For an algebraic evaluation set $R=R_c$, $S=R^2+t^2$,
+$D_0=(R-q^2)^2+t^2$, $E=q^4/(6D_0)$ and $T=\sqrt{1+\beta^2-E^2}$. Then
+\begin{align*}
+S^3 P_c/96&=(R-q^2)E+t(1+2D_0/S)T,\\
+S^3 N_c/96&=(R-q^2+2RD_0/S)T-tE .
+\end{align*}
+At $q=0$, $P_c=c_\rho$, $tN_c=2c_\theta$ and
+$d_\chi|_c=c_\chi$. Thus Eq.~\eqref{eq:chargedC} gives
+Eq.~\eqref{eq:Cosc} and improves its lower error to $O(\delta)$.
+
+\paragraph*{Why the estimate persists at zero spin.}
+Use $\rho=r-R$, $z=1-\cos\theta$. The kinetic coefficients are
+$\rho(\kappa+\rho)$ and $z(2-z)$. The linear potential is
+$-d+P\rho+\chi Nz$. An exponential test gives the upper bound.
+For the lower bound, split the sphere at the equator and bound each
+hemisphere by the favourable potential. Complete both kinetic squares
+with factors tapered to zero before the outer edge of the test region.
+The resulting positive quadratic terms absorb the Taylor errors.
+In particular the angular error is bounded by a constant times $\chi Nz^2$
+apart from a radial quadratic error, even as $\chi N$ vanishes.
+The proof in the Supplemental Material uses the full exterior form.
+
+\paragraph*{Two approaches to Reissner--Nordstr\"om.}
+At $\chi=0$ let $\epsilon=q/q_0-1\downarrow0$. The lowest threshold is
+radial since angular energy is nonnegative and a radial test attains
+zero angular energy. Expanding Eq.~\eqref{eq:chargeddepth} gives
+\begin{equation}
+\epsilon^2 g_c=\frac{1}{4(96+6\sqrt6)}+O(\epsilon).
+\label{eq:chargedRN}
+\end{equation}
+This recovers the leading coefficient of Hod's WKB result
+\cite{Hod2023RN}, Eq.~(40), for the sign of the form.
+The agreement concerns the leading coefficient. It does not identify
+a static resonance with a normalisable zero eigenfunction.
+The fixed-charge spin coefficient has a different limit.
+For $v=1-q/q_0\downarrow0$, $v C(q;0)\to0.0004588711\ldots$,
+while $\beta^2 C(q;\beta)\to0.0298080495\ldots$ for fixed $\beta\ne0$.
+Indeed, near the endpoint $d$ starts with a charge term, a term in
+$|\beta|\chi$ and a term in $\chi^2$. At $q=q_0$ itself this gives
+$g_c$ of order $\chi^{-4}$ for $\beta=0$ and $\chi^{-2}$ otherwise.
+At onset, $t$ vanishes like $\sqrt v$ for $\beta=0$,
+precluding an analytic continuation there. For fixed nonzero
+mixing $t$ vanishes linearly in $v$. Both the conversion from
+depth to spin and the square root of the angular slope affect
+the error. Section~S4 gives a relative bound for the joint limit.
+
+\paragraph*{Comparison with the eikonal reduction.}
+At $\beta=0$ we reconstruct Eq.~(3.30) of Zhang and Jiang
+\cite{ZhangJiang2023} at fixed charge. We use the first equality of
+their Eq.~(3.12), retaining $1/(2\pi\Delta)$ in the potential divided
+by $h^2$, and $g=\bar\lambda/4$. With their $\varepsilon=\delta/t$
+and $r=R(\chi)(1+\sigma)$, the linear part of $U$ is
+$R_cP_c\sigma-t\mathcal B_c\varepsilon$, where $\mathcal B_c=N_c+2tP_c/\kappa_c$. Thus
+\[
+\varpi_1=\frac{\kappa_c}{R_c},\quad
+\varpi_2=\frac{P_c}{2\pi R_c},\quad
+\varpi_3=\frac{t \mathcal B_c}{2\pi R_c^2}.
+\]
+Conditional on this choice of equality, the eikonal coefficient is
+$2\pi\kappa_c P_c/\mathcal B_c^2$. At $q=0.3$ and $0.6$ this gives
+$0.19290267$ and $0.14251695$. These values exceed
+Eq.~\eqref{eq:chargedC} by about $2.64\%$ and $2.17\%$,
+respectively. The reconstruction is ours.
+The expanded expression in their Eq.~(3.12) lacks an explicit overall
+horizon denominator, so the choice of equality matters.
+
+\paragraph*{Numerical checks.}
+For $(q,|\beta|)=(0.3,0),(0.6,0),(0.6,1),(0.9,0.2)$ the finite-element
+intercepts of $\delta^2 g_c$ are respectively
+$0.1879492737$, $0.1394864004$, $0.0737570024$ and $0.0755610499$.
+For Eq.~\eqref{eq:chargedRN} the intercept is $0.00225841838$.
+We fit cubics on six increments between $10^{-4}$ and $0.003$ for
+spin and between $2\times10^{-5}$ and $0.001$ for charge. We use
+both hemispheres for nonzero mixing. Refining the mesh shifts the
+intercepts by less than $2.7\times10^{-9}$. The finer-mesh cubic fits agree with
+the formulas to within $1.1\times10^{-11}$ in absolute value.
+The fits are extrapolations. Neither mesh variation nor polynomial
+truncation is bounded by the smaller discrepancy.
+
+\section{Mixed Maxwell threshold}
+\label{sec:chargedMaxwell}
+For purely electric Kerr--Newman in the same orientation let
+$\mathcal I_\beta=F_{ab}F^{ab}+\beta F_{ab}({}^\star F)^{ab}$.
+In the Carter frame the electric and magnetic entries are
+$X=-Q(r^2-y^2)/\Sigma^2$ and $Y=2Qry/\Sigma^2$, with $y=a\cos\theta$.
+The contraction gives
+\begin{align*}
+\mathcal I_\beta&=2(Y^2-X^2)-4\beta XY\\
+&=-\frac{2Q^2}{\Sigma^4}\mathrm{Re}\big[(1+i\beta)(r+iy)^4\big].
+\end{align*}
+For the dual invariant see also Lin et al.~\cite{Lin2023Parity}.
+For $M>0$ and $a^2+Q^2\le M^2$, a point with $\mathcal I_\beta>0$
+exists outside the horizon if and only if $Q\ne0$ and
+\begin{equation}
+\rp^2-a^2<2\rp |a|(|\beta|+\Bb).
+\label{eq:Maxwellmixed}
+\end{equation}
+Indeed, for $Q\ne0$ the sign condition is
+$r^2-y^2<2r(\beta y+\Bb|y|)$ by factoring the quadratic in $r^2-y^2$.
+The other root is $2r(\beta y-\Bb|y|)\le0$, below $r^2-y^2$
+since $r>|y|$ in the open exterior.
+At fixed $r$ the most favourable choice is $|y|=|a|$ with
+$\beta y\ge0$. The ratio $|a|/r$ increases towards the horizon.
+Strict inequality at the favourable pole persists at nearby exterior
+points off the axis. Equality gives the first zero on the closed
+exterior, at both poles for $\beta=0$.
+Equivalently $|a|/\rp>\tan(\pi/8-\arctan|\beta|/4)$ for $Q\ne0$.
+This recovers $\sqrt2-1$ at zero mixing
+\cite{Hod2022KN,Lai2022KN}. The static case never satisfies
+Eq.~\eqref{eq:Maxwellmixed}. For a convention
+$\mu_{\rm eff}^2=-\lambda\mathcal I_\beta$ with $\lambda>0$,
+this criterion detects a negative effective mass squared somewhere
+in the exterior. It makes no assertion about a scalar spectrum.

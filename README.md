@@ -2,36 +2,25 @@
 
 **Author:** David S. Edgeley, Independent Researcher
 
-**Version 2** (2026-12-12; changes since version 1, [doi:10.5281/zenodo.25122908](https://doi.org/10.5281/zenodo.25122908)): Proposition 6
-(Kerr–Newman onset location and monotonicity) is now verified in Lean (rows 47–49); the description of Hod's results is made more precise (his inverse-square
-law and WKB coefficient; the horizon-pole value of 𝒢 vanishes at both a/M = 1/2 and a/M = 1); the extremal-Kerr
-β = 0 exception is repeated in the abstract and Discussion; one reference added (Hod, JHEP 09 (2023) 140);
-`check_paper_C.py` now has 79 checks; three wording corrections in the Supplemental Material.
+**Version 3** · [Previous version](https://doi.org/10.5281/zenodo.25128213)
 
 ## Summary
 
-For a scalar field coupled to the Gauss–Bonnet density 𝒢 and the Chern–Pontryagin density 𝒫 through the
-combination 𝒢 + β𝒫, the effective mass term of the scalar changes sign where 𝒢 + β𝒫 becomes negative.
-The paper determines exactly where this happens outside Kerr and Kerr–Newman black holes. On Kerr, 𝒢 + β𝒫
-is negative somewhere outside the horizon if and only if the spin ratio χ = a/M exceeds an explicit
-threshold χ_c(β), given in closed form and by a cubic. The paper also gives the later shape transitions of
-the negative region and, on paper, the sharp near-threshold critical coupling and the associated spectral
-statements for the axisymmetric sector. On Kerr–Newman, it proves the exact criterion for every β and every
-charge, and locates the onset and its monotonicity in the charge (Proposition 6). The threshold statements for
-Kerr and Kerr–Newman, Proposition 6 and a Wald-entropy computation are machine-checked in Lean 4; the remaining statements are proved on paper, checked in exact arithmetic with
-SymPy, or supported numerically. Each claim below is tagged with its evidence level.
+The paper gives exact sign thresholds for the mixed Gauss–Bonnet and Chern–Pontryagin coupling on Kerr and Kerr–Newman. It relates the sign change to an axisymmetric instability on Kerr. Version 3 derives the sharp coefficient of the Kerr–Newman quadratic-form threshold and controls the error on both sides. The estimate expressed in terms of the potential depth extends through Reissner–Nordström. The spin and charge excesses give different rescalings.
+
+The new Lean results establish real analyticity of the critical spin in signed charge below the endpoint and the exterior sign criterion for a mixed Maxwell invariant. The variational estimates are paper proofs.
 
 ## Files in this record
 
 | File | Content |
 |---|---|
 | `src/paper_C.pdf` | The paper. |
-| `src/supplement_C.pdf` | Supplemental Material: full proofs of Theorem 3 (S1), Theorem 4 (S2) and Proposition 6 (S3), and what remains open (S4). |
-| `src/paper_C.tex`, `src/supplement_C.tex`, `src/references.bib` | LaTeX sources and bibliography. Compile with `pdflatex paper_C; bibtex paper_C; pdflatex paper_C; pdflatex paper_C` (class `revtex4-2`), and likewise for `supplement_C`. |
+| `src/supplement_C.pdf` | Supplemental Material: full proofs of Theorem 3 (S1), Theorem 4 (S2), Proposition 6 (S3) and Theorem 7 (S4), followed by open questions (S5). |
+| `src/paper_C.tex`, `src/supplement_C.tex`, `src/charged_results.tex`, `src/sharp_supplement.tex`, `src/references.bib` | LaTeX sources and bibliography. Compile with `pdflatex paper_C; bibtex paper_C; pdflatex paper_C; pdflatex paper_C` (class `revtex4-2`), and likewise for `supplement_C`. |
 | `src/check_paper_C.py` | Exact and 40-digit spot-check of the displayed formulas, table entries and constants of the paper (79 checks). |
 
 The software record that holds the Lean library and the other scripts is the companion record
-[doi:10.5281/zenodo.25128119](https://doi.org/10.5281/zenodo.25128119) (GitHub `drdedge/pseudo-riemannian-lean`, release `v0.5.0-research.0926c31`). All Lean file paths and script paths below are relative to the
+[doi:10.5281/zenodo.25134593](https://doi.org/10.5281/zenodo.25134593) (GitHub `drdedge/pseudo-riemannian-lean`, release `v0.5.0-research.74a325d`). All Lean file paths and script paths below are relative to the
 root of that archive.
 
 ## Evidence levels
@@ -52,7 +41,7 @@ root of that archive.
 Section numbers refer to the paper. Theorem 1 is the Kerr threshold theorem, Proposition 2 the shape
 transitions, Theorem 3 the sharp near-threshold coupling, Theorem 4 the axisymmetric instability and
 stability statement, Theorem 5 the Kerr–Newman criterion and Proposition 6 the Kerr–Newman onset location
-and monotonicity.
+and monotonicity. Theorem 7 gives the sharp Kerr–Newman coupling for the axisymmetric form.
 
 ### II. Setting and Kerr invariants
 
@@ -124,7 +113,7 @@ and monotonicity.
 | 49 | Prop 6(c): χ_c(0; β) = χ_c(β); χ_c strictly decreasing in q on [0, q_RN); ∂_q χ_c(0) = 0; χ_c → 0 as q ↑ q_RN | L; also P (Supplemental Material S3) and N | `knCriticalSpin_charge_zero`, `knCriticalSpin_strictAntiOn`, `hasDerivAt_knCriticalSpin_zero`, `tendsto_knCriticalSpin_rnThreshold` in `PseudoRiemannian/Solutions/KerrNewmanThresholdMonotone.lean` | `chk` (grid of 59 points, four values of β), `E08` (N4a) |
 | 50 | Table II (25 entries) and agreement with the Zhang–Jiang point (0.41748 at q = 0.58263) | N (roots of the exact criterion) | none | `research/verification/C_kn_table.py` (generates the table), `chk` (all 25 entries to 6 decimals), `E08` |
 
-### VI. Wald entropy (Discussion)
+### IX. Wald entropy (Discussion)
 
 | # | Claim | Level | Lean declaration(s) and file | SymPy script |
 |---|---|---|---|---|
@@ -132,9 +121,15 @@ and monotonicity.
 | 52 | The 𝒫 density on the horizon is nonzero off the equator for a ≠ 0 | L | `waldContraction_pontryagin_kerrHorizonFrameR_ne_zero` in `PseudoRiemannian/Thermo/KerrWaldEntropy.lean` | `WALD` |
 | 53 | The 𝒢 contribution is 64π² λ_G f(Φ_H); total entropy | L | `kerr_waldEntropy_gaussBonnet`, `kerr_waldEntropy` in `PseudoRiemannian/Thermo/KerrWaldEntropy.lean` | `WALD` |
 
-Counts: 53 rows. Level L: rows 1–7, 10–18, 20, 23, 36–41, 44, 47–49 and 51–53 (some with an S cross-check); all
-other rows are S, N or P as marked. Every Lean declaration listed above was found in the archive at the
-path given.
+### Version 3 additions
+
+| Claim | Level | Evidence |
+|---|---|---|
+| Real analyticity in signed charge and implicit derivative | L | KerrNewmanCriticalSpinRegularity.lean in PseudoRiemannian/Solutions |
+| Theorem 7, spin law, uniform error and RN limit | P, S, N | Supplemental Material S4, check_sharp.py and rn_laguerre.py |
+| Maxwell contraction and positive exterior point criterion | L, S | KerrNewmanMaxwellThreshold.lean in PseudoRiemannian/Solutions and check_maxwell.py |
+
+The new Python scripts, the finite-element solver and the two data tables are in research/programmes/P1 in the companion software archive.
 
 ## Reproduce
 
@@ -143,34 +138,25 @@ with Mathlib as pinned in `lake-manifest.json`. From the archive root:
 
 ```
 lake build PseudoRiemannian PseudoRiemannian.Test.Audit PseudoRiemannian.Test.FullAudit
-python scripts/kernel_replay.py
+python -I scripts/kernel_replay.py --jobs 3
 ```
 
 The first command builds the library and runs two axiom audits. `Test/Audit.lean` runs `#print axioms` on
 the selected declarations, including every theorem of Table III of the paper. `Test/FullAudit.lean` checks
 every constant of every library module. The second command replays each compiled leaf module through the
-Lean kernel (`leanchecker`). `python scripts/kernel_replay.py --list` prints the plan, and `-j N` runs `N`
+Lean kernel (`leanchecker`). `python -I scripts/kernel_replay.py --list` prints the plan, and `-j N` runs `N`
 modules in parallel.
 
-**SymPy scripts.** They need Python 3 with SymPy 1.14 and mpmath. From the archive root, run each script
-named in the table with `python <path>`, for example:
+**Formula checks.** Install SymPy, mpmath, NumPy and SciPy. From the software root the following commands use the bundled tables. The check scripts enable the user site explicitly.
 
-```
-python research/verification/A01_sympy_check.py
-python research/verification/E07_kn_mixed_invariant.py
-python research/verification/E08_kn_mixed_threshold.py
-python research/verification/Z_zeta_calculus_check.py
-python research/verification/HIJ_H_wald_entropy.py
-```
+    python -I research/papers/C/check_paper_C.py
+    python -I research/programmes/P1/check_sharp.py
+    python -I research/programmes/P1/rn_laguerre.py
+    python -I research/programmes/P1/check_maxwell.py
 
-Each prints a pass/fail summary. Under SymPy 1.14 the scripts `A01`, `E07`, `E08` and `Z` report 15/15, 30/30,
-41/41 and all checks passed; `chk` reports 79/79. If SymPy is installed in the user site-packages,
-do not use `python -I`.
+The first command checks 79 baseline formulas and table entries. The second checks exact algebra, limiting cases and the five charged fits. See the software verification report for the full calculation and scope.
 
-**Paper formulas.** In this record, `cd src` and run `python check_paper_C.py`. It checks the displayed
-formulas, the constants C(β), the Kerr–Newman boundary and the tables, and prints `79/79 PASS`.
-
-**Companion software record:** [doi:10.5281/zenodo.25128119](https://doi.org/10.5281/zenodo.25128119)
+**Companion software record:** [doi:10.5281/zenodo.25134593](https://doi.org/10.5281/zenodo.25134593)
 
 ## Trust base
 
@@ -181,9 +167,9 @@ The Lean statements are about the library's definitions: the Boyer–Lindquist K
 in the chart {Σ > 0, Δ > 0, sin θ ≠ 0}, the coordinate Gauss–Bonnet density, and 𝒫 as the Carter-frame
 contraction with ε₀₁₂₃ = +1. The paper states that the identification of this 𝒫 with the coordinate
 contraction is not itself a Lean theorem (row 8). Statements on the horizon and the axis are made through
-polynomials defined on the closed exterior. Theorems 3 and 4 are not formalised.
+polynomials defined on the closed exterior. Theorems 3, 4 and 7 are analytical proofs.
 Proposition 6 is formalised, with part (a) stated for the polynomial Σ⁶(𝒢 + β𝒫); the continuous extension of
-𝒢 + β𝒫 to the horizon and the axis is not formalised. See Sec. VI of the paper.
+𝒢 + β𝒫 to the horizon and the axis is not formalised. See Sec. VIII of the paper.
 
 ## Use of AI systems
 

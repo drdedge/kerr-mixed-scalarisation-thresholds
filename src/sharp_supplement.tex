@@ -1,0 +1,478 @@
+\section{Sharp axisymmetric coupling on Kerr--Newman}
+\label{Ssec:knsharp}
+
+\subsection{Setting and result}
+
+Set $M=1$, $\chi=|a|$, $q=|Q|$, $\chi^2+q^2<1$. By reflection take $a=\chi$ and
+replace $\beta$ by $|\beta|$, denoted by $\beta$ throughout this section.
+Let $\rp=1+\sqrt{1-q^2-\chi^2}$, $\kappa=2(\rp-1)$, $\rho=r-\rp$ and
+$\Delta=\rho(\kappa+\rho)$. With $y=\chi\cos\theta$, $\zeta=r+iy$, $\Sigma=|\zeta|^2$
+and $h$ as in Eq.~\eqref{Seq:knpolar}, define
+\begin{equation}
+U(r,y)=\Sigma(\GB+\beta\Pont)=8h/\Sigma^3,\qquad
+d=-U(\rp,\chi),\quad P=U_r(\rp,\chi),\quad N=-U_y(\rp,\chi),\quad m_1=\chi N .
+\label{Seq:knpoledata}
+\end{equation}
+Here $d$ is the depth at the pole, and $P$ is a radial slope. A subscript $c$ denotes
+evaluation at $\chi=\chic(q;\beta)$. Otherwise we use the actual moving horizon.
+As $U$ has no explicit spin dependence at fixed $(r,y)$,
+$\partial_\chi d=N+2\chi P/\kappa$.
+
+\paragraph*{Charged form domain.}
+For $m=0$ the mixed time and azimuthal derivative vanishes. Since
+$\sqrt{-\det g}=\Sigma\sin\theta$, $g^{rr}=\Delta/\Sigma$ and $g^{\theta\theta}=1/\Sigma$,
+the spatial form is $D+\eta W$ from Eq.~\eqref{Seq:VDW} with
+$V=U(r,\chi\cos\theta)$ and the charged $\Delta$ above. We set
+\begin{equation}
+\etac=\inf\{\eta>0:\exists v\in\Hd,\ D[v]+\eta W[v]<0\},\qquad
+\Hd=\overline{C_c^\infty((\rp,\infty)\times(0,\pi))}
+^{\,\|\cdot\|_D},\quad
+\|v\|_D^2=D[v]+\int r^{-4}v^2\dd\mu .
+\label{Seq:kndomain}
+\end{equation}
+The empty infimum is $+\infty$. Since $|\zeta-q^2|\le|\zeta|$,
+$|U|\le (48\Bb+8)r^{-4}$. The radial Hardy factor is still
+$\kappa^{-1}\log(1+\kappa/\rho)$. It is integrable against $r^{-4}\dd r$ at both ends.
+Thus Lemma~\ref{Slem:hardy} bounds $|W|$ by a finite multiple of $D$, so $\etac>0$.
+The proof of Lemma~\ref{Slem:capacity} uses only $\Delta=O(\rho)$ at the horizon
+and $\sin\theta$ at the poles. It admits smooth tests up to these boundaries
+with compact radial support. By continuity and density the infimum is the same
+on the core.
+
+The time weight is $w=[(r^2+\chi^2)^2-\chi^2\Delta\sin^2\theta]\sin\theta/\Delta$.
+Its numerator before the factor $\sin\theta$ is bounded below by
+$r^4+\chi^2(r^2+2r-q^2)\ge r^4$. Since $0<\Delta\le r^2$ in the open exterior,
+$w\ge r^{-4}\sin\theta$. The closure in the norm squared $D+\|\cdot\|_{\Lw}^2$
+therefore lies in $\Hd$ and contains the same core. In particular it gives
+the same sign threshold. The potential term is bounded on $\Lw$ by the two
+weight estimates, so this closure is also the Friedrichs form domain.
+No claim about a zero eigenstate, a growing mode or an evolution theorem on
+Kerr--Newman is needed or made here.
+
+\begin{theoremS}[Uniform estimate in terms of the depth]
+\label{Sthm:knsharp}
+Fix $0\le\beta_*<\infty$ and put $q_0=q_{\rm RN}=\sqrt{18+2\sqrt6}/5$,
+$\chic(q_0;\beta)=0$. Let $\mathcal T_*$ denote the graph
+$\chi=\chic(q;\beta)$ for $0\le q\le q_0$, $0\le\beta\le\beta_*$.
+There is a relative neighbourhood of this graph in the subextremal parameter space
+$q,\chi\ge0$, $0\le\beta\le\beta_*$ on which $P>0$, $m_1\ge0$ and
+$\etac=\infty$ if $d\le0$. One constant $C_*$ works throughout this neighbourhood
+at every point with $d>0$,
+\begin{equation}
+\left|d^2\etac-\left(\sqrt{\kappa P}+\sqrt{2m_1}\right)^2\right|\le C_*d .
+\label{Seq:kndepth}
+\end{equation}
+For $q<q_0$, as $\delta=\chi-\chic\downarrow0$,
+\begin{equation}
+\delta^2\etac=C(q;\beta)+O(\delta),\qquad
+C(q;\beta)=\frac{(\sqrt{\kappa_c P_c}+\sqrt{2\chic N_c})^2}
+{(N_c+2\chic P_c/\kappa_c)^2}.
+\label{Seq:knconstant}
+\end{equation}
+This two-sided additive error is uniform on compact subsets of
+$0\le q<q_0$, $0\le\beta<\infty$. Near $q_0$ the following relative bound
+holds uniformly for bounded mixing, $q<q_0$ and sufficiently small $\delta>0$,
+with $\sigma=\beta+\chic$.
+\begin{equation}
+\left|\frac{\delta^2\etac}{C(q;\beta)}-1\right|
+\le C_{\rm rel}\left[\frac{\delta}{\sigma+\delta}
++\delta\sqrt{\frac{\sigma+\delta}{\chic+\delta}}\right].
+\label{Seq:knrelative}
+\end{equation}
+The bound gives a vanishing relative error when $\delta/\sigma\to0$.
+When $\delta$ is comparable to $\sigma$ or larger, the first term can
+be of order one and Eq.~\eqref{Seq:kndepth} remains the useful estimate.
+The neighbourhoods, smallness restrictions and error constants are non-effective.
+\end{theoremS}
+
+\noindent\emph{Status.} The proof below is analytical. The new form estimates
+are not formalised in Lean.
+
+\subsection{Geometry of the minimum}
+
+\begin{lemma}[Compact onset graph]
+\label{Slem:kngraph}
+The function $\chic(q;\beta)$ is jointly continuous on the closed parameter rectangle
+defining the graph. The graph is compact and uniformly subextremal.
+Throughout the graph $P_c>0$, including at the endpoint.
+For $\chic>0$ we have $N_c>0$, while at $\chic=0$ the value is
+$N_c=\beta L_0$ with $L_0>0$ defined below. The only zeros of $U$ on the
+closed exterior at positive onset spin are the north horizon pole and, if $\beta=0$,
+its reflection. At $q=q_0$, $\chi=0$, the horizon is the entire zero set.
+\end{lemma}
+\begin{proof}
+For a convergent sequence of parameter pairs, the onset spins have convergent subsequences.
+By $\chic^2\le(1-q^2)/2$, the discriminant $1-q^2-\chic^2$ is at least
+$(1-q_0^2)/2>0$. Thus both the horizon and the phase are continuous at any
+subsequential limit, since $\rp-q^2>0$ as well. The relations $h_+=0$ \emph{and}
+$\Psi_++\gamma\le\pi/2$ pass to the limit. On this phase interval there is exactly one
+root by Sec.~\ref{Ssec:knb} and Lemma~\ref{Slem:endpoint}, including the root at zero
+when $q=q_0$. All subsequential limits are therefore the onset spin at the limiting pair.
+This gives continuity and compactness.
+
+At onset set $R=1+\sqrt{1-q^2-\chic^2}$, $S=R^2+\chic^2$, $D_0=(R-q^2)^2+\chic^2$,
+$E=q^4/(6D_0)$ and $T=\sqrt{1+\beta^2-E^2}$. Since $h=0$, $E$ and $T$ equal
+$\Bb$ times the cosine and sine of $\Psi_++\gamma$, respectively.
+Equations~\eqref{Seq:dyF}--\eqref{Seq:drF} give
+\begin{equation}
+P_c=\frac{96}{S^3}\big[(R-q^2)E+\chic(1+2D_0/S)T\big],\qquad
+N_c=\frac{96}{S^3}\big[(R-q^2+2RD_0/S)T-\chic E\big].
+\label{Seq:kncoefficients}
+\end{equation}
+At positive onset spin the signs and zero set follow from the strict derivative
+inequalities and the conclusion of Lemma~\ref{Slem:strict}. At $q=q_0$,
+$\chi=0$ the radial function $h=6(r-q_0^2)^2-q_0^4$ vanishes at the horizon
+and increases strictly outside it, with positive derivative at the horizon.
+\end{proof}
+
+For the endpoint derivatives put $s=\sqrt6$, $\tau=(s-1)/5$, $R_0=1+\tau$ and
+$\kappa_0=2\tau$. Decompose $U=U_e+\beta U_o$ where $U_e$ is even and $U_o$ odd
+in $y$, both independent of $\beta$. At $(q,r,y)=(q_0,R_0,0)$,
+\begin{equation}
+U_r=P_{\rm RN}=\frac{96\tau}{R_0^5},\qquad
+-(U_o)_y=L_0=P_{\rm RN}(1+2\tau),\qquad
+-\tfrac12(U_e)_{yy}=J_0=\frac{48(1+8\tau+8\tau^2)}{R_0^6}.
+\label{Seq:knendderiv}
+\end{equation}
+Indeed $R_0-q_0^2=R_0\tau$. Expand
+$\zeta^4/\Sigma^2=1+4iy/r-8y^2/r^2+O(y^3)$ in $h$ and use $h=0$,
+$\Sigma_y=0$ at that point.
+
+\begin{lemma}[Uniform estimates in a horizon strip]
+\label{Slem:knstrip}
+Write $z=1-\cos\theta$ and $\mathcal V(\rho,z)=U(\rp+\rho,\chi(1-z))$.
+There are a preliminary neighbourhood of the graph with compact closure in the
+subextremal space and a fixed $\rho_*>0$ such that, throughout it and for
+$0\le\rho\le\rho_*$,
+\begin{align}
+|\mathcal V(\rho,z)+d-P\rho-m_1z|&\le M_T(\rho^2+m_1z^2)
+&& (0\le z\le2),\label{Seq:knapprox}\\
+\mathcal V(\rho,2-z)\ge\mathcal V(\rho,z)&\ge\mathcal V(\rho,0)+c_zm_1z
+&& (0\le z\le1),\label{Seq:knangular}\\
+\mathcal V(\rho,0)&\ge-d+c_r\rho .\label{Seq:knradial}
+\end{align}
+Here $c_z,c_r>0$, $\kappa,P$ are bounded away from zero and
+$N\asymp\chi+\beta$, where $\asymp$ means two inequalities up to positive constants,
+including simultaneous zeros. All constants can be fixed using $\beta_*$ alone.
+\end{lemma}
+\begin{proof}
+Start on a compact neighbourhood within the subextremal space, available by
+Lemma~\ref{Slem:kngraph}. The rational potential and all required derivatives are
+uniformly bounded for $0\le\rho\le1$, $|y|\le\chi$. By the positive lower bound
+on $P_c$ and continuity, $U_r(\rp+\rho,\chi)\ge c_r$ after decreasing the strip
+and neighbourhood. This gives Eq.~\eqref{Seq:knradial}. At onset, for
+$0\le y\le\chi$, the phase lies between zero and $\Psi_+\le\pi/2$.
+By compactness, using $y=\chi(1-z)$ with $0\le z\le1$, we can keep
+$0\le\Psi<\pi$ throughout this strip. This is the only strip in which we need
+the reflection comparison. In it
+\[
+U(r,-y)-U(r,y)=96\beta|\zeta-q^2|^2\sin\Psi/\Sigma^3\ge0 .
+\]
+
+Near the endpoint, Eq.~\eqref{Seq:knendderiv} bounds $-(U_e)_{yy}$ and
+$-(U_o)_y$ between positive constants. Specifically, choose $h_0>0$ and a strip
+width small enough for this to hold whenever
+$|q-q_0|+\chi\le2h_0$, $|y|\le\chi$, independently of $\beta$.
+Since $(U_e)_y(r,0)=0$, integration gives $-U_y\asymp y+\beta$
+on $0\le y\le\chi$. This gives $N\asymp\chi+\beta$. Integration from
+$\chi(1-z)$ to $\chi$ gives a lower bound proportional to
+$\chi^2[1-(1-z)^2]/2+\beta\chi z\ge\chi(\chi+\beta)z/2$ on $0\le z\le1$.
+
+The rest is covered by a neighbourhood of the compact part of the graph
+$|q-q_0|+\chi\ge h_0$, leaving an overlap. On this part both $\chi$ and $N$
+are bounded below by positive constants, so $N\asymp\chi+\beta$ and $m_1$
+is bounded below on a small neighbourhood. There the quotient
+\[
+\frac{\mathcal V(\rho,z)-\mathcal V(\rho,0)}{m_1 z}
+=\int_0^1\frac{\mathcal V_z(\rho,uz)}{m_1}\,\dd u
+\]
+extends jointly continuously in the parameters, $\rho$ and $z$ through $z=0$.
+On the graph at $\rho=0$ its value is $1$ at $z=0$ and it is positive for
+$0<z\le1$ by Lemma~\ref{Slem:kngraph}. Compactness, including the closed
+$z$ interval, gives a strictly positive lower bound for small $\rho$ and all
+nearby parameters. Taking the smaller widths and lower bounds on the two
+regions gives Eq.~\eqref{Seq:knangular} with a common $\rho_*$.
+
+Finally $\mathcal V_{zz}=\chi^2 U_{yy}=O(\chi^2)$ and
+$\mathcal V_{\rho z}=-\chi U_{ry}=O(\chi(\chi+\beta))$ by the oddness of
+$(U_e)_{ry}$ and bounded derivatives. Both are $O(m_1)$ throughout $0\le z\le2$.
+Expand first in $z$ at fixed $\rho$, then use
+$\mathcal V_z(\rho,0)=m_1+O(m_1\rho)$ and
+$\mathcal V(\rho,0)=-d+P\rho+O(\rho^2)$. The mixed error is controlled by
+$2m_1\rho z\le m_1\rho^2+m_1z^2$ and boundedness of $m_1$. This proves
+Eq.~\eqref{Seq:knapprox}.
+\end{proof}
+
+\begin{lemma}[Positivity outside a fixed strip]
+\label{Slem:knoutside}
+For each fixed $b>0$ there is a neighbourhood of the graph on which
+$\mathcal V>0$ for all $\rho\ge b$, $0\le z\le2$.
+\end{lemma}
+\begin{proof}
+Uniformly on the preliminary neighbourhood, $|y|\le1$, $q^2\le1$ and
+$\beta\le\beta_*$. Factoring $r^6$ from $(\zeta-q^2)^2\zeta^4$ leaves
+$1+O(r^{-1})$, and $\Sigma/r^2=1+O(r^{-2})$. The term $-8q^4/\Sigma^3$
+is $O(r^{-6})$, hence $U=48r^{-4}+O_{\beta_*}(r^{-5})$.
+Choose a fixed $R_*>b$ so the leading term dominates for $\rho\ge R_*$.
+On $[b,R_*]\times[0,2]$ times the graph, Lemma~\ref{Slem:kngraph} gives
+a positive minimum. Continuity preserves positivity on a neighbourhood.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{Sthm:knsharp}}
+
+\paragraph*{Choice of constants.}
+Fix the preliminary neighbourhood, $\rho_*$ and the bounds in Lemma~\ref{Slem:knstrip}.
+Let $P_{\min}>0$ be a lower bound for $P$, and $M_\Delta$ an upper bound for $P/\kappa$.
+Choose $0<b\le\rho_*$ and $0<z_*<1$ so that
+\[
+P_{\min}/b\ge M_\Delta+M_T+1,\qquad 1/z_*\ge M_T+1 .
+\]
+Now intersect the preliminary neighbourhood with that in Lemma~\ref{Slem:knoutside}
+for this $b$. Thus the region $\rho\ge b$ is harmless, and
+Eqs.~\eqref{Seq:knangular}--\eqref{Seq:knradial} cover the rest.
+For $d\le0$ there is no negative test. For $d>0$ the pole is a global minimum
+and there is a negative open patch, hence a negative test at sufficiently large coupling.
+
+Put $\lambda_d=d^2\eta$ and $\mathcal E=\sqrt{\kappa P}+\sqrt{2m_1}$.
+Choose a fixed compact interval $I\subset(0,\infty)$ containing all $\mathcal E^2$
+in its interior with positive margin, using the preliminary bounds.
+All estimates below hold uniformly for $\lambda_d\in I$.
+Write $k=\sqrt{\lambda_d P/\kappa}$ and $\ell=\sqrt{\lambda_d m_1/2}$.
+In $(\rho,z)$ the measure is $\dd\rho\,\dd z$ and the kinetic coefficients are
+$\Delta=\rho(\kappa+\rho)$ and $a_z=z(2-z)$.
+
+\paragraph*{Upper bound.}
+Test $d^2D+\lambda_d W$ with $\exp[-(k\rho+\ell z)/d]$ on $0\le z\le2$, multiplied
+by a smooth radial cutoff equal to $1$ on $[0,\rho_*/2]$ and $0$ on $[\rho_*,\infty)$.
+Denote averages against the normalised square by brackets.
+The squared radial norm is $d/(2k)$ up to an exponentially small error.
+All radial cutoff terms, including those with derivatives, are $O(\exp(-c/d))$
+after normalisation for some $c>0$. Indeed $k$ is bounded above and away from zero,
+and the angular integral cancels. Thus
+$\langle\rho\rangle=d/(2k)+O(\exp(-c/d))$ and $\langle\rho^2\rangle=O(d^2)$.
+For $\ell>0$, truncating the exponential distribution to $[0,2]$ decreases its
+first two moments, so $\langle z\rangle\le d/(2\ell)$ and
+$\langle z^2\rangle\le2(d/(2\ell))^2$. In particular
+$m_1\langle z^2\rangle\le d^2/\lambda_d$, also true at $\ell=0$.
+The kinetic contribution is bounded above by
+$\kappa k^2\langle\rho\rangle+2\ell^2\langle z\rangle+O(d^2)$
+since $a_z\le2z$. Adding Eq.~\eqref{Seq:knapprox}, the scaled form per unit
+squared norm is at most
+\begin{equation}
+-\lambda_d d+2\lambda_d P\langle\rho\rangle+2\lambda_d m_1\langle z\rangle+O(d^2)
+\le d(\sqrt{\lambda_d}\,\mathcal E-\lambda_d)+O(d^2).
+\label{Seq:knupper}
+\end{equation}
+
+\paragraph*{Lower bound.}
+On $0<\rho<b$ split the integral over a real core test into hemispheres,
+using $z=1-|\cos\theta|$ in each. Equation~\eqref{Seq:knangular} allows the
+northern potential as a lower bound on both rectangles without imposing any
+symmetry on the test. Put $f=1-\rho/b$ and $j=\max(1-z/z_*,0)$.
+Complete the squares $\Delta|d v_\rho+k f v|^2$ and $a_z|d v_z+\ell j v|^2$.
+After integration by parts the scaled form on each rectangle is bounded below
+by the integral of $v^2$ times
+\begin{equation}
+\lambda_d\mathcal V-\Delta k^2 f^2-a_z\ell^2 j^2
++d\{k(\Delta f)' +\ell(a_zj)'\}.
+\label{Seq:knsquare}
+\end{equation}
+Primes are derivatives in the respective coordinates. The Lipschitz multipliers
+$\Delta f$ and $a_zj$ vanish at both ends of their intervals, so there is no
+boundary term, including at the equator.
+
+Our choices of $b,z_*$ imply, with $c_3=\min I\cdot\min(1,c_z)>0$,
+\begin{equation}
+\lambda_d\mathcal V-\Delta k^2 f^2-a_z\ell^2 j^2
+\ge-\lambda_d d+c_3(\rho^2+m_1 z^2).
+\label{Seq:knabsorb}
+\end{equation}
+Indeed for $z\le z_*$, divide by $\lambda_d$ and apply Eq.~\eqref{Seq:knapprox}.
+Since $1-f^2\ge\rho/b$ and $1-j^2\ge z/z_*$, the lower bound after division is
+\[
+-d+(P_{\min}/b-M_\Delta-M_T)\rho^2+(1/z_*-M_T)m_1z^2 .
+\]
+For $z_*\le z\le1$ on each hemisphere, $j=0$. Use the same radial bound at $z=0$ and the gain
+$c_zm_1z\ge c_zm_1z^2$ from Eq.~\eqref{Seq:knangular}.
+
+We have $(\Delta f)'=\kappa+O_b(\rho)$ and
+$(a_zj)'=2-2z-(4z-3z^2)/z_*$ for $0<z<z_*$, zero for $z_*<z<1$.
+Thus $(a_zj)'=2+O_{z_*}(z)$ almost everywhere.
+The derivative terms in Eq.~\eqref{Seq:knsquare} are bounded below by
+$d(\kappa k+2\ell)-M_D d(\rho+\sqrt{m_1}z)$ for a fixed $M_D$.
+Using $c_3 x^2-M_Ddx\ge-M_D^2d^2/(4c_3)$ twice gives the lower bound
+\begin{equation}
+d(\sqrt{\lambda_d}\,\mathcal E-\lambda_d)-M_D^2d^2/(2c_3)
+\label{Seq:knlower}
+\end{equation}
+on the multiplier. No division by an angular slope enters this argument.
+
+\paragraph*{From the tests to the threshold.}
+The function $\sqrt{\lambda_d}\,\mathcal E-\lambda_d$ vanishes at $\mathcal E^2$
+with derivative $-1/2$. Its second derivative is uniformly bounded on $I$.
+Let $M_*$ bound the absolute errors in Eqs.~\eqref{Seq:knupper} and~\eqref{Seq:knlower}
+in units of $d^2$ for small $d>0$. Fix $C_*>4M_*$. Since $d=0$ on the graph,
+we may finally restrict to $|d|$ sufficiently small that
+$\mathcal E^2\pm C_*d\in I$ and the derivative is at most $-1/4$ between them.
+This last restriction changes none of the constants. Everywhere in this
+neighbourhood with $d>0$, the form is nonnegative at
+$\eta_-=(\mathcal E^2-C_*d)/d^2$ and admits a negative test at
+$\eta_+=(\mathcal E^2+C_*d)/d^2$. For $0\le\eta\le\eta_-$,
+\[
+D+\eta W=(1-\eta/\eta_-)D+(\eta/\eta_-)(D+\eta_- W)\ge0 .
+\]
+Hence $\eta_-\le\etac\le\eta_+$, proving Eq.~\eqref{Seq:kndepth} with a single $C_*$.
+
+\paragraph*{Conversion to spin excess.}
+On compact subsets away from $q_0$, $\chic N_c$ is bounded away from zero and
+$d=(N_c+2\chic P_c/\kappa_c)\delta+O(\delta^2)$ with linear coefficient bounded
+away from zero. Thus $\mathcal E=\mathcal E_c+O(\delta)$, and
+Eq.~\eqref{Seq:kndepth} gives Eq.~\eqref{Seq:knconstant} uniformly there.
+
+To track the losses at the endpoint, keep $q<q_0$ and put $\sigma=\beta+\chic$.
+By compactness, for uniformly small $\delta>0$ the whole segment
+$\chic\le x\le\chi=\chic+\delta$ at fixed $q,\beta$ lies in the neighbourhood
+just constructed. Denote evaluation at spin $x$ by an argument $x$.
+The strip estimates and smoothness yield
+\[
+\partial_x d(x)\asymp\beta+x,\qquad m_1(x)\asymp x(\beta+x),
+\qquad |m_1'(x)|\le M_m(\beta+x)
+\]
+with a fixed bound $M_m$. The last estimate follows
+from $m_1=xN$ and bounded $N'$. Since $d(\chic)=0$ and
+$\partial_xd>0$ on $(\chic,\chi]$, Eq.~\eqref{Seq:kndepth} applies
+throughout this half-open segment. Put $s_c=\partial_\chi d|_{\chi=\chic}$
+and $\bar s=d/\delta$. Averaging the derivative on the segment and using
+bounded second derivatives gives
+\[
+s_c\asymp\sigma,\qquad \bar s\asymp\sigma+\delta,\qquad
+|\bar s-s_c|=O(\delta).
+\]
+Rationalising the difference of square roots using the larger-spin endpoint
+in the denominator gives
+\[
+|\sqrt{m_1(\chi)}-\sqrt{m_1(\chic)}|
+\le\frac{M_m\delta(\sigma+\delta)}{\sqrt{m_1(\chi)}}
+=O\left(\delta\sqrt{\frac{\sigma+\delta}{\chic+\delta}}\right).
+\]
+The remaining term $\sqrt{\kappa P}$ varies by $O(\delta)$ and $d=O(\delta)$.
+Now use
+\[
+\frac{\delta^2\etac}{C(q;\beta)}
+=\left(\frac{s_c}{\bar s}\right)^2
+\frac{\mathcal E^2+O(d)}{\mathcal E_c^2}.
+\]
+The first factor is bounded and differs from one by $O(\delta/(\sigma+\delta))$.
+The second differs from one by at most a constant times the angular error bound,
+since $\mathcal E_c$ is bounded below. This proves Eq.~\eqref{Seq:knrelative}.
+
+At $q=0$, $\chic=\sin\alpha_c$, $R=1+\cos\alpha_c$ and
+Eq.~\eqref{Seq:kncoefficients} gives $P_c=36\Bb\,\chic/R^3$ and $N_c=36\Bb/R^2$.
+Consequently $P_c=c_\rho$, $\chic N_c=2c_\theta$ and
+$N_c+2\chic P_c/\kappa_c=c_\chi$ in Eq.~\eqref{Seq:abc}.
+This recovers Eq.~\eqref{Seq:Cclosed} with a two-sided $O(\delta)$ error, uniform
+through $\beta=0$ for bounded mixing. \hfill$\square$
+
+\subsection{The Reissner--Nordstr\"om endpoint}
+
+With $\epsilon=q/q_0-1$ and the constants of Eq.~\eqref{Seq:knendderiv}, set
+$H=(2+\sqrt6)R_0P_{\rm RN}$ and $F=J_0+P_{\rm RN}/(2\tau)$.
+At $\epsilon=\chi=0$, direct differentiation gives
+$\partial_\epsilon d=q_0^2 P_{\rm RN}/\tau-2q_0^2\partial_{q^2}U=H$,
+where $\partial_{q^2}U$ holds $(r,y)$ fixed. The term $P_{\rm RN}/(2\tau)$ in $F$
+accounts for the quadratic displacement of the horizon. Locally $d$ is an analytic
+function of $(\epsilon,\chi^2)$ plus $\beta\chi$ times another such function by
+parity and linearity in $\beta$. Taylor expansion of these functions and of their
+derivatives gives, uniformly for bounded mixing,
+\begin{align}
+d&=H\epsilon+\beta L_0\chi+F\chi^2+
+O\big(\epsilon^2+(|\epsilon|+\chi^2)(\beta\chi+\chi^2)\big),\label{Seq:kndexpand}\\
+\partial_\chi d&=\beta L_0+2F\chi+O\big((|\epsilon|+\chi^2)(\beta+\chi)\big).
+\label{Seq:kndprime}
+\end{align}
+For any such approach to $(q_0,0)$ with $d>0$, Eq.~\eqref{Seq:kndepth} gives
+$d^2\etac\to\kappa_0P_{\rm RN}$.
+
+\paragraph*{Charge excess at zero spin.}
+For $\chi=0$ the form threshold equals the spherical radial one. Apply the radial
+inequality at each angle and use nonnegativity of angular energy in one direction,
+and test with angularly constant functions in the other. Since $m_1=0$,
+$d=H\epsilon+O(\epsilon^2)$ and $\kappa P=\kappa_0P_{\rm RN}+O(\epsilon)$,
+\begin{equation}
+\epsilon^2\etac=\frac{\kappa_0P_{\rm RN}}{H^2}+O(\epsilon)
+=\frac{1}{4(96+6\sqrt6)}+O(\epsilon),\qquad\epsilon\downarrow0 .
+\label{Seq:knRN}
+\end{equation}
+This proves the leading coefficient for the full exterior form. It coincides with
+the coefficient in Hod's ground-state WKB formula~\cite{Hod2023RN},
+Eq.~(40) of the arXiv version, for $\eta=-\bar\eta_{\rm H}$ at $M=1$.
+For example, the radial linear model has kinetic weight $\kappa\rho$ and potential
+$\eta(P\rho-d)$. Its action integral is
+\[
+\int_0^{d/P}\sqrt{\frac{\eta(d-P\rho)}{\kappa\rho}}\,\dd\rho
+=\frac{\pi}{2}\frac{\sqrt\eta\,d}{\sqrt{\kappa P}},
+\]
+by $\rho=(d/P)\sin^2 u$. The ground-state prescription $\pi/2$ thus gives
+$\eta d^2=\kappa P$ with no angular normalisation factor.
+
+The comparison concerns the coefficient only. We do not identify the form
+threshold with a resonance defined by the printed boundary conditions.
+Hod's Eqs.~(14)--(15) use scalar amplitude $R$, Eq.~(16) imposes decay on
+$\psi$, and Eq.~(18) sets $\psi=rR$. For the static monopole, Eq.~(15)
+in $x=1/r$ has leading coefficient $1-2x+q^2x^2$ on $R_{xx}$ after division
+by $x^2$, with the other coefficients regular at $x=0$.
+Consequently a nonzero solution decaying in $R$ has
+$R=c/r+O(r^{-2})$ with $c\ne0$ by uniqueness for the regular initial-value
+problem. It cannot obey $\psi\to0$ literally. We require no such condition
+and draw no conclusion about radial overtones.
+
+\paragraph*{Spin excess at fixed charge.}
+Let $v=1-q/q_0\downarrow0$. At $\chi=\chic$, $d=0$ and $\chic\to0$ uniformly by
+Lemma~\ref{Slem:kngraph}. The error in Eq.~\eqref{Seq:kndexpand} is then
+$O(v^2)+o(\beta\chic+\chic^2)$. Absorb the latter term using $L_0,F>0$ to get
+$\beta\chic+\chic^2=O(v)$. Substitution gives
+$\beta L_0\chic+F\chic^2=Hv+O(v^2)$. Taking the positive root yields
+\begin{equation}
+\chic=\frac{2Hv}{\beta L_0+\sqrt{\beta^2L_0^2+4FHv}}\,[1+O(v)] .
+\label{Seq:knttransition}
+\end{equation}
+Indeed the relative error in replacing $Hv+O(v^2)$ by $Hv$ inside the
+rationalised root is $O(v)$ since $\beta^2L_0^2+4FHv\ge4FHv$.
+At $\beta=0$, $\chic\sim\sqrt{Hv/F}$, precluding analytic continuation
+through the endpoint. At fixed $\beta>0$, $\chic\sim Hv/(\beta L_0)$.
+By Eq.~\eqref{Seq:kndprime},
+$(\partial_\chi d|_c)^2=\beta^2 L_0^2+4FHv+O(v(\beta^2+v))$.
+By parity $\kappa_c P_c=\kappa_0P_{\rm RN}+O(v)$ and $\chic N_c=O(v)$.
+Thus
+\begin{equation}
+C(q;\beta)=\frac{\kappa_0P_{\rm RN}}{\beta^2 L_0^2+4FHv}\,[1+O(\sqrt v)] .
+\label{Seq:kntransition}
+\end{equation}
+The square root of the angular contribution produces the
+$O(\sqrt v)$ relative error in Eq.~\eqref{Seq:kntransition}.
+The leading terms can converge slowly. For example, at $q=0.95$, $\beta=1$,
+the pole equation gives $\chic\simeq0.02220$ numerically, whereas the leading
+expression in Eq.~\eqref{Seq:knttransition} gives $0.02418$.
+
+At zero mixing $vC(q;0)\to\kappa_0P_{\rm RN}/(4FH)$, whereas for fixed nonzero mixing
+$\beta^2 C(q;\beta)\to\kappa_0P_{\rm RN}/L_0^2$. At $q=q_0$ itself,
+Eqs.~\eqref{Seq:kndepth} and~\eqref{Seq:kndexpand} give
+$\chi^4\etac\to\kappa_0P_{\rm RN}/F^2$ for $\beta=0$ and
+$\chi^2\etac\to\kappa_0P_{\rm RN}/(\beta L_0)^2$ for fixed $\beta>0$.
+
+\paragraph*{Two sources of nonuniformity.}
+Integrating Eq.~\eqref{Seq:kndprime} from $\chic$ to $\chi=\chic+\delta$ gives
+$d=\delta[\beta L_0+F(2\chic+\delta)](1+O(v+\chi^2))$.
+The term $F\delta$ matters when $\beta+\chic$ is comparable to or smaller than $\delta$.
+There is also a loss from the angular square root in Eq.~\eqref{Seq:knrelative}.
+Indeed fix $\beta>0$ and take $\delta=\chic\to0$. Then $v=O(\chic)$,
+$N=\beta L_0+O(\chic)$ and $\kappa P=\kappa_0P_{\rm RN}+O(\chic)$
+at both spins $\chic,2\chic$. Moreover $s_c/\bar s=1+O(\chic)$.
+Expanding the ratio used in the proof of Eq.~\eqref{Seq:knrelative} gives
+\[
+\frac{\delta^2\etac}{C(q;\beta)}-1
+=2(\sqrt2-1)\sqrt{\frac{2\beta L_0}{\kappa_0P_{\rm RN}}}\,\sqrt{\chic}
++O(\chic).
+\]
+In particular a relative $O(\delta/(\beta+\chic))$ estimate alone cannot hold
+uniformly up to this endpoint.

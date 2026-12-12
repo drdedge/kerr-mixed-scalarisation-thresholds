@@ -57,11 +57,10 @@ the classical-solution and axis statements of Sec.~IV~D, and shows that for $\et
 evolution extends to a unitary group on the finite-energy space. Section~\ref{Ssec:kn} proves
 Proposition~6 (Kerr--Newman onset and monotonicity) and labels each part; Proposition~6 is also
 formalised in Lean, parts~(b) and~(c) by a different route.
-Section~\ref{Ssec:gaps} lists what remains open.
+Section~\ref{Ssec:knsharp} proves Theorem~7 on the charged quadratic form,
+including the endpoint limits. Section~\ref{Ssec:gaps} lists what remains open.
 
-\noindent\emph{Version~2} (2026-12-12).
-Changes since version~1: Proposition~6 is now verified in Lean (status line, status table and a paragraph on the Lean
-proof in Sec.~S3); three wording corrections in Sec.~S3.
+\noindent\emph{Version~3.}
 \end{abstract}
 
 \maketitle
@@ -141,15 +140,17 @@ C(\beta)=\frac{\sin\alpha_c\cos^{2}\!\alpha_c\,(1+\cos\alpha_c)^{2}}{18\Bb}
 \Big[1+\sqrt{\frac{\cos\alpha_c}{1+\cos\alpha_c}}\,\Big]^{2}.
 \label{Seq:Cclosed}
 \end{equation}
-More precisely, for fixed $\beta$ there are constants $K,K'$ such that
-$C-K\delta^{1/3}\le\delta^{2}\bar\eta_c\le C+K'\delta$ for all small $\delta>0$.
+For bounded $\beta$ and small $\delta>0$ one has
+$|\delta^2\bar\eta_c-C(\beta)|\le K\delta$ with a uniform constant,
+by Theorem~\ref{Sthm:knsharp} at $q=0$.
 \end{enumerate}
 \end{thmthree}
 
-\noindent\emph{Status: proved} (Sec.~\ref{Ssec:rates}). Part~(i) uses Theorem~1 of the main
-text; part~(ii) uses only Lemmas~\ref{Slem:hardy}--\ref{Slem:moments} below, except
-Lemma~\ref{Slem:compact}, which is not used in this section (it is used in
-Sec.~\ref{Ssec:spectral}). So Theorem~3 does not depend on the Rellich--Kondrachov theorem.
+\noindent\emph{Proof structure.} Part~(i) uses Theorem~1 of the main text.
+This section proves the limit and a weaker, fixed-$\beta$ estimate
+by localisation (Sec.~\ref{Ssec:rates}). The stronger rate follows
+from Sec.~\ref{Ssec:knsharp}. Neither argument uses
+Lemma~\ref{Slem:compact}, which enters Sec.~\ref{Ssec:spectral}.
 
 \subsection{Setting}
 \label{Ssec:setting}
@@ -322,7 +323,7 @@ $(-\pi/2,3\pi/2)$ the cosine is negative exactly when its argument exceeds $\pi/
 $\psi>3\alpha_c$, i.e.\ $y/r>\tau_c$. Let $\beta=0$. Then $|\psi|\le3\alpha<3\pi/2$, and
 $\cos\psi<0$ iff $|\psi|>\pi/2=3\alpha_c$. For the box: on the north cap
 $\tau_c(\rp+\rho)<\chi\cos\theta\le\chi$, so $\rho<\rp(\tau_\chi-\tau_c)/\tau_c$; and
-$\cos\theta>\tau_c\rp/\chi=\tau_c/\tau_\chi$, so $1-\cos\theta<(\tau_\chi-\tau_c)/\tau_c$. Use
+$\cos\theta>\tau_c\rp/\chi=\tau_c/\tau_\chi$, so $1-\cos\theta<(\tau_\chi-\tau_c)/\tau_\chi$. Use
 $1-\cos\theta=2\sin^{2}(\theta/2)\ge2\theta^{2}/\pi^{2}$ on $[0,\pi]$,
 $\tau_\chi-\tau_c\le\tau'_{\max}\delta$, and $\rp\le\rc$ ($\rp$ decreases in $\chi$).
 \end{proof}
@@ -675,18 +676,18 @@ C-K\delta^{1/3}\le\delta^{2}\etac\le C+K'\delta,\qquad K=\frac{4K_9}{c_\chi},\qu
 K'=\frac{4e(2C)}{c_\chi}+1 ,
 \label{Seq:rates}
 \end{equation}
-and hence Eq.~\eqref{Seq:Cosc}. With Lemma~\ref{Slem:C} this proves Theorem~3. Table~\ref{Stab:errors}
-lists every error term.
+and hence Eq.~\eqref{Seq:Cosc}. With Lemma~\ref{Slem:C} this proves the limit in Theorem~3.
+Table~\ref{Stab:errors} lists the errors for this localisation proof.
 
 \emph{The constants $K$, $K'$ and $\delta_0$ are not computed.} $K$ and $K'$ are given by the
 formulas above, but these contain the Taylor constant $H_2$, which is not computed; $\delta_0$ is
 defined by the smallness conditions in Corollary~\ref{Scor:upper}, (L1)--(L5) and the proof of
 Proposition~\ref{Sprop:lower}, which we have not evaluated. The exponent $\frac13$ comes from the
-fixed-shape IMS partition and is not expected to be optimal: the numerics of the main text
-indicate $\delta^{2}\etac=C+C_1\delta+O(\delta^{2})$.
+fixed-shape IMS partition. Section~\ref{Ssec:knsharp} improves the lower error
+to $O(\delta)$ without establishing an expansion to the next order.
 
 \begin{table}[h]
-\caption{Error terms in the proof of Theorem~3 (with $\eta=\lambda/\delta^{2}$, $\Lambda=
+\caption{Errors in the fixed-$\beta$ localisation proof of the limit in Theorem~3 (with $\eta=\lambda/\delta^{2}$, $\Lambda=
 \delta^{-1/6}$). ``Size'' is the bound in units of $N_0$ (upper bound) or of $\int v_0^{2}\theta$
 (lower bound); ``effect'' is the resulting change of $\delta^{2}\etac$.}
 \label{Stab:errors}
@@ -719,9 +720,10 @@ outer region & $V\ge0$ (Lemma~\ref{Slem:box}), $\eta V\ge\mathrm{err}$ on $\math
 \begin{remark}[Uniformity]
 For $\beta>0$ the window $\delta_1$ of Lemma~\ref{Slem:box} shrinks as $\beta\to0^{+}$, because
 $d_*=2\gamma/3$: the second (southern) cap appears at $\sin(\pi/6+\gamma/3)\to\chic$. The estimates
-are for each fixed $\beta$ and are not uniform as $\beta\to0^{+}$; the two-cap version of
-Sec.~\ref{Ssec:beta0} applies only at $\beta=0$. The constants also degenerate as $\chic\to0$
-($|\beta|\to\infty$).
+of this particular proof apply at fixed $\beta$. The two-cap version of
+Sec.~\ref{Ssec:beta0} treats $\beta=0$ separately. The hemisphere comparison of
+Sec.~\ref{Ssec:knsharp} covers the joint limit $\delta,\beta\to0$ uniformly.
+No uniformity as $|\beta|\to\infty$ is asserted.
 \end{remark}
 
 %=====================================================================================
@@ -1362,6 +1364,7 @@ Phase bound, strict converse (Lemmas~\ref{Slem:phase}, \ref{Slem:strict}) & prov
 (b) interval $(\chic,\varrho]$, persistence to extremality, $\chic^{2}<(1-q^{2})/2$ & proved (uses Theorem~5); Lean\\
 (c) $\chic(0;\beta)=\chic(\beta)$, strict decrease on $[0,q_{\rm RN})$, $\partial_q\chic(0;\beta)=0$ & proved; Lean\\
 (c) $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$ (Lemma~\ref{Slem:endpoint}) & proved; Lean\\
+Real analyticity on $|Q|<M q_{\rm RN}$ and implicit derivative & Lean (signed charge)\\
 $\partial_qh_+<0$ & proved where $\Psi_++\gamma\le\pi/2$ (incl.\ threshold surface); false in general\\
 \hline
 \end{tabular}
@@ -1389,17 +1392,16 @@ $\partial_q\chic(0;\beta)=0$ follows from a two-sided bound
 $\chic(0;\beta)-Cq^{2}\le\chic(q;\beta)\le\chic(0;\beta)$ for small $q$ (in Lean, a two-sided
 derivative in $Q$ at $Q=0$, equivalent to the one-sided statement because $\chic$ is even in $Q$),
 and the limit $\chic\to0$ as $q\uparrow q_{\rm RN}$ from an explicit upper bound on $\chic^{2}$.
-What Lean does not contain: the continuous extension of $\GB+\beta\Pont$ itself to the horizon and
-the axis, so (a) is stated for the polynomial $\Sigma^{6}(\GB+\beta\Pont)$; strict positivity of
-$\min(h_+,h_-)$ for $\chi<\chic$ (uniqueness of the root; proved on paper in
-Sec.~\ref{Ssec:knb}); continuity and differentiability of $q\mapsto\chic(q;\beta)$ for $q>0$,
-including the $C^{1}$ regularity on $[0,q_{\rm RN})$ and the implicit-function formula,
-Eq.~\eqref{Seq:dchic}, which remain paper proofs; and the small-charge coefficient
-$(3-\sqrt3)/6$ of the main text, which is a SymPy result. Proposition~6 claims none of these beyond
-the first; the Lean entry in the status table for part~(c) refers to the statements of the
-proposition, not to Eq.~\eqref{Seq:dchic}.
+The subsequent regularity proof in Lean applies the analytic implicit-function
+theorem to the horizon equation. It verifies real analyticity in signed charge
+on $|Q|<M q_{\rm RN}$ and the implicit derivative in the polynomial variables
+(equivalent to Eq.~\eqref{Seq:dchic} after rescaling).
+The continuous extension of the invariant itself to the axis and horizon and
+the strict positivity below the first root in Sec.~\ref{Ssec:knb} remain paper
+arguments. The small-charge coefficient $(3-\sqrt3)/6$ is a SymPy calculation.
 
-%=====================================================================================
+\input{sharp_supplement}
+
 \section{What remains open}
 \label{Ssec:gaps}
 
@@ -1411,18 +1413,15 @@ that is regular across the future horizon lies in $D(T_\eta)$, and we make no cl
 regularity of $e^{kt}v$ across the future horizon (the H\"older behaviour mentioned in Sec.~IV~D of
 the main text is an expectation). Part (b) states growth for generic compactly supported data
 instead.
-\item[G2.] \emph{Uniformity in $\beta$.} The estimates of Sec.~\ref{Ssec:sharp} hold for each fixed
-$\beta$. They are not uniform as $\beta\to0^{+}$, because the window $\delta_1(\beta)$ of
-Lemma~\ref{Slem:box} tends to $0$ (the second cap appears at $\sin(\pi/6+\gamma/3)\to\chic$); so
-Theorem~3 gives no information on the joint limit $\beta\to0^{+}$, $\delta\to0$. The constants also
-degenerate as $|\beta|\to\infty$.
+\item[G2.] \emph{Unbounded mixing.} The two-cap argument of
+Sec.~\ref{Ssec:knsharp} covers bounded mixing through zero, including Kerr.
+We do not prove a bound uniform as $|\beta|\to\infty$.
 \item[G3.] \emph{The Taylor constant.} $H_2$ (Lemma~\ref{Slem:taylor}) is finite but has not been
 computed with a certified bound. Hence $K$, $K'$ and $\delta_0$ in Eq.~\eqref{Seq:rates} have no
 numerical value; Theorem~3 is a statement about the limit and the orders of the corrections only.
-\item[G4.] \emph{Rates.} The exponent $\frac13$ of the lower rate comes from the fixed-shape IMS
-partition and is not expected to be optimal. The main-text numerics indicate
-$\delta^{2}\etac=C+C_1\delta+O(\delta^{2})$, with $C_1$ known numerically only; a proof of an
-$O(\delta)$ lower rate, or a formula for $C_1$, is not given.
+\item[G4.] \emph{Next order.} Section~\ref{Ssec:knsharp} gives a two-sided
+$O(\delta)$ remainder after rescaling, improving the earlier Kerr lower rate.
+We do not prove existence or a formula for the linear coefficient $C_1$.
 \item[G5.] \emph{Scope of Theorem~4.} Only the $m=0$ sector is treated. Simplicity and positivity of
 the ground state are not shown. At $\eta=\etac$ we do not decide whether $0$ is an eigenvalue (the
 Remark in Sec.~\ref{Ssec:scope} states the expectation). Existence of the classical solution
