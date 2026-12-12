@@ -1,0 +1,1394 @@
+% supplement_C.tex -- Supplemental Material for paper_C.tex (revtex4-2, PRD style)
+\documentclass[aps,prd,onecolumn,superscriptaddress,nofootinbib,longbibliography]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\makeatletter
+\renewcommand{\p@subsection}{}
+\makeatother
+
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{theoremS}[lemma]{Theorem}
+\newtheorem*{thmthree}{Theorem 3 of the main text}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\GB}{\mathcal{G}}
+\newcommand{\Pont}{\mathcal{P}}
+\newcommand{\Hd}{\mathcal{H}_D}
+\newcommand{\Lw}{\mathcal{L}}
+\newcommand{\Qf}{\mathcal{Q}}
+\newcommand{\rp}{r_{+}}
+\newcommand{\rc}{r_{c}}
+\newcommand{\chic}{\chi_{c}}
+\newcommand{\etac}{\eta_{c}}
+\newcommand{\Bb}{\sqrt{1+\beta^{2}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cmin}{c_{\min}}
+\newcommand{\Vlin}{V_{\rm lin}}
+\newcommand{\TBox}{\mathfrak{B}}
+\newcommand{\Wc}{\mathcal{W}}
+\newcommand{\Fc}{\mathcal{F}}
+\newcommand{\Ext}{\overline{\mathcal{O}}}
+
+\begin{document}
+
+\title{Supplemental Material for: Exact geometric thresholds for mixed Gauss--Bonnet and
+Chern--Pontryagin couplings on Kerr and Kerr--Newman black holes}
+
+\author{David S. Edgeley}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+Section~\ref{Ssec:sharp} gives a complete proof of Theorem~3 of the main text (sharp
+near-threshold coupling). Section~\ref{Ssec:spectral} proves Theorem~4, gives short arguments for
+the classical-solution and axis statements of Sec.~IV~D, and shows that for $\eta<\etac$ the
+evolution extends to a unitary group on the finite-energy space. Section~\ref{Ssec:kn} proves
+Proposition~6 (Kerr--Newman onset and monotonicity) and labels each part.
+Section~\ref{Ssec:gaps} lists what remains open.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================================
+\section*{Conventions of this Supplement}
+
+\paragraph*{Evidence labels.} \emph{Proved}: the argument is complete here. It uses only
+elementary analysis and the Lean-verified Theorems~1 and~5 of the main text, where these are
+named. \emph{Proved modulo standard results}: the argument is complete except for textbook
+theorems, each of which is named (Sec.~\ref{Ssec:standard}). \emph{Verified numerically}: no
+proof is given. \emph{Not proved}: neither.
+
+\paragraph*{Notation.} We use the notation of the main text ($c_\chi,c_\theta,c_\rho$,
+$\kappa_c$, $\Bb$, $\alpha_c$, $\gamma$, $\delta=\chi-\chic$, $\Hd$, $q_\eta=D+\eta W$, $w$, $V$,
+$\Sigma$, $\Delta$, $\Lw$, $\Qf$, $T_\eta$, $A$, $B$, $h_\pm$). To avoid the symbol clashes of
+the main text, some auxiliary symbols differ from its appendices:
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Quantity & This Supplement & Main text, Appendix A/B\\
+\hline
+oscillator constants (Lemmas~\ref{Slem:radial}, \ref{Slem:angular}) & $a_1,b_1,b_2$ & $A,B$\\
+oscillator decay rates (Lemmas~\ref{Slem:radial}, \ref{Slem:angular}) & $s_1$, $s_2$ & $\lambda$\\
+$\tan(\alpha/2)$, $\tan(\alpha_c/2)$ & $\tau_\chi$, $\tau_c$ & $t$, $t_c$\\
+Gaussian trial parameters & $p_1,p_2$ & $p,q$\\
+cut-off profiles & $\phi_0$ (upper bound), $g_0$ (IMS) & $\zeta_0$, $g_0$\\
+cut-off radius of the trial function & $Z_0=1/8$ & $\tau=1/8$\\
+coupling in units of $\delta^{-2}$ & $\lambda=\delta^{2}\eta$ & $\Lambda$\\
+localisation scale & $\Lambda$ & $L$\\
+Taylor constant & $H_2$ & $K_1$\\
+$\min(c_\theta,c_\rho)$ & $\cmin$ & $m$\\
+error terms of the upper bound & $e(\lambda)$ & $E(\Lambda)$\\
+IMS error constant & $e_0$ & $E_0$\\
+$V\sin\theta/w$ & $\Upsilon$ & ---\\
+\hline
+\end{tabular}
+\end{center}
+$K$ and $K'$ denote the rate constants of Theorem~3; $K_W$ (Lemma~\ref{Slem:compact}) and $K_9$
+(Proposition~\ref{Sprop:lower}) are defined where they appear, and no other $K$ is used. The
+Kretschmann scalar does not appear in this Supplement. $L(r)$ is the Hardy function of
+Lemma~\ref{Slem:hardy}. Throughout Secs.~\ref{Ssec:sharp} and~\ref{Ssec:spectral}, $M=1$, so
+$\bar\eta=\eta$. In Secs.~\ref{Ssec:sharp} and~\ref{Ssec:spectral}, $\alpha_c=\pi/6-\gamma/3$ and
+$\chic=\chic(\beta)=\sin\alpha_c$ refer to Kerr. In Sec.~\ref{Ssec:kn}, $\chic(q;\beta)$ is the
+Kerr--Newman critical spin and $\alpha_q$ the corresponding angle (Sec.~\ref{Ssec:knb}); at $q=0$
+they reduce to $\chic(\beta)$ and $\alpha_c$.
+
+%=====================================================================================
+\section{Complete proof of Theorem 3}
+\label{Ssec:sharp}
+
+\subsection{Statement}
+Recall $\gamma=\arctan|\beta|$, $\alpha_c=\pi/6-\gamma/3$, $\chic=\sin\alpha_c$,
+$\rc=1+\cos\alpha_c$, $\kappa_c=2\cos\alpha_c$, and
+\begin{equation}
+c_\chi=\frac{36\Bb}{\rc^{2}\cos\alpha_c},\qquad
+c_\theta=\frac{18\Bb\,\chic}{\rc^{2}},\qquad
+c_\rho=\frac{36\Bb\,\chic}{\rc^{3}} .
+\label{Seq:abc}
+\end{equation}
+
+\begin{thmthree}[Sharp near-threshold coupling]
+Let $\beta\in\mathbb{R}$ and $0<\chi<1$.
+\begin{enumerate}
+\item[(i)] $\etac(\chi,\beta)<\infty$ if and only if $\chi>\chic(\beta)$. Moreover
+$\etac\ge1/C_W>0$ for all $\chi$.
+\item[(ii)] With $\delta=\chi-\chic(\beta)$,
+\begin{equation}
+\lim_{\delta\downarrow0}\delta^{2}\,\bar\eta_c(\chi,\beta)=C(\beta)
+=\frac{\big(\sqrt{\kappa_c c_\rho}+2\sqrt{c_\theta}\big)^{2}}{c_\chi^{2}} ,
+\label{Seq:Cosc}
+\end{equation}
+that is,
+\begin{equation}
+C(\beta)=\frac{\sin\alpha_c\cos^{2}\!\alpha_c\,(1+\cos\alpha_c)^{2}}{18\Bb}
+\Big[1+\sqrt{\frac{\cos\alpha_c}{1+\cos\alpha_c}}\,\Big]^{2}.
+\label{Seq:Cclosed}
+\end{equation}
+More precisely, for fixed $\beta$ there are constants $K,K'$ such that
+$C-K\delta^{1/3}\le\delta^{2}\bar\eta_c\le C+K'\delta$ for all small $\delta>0$.
+\end{enumerate}
+\end{thmthree}
+
+\noindent\emph{Status: proved} (Sec.~\ref{Ssec:rates}). Part~(i) uses Theorem~1 of the main
+text; part~(ii) uses only Lemmas~\ref{Slem:hardy}--\ref{Slem:moments} below, except
+Lemma~\ref{Slem:compact}, which is not used in this section (it is used in
+Sec.~\ref{Ssec:spectral}). So Theorem~3 does not depend on the Rellich--Kondrachov theorem.
+
+\subsection{Setting}
+\label{Ssec:setting}
+Let $0<\chi<1$. The problem depends on $a$ only through $a^{2}$ and $y=a\cos\theta$, and
+$\theta\mapsto\pi-\theta$ preserves $D$ and $\dd\mu$ and maps $y\to-y$; so we take $a=\chi>0$. Put
+$r_\pm=1\pm\sqrt{1-\chi^{2}}$, $\kappa=\kappa(\chi)=r_+-r_-=2\sqrt{1-\chi^{2}}$, $\rho=r-\rp$, so that
+\begin{equation}
+\Delta=\rho(\rho+\kappa)\quad\text{exactly}.
+\label{Seq:Delta}
+\end{equation}
+Let $\Omega=(\rp,\infty)\times(0,\pi)$, $\dd\mu=\sin\theta\,\dd r\,\dd\theta$, $y=\chi\cos\theta$,
+$\zeta=r+iy$, $\Sigma=r^{2}+y^{2}$, and
+\begin{equation}
+V=\Sigma(\GB+\beta\Pont)=\frac{48\,\mathrm{Re}[(1+i\beta)\zeta^{6}]}{\Sigma^{5}},\qquad
+D[v]=\int_\Omega|\nabla v|_A^{2}\,\dd\mu,\quad |\nabla v|_A^{2}:=\Delta v_r^{2}+v_\theta^{2},\qquad
+W[v]=\int_\Omega Vv^{2}\,\dd\mu ,
+\label{Seq:VDW}
+\end{equation}
+and $q_\eta=D+\eta W$ ($\eta>0$), as in the main text.
+
+\begin{lemma}[Reflection; proved]
+\label{Slem:reflection}
+$\theta\mapsto\pi-\theta$ preserves $D$ and $\dd\mu$ and maps $V$ at $\beta$ to $V$ at $-\beta$.
+Hence $\etac(\chi,\beta)=\etac(\chi,-\beta)$. The right-hand sides of
+Eqs.~\eqref{Seq:Cosc}--\eqref{Seq:Cclosed} depend on $|\beta|$ only.
+\end{lemma}
+\begin{proof}
+$y\mapsto-y$ maps $\zeta\mapsto\bar\zeta$, and $\mathrm{Re}[(1+i\beta)\bar\zeta^{6}]
+=\mathrm{Re}[(1-i\beta)\zeta^{6}]$.
+\end{proof}
+
+From now on $\beta\ge0$, so $\gamma=\arctan\beta$ and $1+i\beta=\Bb\,e^{i\gamma}$.
+
+\subsection{Function space, Hardy bound, zero capacity}
+
+\begin{lemma}[Radial Hardy bound; proved]
+\label{Slem:hardy}
+Let $L(r)=\int_r^\infty\dd r'/\Delta(r')=\kappa^{-1}\ln\big((r-r_-)/(r-\rp)\big)$. For
+$v\in C_c^\infty(\Omega)$ and $(r,\theta)\in\Omega$,
+\begin{equation}
+v(r,\theta)^{2}\le L(r)\int_r^\infty\Delta\,v_r^{2}(r',\theta)\,\dd r' .
+\label{Seq:hardy}
+\end{equation}
+Hence, for measurable $g\ge0$,
+$\int_\Omega g\,v^{2}\dd\mu\le\big[\sup_\theta\int_{\rp}^\infty g(r,\theta)L(r)\dd r\big]D[v]$. In
+particular
+\begin{equation}
+|W[v]|\le C_WD[v],\quad C_W:=48\Bb\int_{\rp}^\infty L\,r^{-4}\dd r;\qquad
+\int_\Omega v^{2}r^{-4}\dd\mu\le C_LD[v],\quad C_L:=\int_{\rp}^\infty L\,r^{-4}\dd r .
+\label{Seq:CW}
+\end{equation}
+Both constants are finite.
+\end{lemma}
+\begin{proof}
+$v(r,\theta)=-\int_r^\infty v_r\,\dd r'$, and Cauchy--Schwarz with weights $\Delta$ and
+$\Delta^{-1}$ gives Eq.~\eqref{Seq:hardy}. Multiply by $g\sin\theta$, integrate, and use
+$\int_r^\infty\Delta v_r^{2}\le\int_{\rp}^\infty\Delta v_r^{2}$. For $W$: $|\mathrm{Re}[(1+i\beta)
+\zeta^{6}]|\le\Bb\,\Sigma^{3}$, so $|V|\le48\Bb/\Sigma^{2}\le48\Bb/r^{4}$. $L$ has an integrable
+logarithmic singularity at $\rp$ and $L(r)\sim1/r$ as $r\to\infty$, so $C_W,C_L<\infty$.
+\end{proof}
+
+$\Hd$ is the closure of $C_c^\infty(\Omega)$ in the norm $\|v\|_{\Hd}^{2}=D[v]+\int v^{2}r^{-4}\dd\mu$.
+On compact subsets of $\Omega$ the weights $\Delta$, $\sin\theta$, $r^{-4}$ are bounded above and
+below, so $\Hd\subset H^{1}_{\rm loc}(\Omega)$. By Eq.~\eqref{Seq:CW},
+$D\le\|\cdot\|^{2}_{\Hd}\le(1+C_L)D$, so $D^{1/2}$ is an equivalent norm on $\Hd$, and $W$ extends
+to a bounded quadratic form on $\Hd$ with $|W|\le C_WD$.
+
+\begin{lemma}[Zero capacity of horizon and axis; proved]
+\label{Slem:capacity}
+Let $\mathcal{T}$ be the set of $v\in C^{1}([\rp,\infty)\times[0,\pi])$ with $v=0$ for $r\ge R$,
+for some $R$; no condition is imposed at $r=\rp$ or $\theta\in\{0,\pi\}$. Then
+$\mathcal{T}\subset\Hd$, and for $v\in\mathcal{T}$ the extended $D[v]$, $W[v]$ equal the integrals
+\eqref{Seq:VDW}.
+\end{lemma}
+\begin{proof}
+For $0<\varepsilon<1$ let $\iota_\varepsilon(s)=0$ for $s\le\varepsilon^{2}$,
+$\iota_\varepsilon(s)=\ln(s/\varepsilon^{2})/\ln(1/\varepsilon)$ for $\varepsilon^{2}\le s\le\varepsilon$,
+$\iota_\varepsilon(s)=1$ for $s\ge\varepsilon$, and $H_\varepsilon=\iota_\varepsilon(\rho)\iota_\varepsilon(\theta)
+\iota_\varepsilon(\pi-\theta)$. Then $vH_\varepsilon$ is Lipschitz with compact support in $\Omega$;
+mollification converges in $H^{1}$ of a compact neighbourhood of its support, where the weights
+are bounded, so $vH_\varepsilon\in\Hd$. Next,
+$\nabla(v-vH_\varepsilon)=(1-H_\varepsilon)\nabla v-v\nabla H_\varepsilon$. The first term tends to
+$0$ in $L^{2}(|\cdot|_A^{2}\dd\mu)$ by dominated convergence. Since each factor of
+$H_\varepsilon$ is at most $1$, $|\nabla H_\varepsilon|_A^{2}\le3\big(\Delta \iota_\varepsilon'(\rho)^{2}
++\iota_\varepsilon'(\theta)^{2}+\iota_\varepsilon'(\pi-\theta)^{2}\big)$. With $\rho\le R$ and
+$\Delta\le(\kappa+R)\rho$ on the support,
+\begin{equation*}
+\int\!\!\int\Delta \iota_\varepsilon'(\rho)^{2}\dd\mu\le2(\kappa+R)\int_{\varepsilon^{2}}^{\varepsilon}
+\frac{\rho\,\dd\rho}{\rho^{2}\ln^{2}(1/\varepsilon)}=\frac{2(\kappa+R)}{\ln(1/\varepsilon)},\qquad
+\int \iota_\varepsilon'(\theta)^{2}\sin\theta\,\dd\theta\le\int_{\varepsilon^{2}}^{\varepsilon}
+\frac{\theta\,\dd\theta}{\theta^{2}\ln^{2}(1/\varepsilon)}=\frac{1}{\ln(1/\varepsilon)} ,
+\end{equation*}
+the latter multiplied by the $r$-length $R$. Since $v$ is bounded,
+$D[v-vH_\varepsilon]\to0$, and $\int(v-vH_\varepsilon)^{2}r^{-4}\dd\mu\to0$ by dominated
+convergence. So $vH_\varepsilon\to v$ in $\Hd$, and $D$, $W$ converge to the integrals (for $W$ by
+Lemma~\ref{Slem:hardy}).
+\end{proof}
+
+\begin{lemma}[Supercritical couplings; proved]
+\label{Slem:E}
+Let $\mathcal{U}=\{\eta>0:\exists v\in\Hd,\ q_\eta[v]<0\}$, so that $\etac=\inf\mathcal{U}$.
+(i) $\mathcal{U}=(\etac,\infty)$ if $\etac<\infty$, and $\mathcal{U}=\emptyset$ otherwise.
+(ii) The same set is obtained with $v$ restricted to $C_c^\infty(\Omega)$ or to $\mathcal{T}$.
+(iii) $\etac=1/\nu_{\max}$ with $\nu_{\max}=\sup_{v\ne0}(-W[v])/D[v]$ ($\etac=\infty$ iff
+$\nu_{\max}\le0$). (iv) $\etac\ge1/C_W>0$.
+\end{lemma}
+\begin{proof}
+If $q_\eta[v]<0$ then $W[v]<0$, so $q_{\eta'}[v]<0$ for all $\eta'\ge\eta$; and $\mathcal{U}$ is
+open because $q_\eta[v]$ is affine in $\eta$. This gives (i). (ii): $q_\eta$ is continuous on
+$\Hd$ and $C_c^\infty(\Omega)\subset\mathcal{T}\subset\Hd$ with $C_c^\infty(\Omega)$ dense
+(Lemma~\ref{Slem:capacity}). (iii) is a rewriting of the definition. (iv): for $\eta<1/C_W$,
+$q_\eta\ge(1-\eta C_W)D\ge0$.
+\end{proof}
+
+\begin{lemma}[$W$ is compact on $\Hd$; proved modulo Rellich--Kondrachov]
+\label{Slem:compact}
+If $v_n\rightharpoonup0$ weakly in $\Hd$, then $W[v_n]\to0$. Consequently the bounded self-adjoint
+operator $K_W$ on $(\Hd,D)$ with $D(K_Wv,v)=-W[v]$ is compact, its largest eigenvalue is
+$\nu_{\max}$, and if $\etac<\infty$ the supremum in Lemma~\ref{Slem:E}(iii) is attained.
+\end{lemma}
+\begin{proof}
+Split $\Omega$ into $\{\rho<\varepsilon\}$, $\{r>R\}$ and $\Omega_{\varepsilon,R}=[\rp+\varepsilon,R]\times(0,\pi)$. By
+Lemma~\ref{Slem:hardy} with $g=|V|\mathbf{1}_{\rho<\varepsilon}$ and $g=|V|\mathbf{1}_{r>R}$, the
+first two contributions are at most $48\Bb\big(\int_{\rp}^{\rp+\varepsilon}+\int_R^\infty\big)
+Lr^{-4}\dd r\cdot\sup_nD[v_n]$, which is small for small $\varepsilon$ and large $R$. On
+$\Omega_{\varepsilon,R}$, the function $\tilde v(x)=v(|x|,\theta(x))$ on the flat shell
+$\{\rp+\varepsilon<|x|<R\}\subset\mathbb{R}^{3}$ satisfies $\|\tilde v\|^{2}_{H^{1}}\lesssim
+D[v]+\int v^{2}r^{-4}\dd\mu$, because $\Delta$ is bounded below and $r$ is bounded there. Weak
+convergence is preserved by this bounded map, and Rellich--Kondrachov gives
+$\int_{\Omega_{\varepsilon,R}}|V|v_n^{2}\dd\mu\to0$. A bounded self-adjoint operator whose
+quadratic form is weakly sequentially continuous is compact, and the remaining statements follow.
+\end{proof}
+
+\subsection{Local geometry at the horizon pole}
+
+Write $\vartheta=\arctan(y/r)\in(-\pi/2,\pi/2)$ (the main text's $\arg\zeta$). Since
+$\zeta=\Sigma^{1/2}e^{i\vartheta}$,
+\begin{equation}
+V=\frac{48\Bb\cos(6\vartheta+\gamma)}{\Sigma^{2}} .
+\label{Seq:phase}
+\end{equation}
+On the closed exterior $|y|/r\le\tau_\chi:=\tan(\alpha/2)=\chi/\rp$, where $\chi=\sin\alpha$,
+with equality only at $(\rp,\theta\in\{0,\pi\})$. Put $\tau_c=\tan(\alpha_c/2)=\chic/\rc$.
+
+\begin{lemma}[Exact negative set; proved]
+\label{Slem:box}
+Let $d_*=2\gamma/3$ $(<\pi/3)$ if $\beta>0$ and $d_*=\pi/3$ if $\beta=0$, and let
+$\alpha_c<\alpha<\alpha_c+d_*$. Then
+\begin{equation}
+\{V<0\}\cap\Omega=\{\chi\cos\theta>\tau_c\,r\}\ (\beta>0),\qquad
+\{V<0\}\cap\Omega=\{|\chi\cos\theta|>\tau_c\,r\}\ (\beta=0).
+\label{Seq:negset}
+\end{equation}
+Fix $\delta_1>0$ with $\chic+\delta_1<1$ and $\arcsin(\chic+\delta_1)<\alpha_c+d_*$, let
+$\tau'_{\max}=\max_{[\chic,\chic+\delta_1]}\dd\tau_\chi/\dd\chi$, and
+\begin{equation}
+A_1=\frac{\rc\,\tau'_{\max}}{\tau_c},\qquad A_2=\frac{\pi^{2}\tau'_{\max}}{2\tau_c} .
+\label{Seq:A1A2}
+\end{equation}
+Then for $0<\delta\le\delta_1$ the north cap $\{\chi\cos\theta>\tau_cr\}$ lies in
+$\{\rho<A_1\delta,\ \theta^{2}<A_2\delta\}$, hence in $\{\rho+\theta^{2}<(A_1+A_2)\delta\}$; for
+$\beta=0$ the south cap lies in the mirror image $\{\rho<A_1\delta,\ (\pi-\theta)^{2}<A_2\delta\}$.
+\end{lemma}
+\begin{proof}
+By Eq.~\eqref{Seq:phase}, $\mathrm{sign}\,V=\mathrm{sign}\cos(\psi+\gamma)$ with
+$\psi=6\vartheta\in[-3\alpha,3\alpha]$, and $3\alpha_c+\gamma=\pi/2$. Let $\beta>0$. Then
+$\gamma+3\alpha<\gamma+3\alpha_c+\pi=3\pi/2$, and
+$\gamma-3\alpha=2\gamma-\pi/2-3(\alpha-\alpha_c)>-\pi/2$ because $3(\alpha-\alpha_c)<2\gamma$. On
+$(-\pi/2,3\pi/2)$ the cosine is negative exactly when its argument exceeds $\pi/2$, i.e.\
+$\psi>3\alpha_c$, i.e.\ $y/r>\tau_c$. Let $\beta=0$. Then $|\psi|\le3\alpha<3\pi/2$, and
+$\cos\psi<0$ iff $|\psi|>\pi/2=3\alpha_c$. For the box: on the north cap
+$\tau_c(\rp+\rho)<\chi\cos\theta\le\chi$, so $\rho<\rp(\tau_\chi-\tau_c)/\tau_c$; and
+$\cos\theta>\tau_c\rp/\chi=\tau_c/\tau_\chi$, so $1-\cos\theta<(\tau_\chi-\tau_c)/\tau_c$. Use
+$1-\cos\theta=2\sin^{2}(\theta/2)\ge2\theta^{2}/\pi^{2}$ on $[0,\pi]$,
+$\tau_\chi-\tau_c\le\tau'_{\max}\delta$, and $\rp\le\rc$ ($\rp$ decreases in $\chi$).
+\end{proof}
+
+\begin{lemma}[Taylor expansion with remainder; proved]
+\label{Slem:taylor}
+Let $F(\rho,\varpi,\chi)=V\big(\rp(\chi)+\rho,\ \theta=\sqrt{\varpi};\ \chi\big)$, where
+$\cos\sqrt{\varpi}=\sum_{k\ge0}(-\varpi)^{k}/(2k)!$ is entire in $\varpi$. $F$ is real-analytic
+on $(-\frac12,\infty)\times\mathbb{R}\times(0,1)$, since there $\Sigma\ge(\rp+\rho)^{2}>0$. Let
+$\TBox=[0,\tfrac14]\times[0,\tfrac14]\times[\chic-\varepsilon_0,\chic+\varepsilon_0]$ with
+$\varepsilon_0=\frac12\min(\chic,1-\chic)$, and
+\begin{equation}
+H_2:=\tfrac12\max_{\TBox}\max_{i,j}|\partial_i\partial_jF|<\infty,\qquad
+\Vlin(\rho,\varpi):=-c_\chi\delta+c_\theta\varpi+c_\rho\rho .
+\label{Seq:H2}
+\end{equation}
+Then $|F(\rho,\varpi,\chi)-\Vlin(\rho,\varpi)|\le H_2(|\delta|+\rho+\varpi)^{2}$ on $\TBox$, with
+$c_\chi,c_\theta,c_\rho$ as in Eq.~\eqref{Seq:abc}.
+\end{lemma}
+\begin{proof}
+Taylor's theorem about $x_0=(0,0,\chic)$ on the convex set $\TBox$, with
+$|\sum_{ij}\partial_i\partial_jF\,h_ih_j|\le\max|\partial^{2}F|(\sum_i|h_i|)^{2}$, reduces the claim
+to $F(x_0)=0$ and $\nabla F(x_0)=(c_\rho,c_\theta,-c_\chi)$. At $x_0$: $r=\rc$, $y=\chic$,
+$\Sigma_0=\rc^{2}+\chic^{2}=2\rc$, $\vartheta=\alpha_c/2$, $6\vartheta+\gamma=\pi/2$. Hence
+$F(x_0)=0$, and in the gradient of Eq.~\eqref{Seq:phase} the term from $\nabla\Sigma^{-2}$
+multiplies $\cos(\pi/2)=0$: $\nabla F=-288\Bb\,\nabla\vartheta/\Sigma_0^{2}=-(72\Bb/\rc^{2})\nabla
+\vartheta$, with $\dd\vartheta=(r\,\dd y-y\,\dd r)/\Sigma$. (i) $\partial_\rho$: $\dd r=1$,
+$\dd y=0$, so $\partial_\rho\vartheta=-\chic/(2\rc)$ and $\partial_\rho F=c_\rho$. (ii)
+$\partial_\varpi$: $\dd y=\chi\,\partial_\varpi\cos\sqrt\varpi|_0=-\chi/2$, so
+$\partial_\varpi\vartheta=-\chic/4$ and $\partial_\varpi F=c_\theta$. (iii) $\partial_\chi$ at
+$\rho=\varpi=0$: $\vartheta=\arctan(\chi/\rp(\chi))=\alpha/2$ exactly (the moving pole), so
+$\partial_\chi\vartheta=1/(2\cos\alpha)$ and $\partial_\chi F=-c_\chi$.
+\end{proof}
+
+$H_2$ exists by analyticity and compactness. It has not been computed or certified (for
+instance by interval arithmetic); it is the only non-explicit input of the proof.
+
+\begin{lemma}[Closed form of $C$; proved]
+\label{Slem:C}
+Let $S:=\sqrt{\kappa_cc_\rho}+2\sqrt{c_\theta}$ and $C:=S^{2}/c_\chi^{2}$. Then $C$ equals
+Eq.~\eqref{Seq:Cclosed}, and
+\begin{equation}
+\sqrt\lambda\,S-\lambda c_\chi=c_\chi\sqrt\lambda\,(\sqrt C-\sqrt\lambda)\qquad(\lambda>0).
+\label{Seq:SaC}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\kappa_cc_\rho=72\Bb\chic\cos\alpha_c/\rc^{3}$ and $4c_\theta=72\Bb\chic/\rc^{2}$, so
+$S=(\sqrt{72\Bb\chic}/\rc)\big(1+\sqrt{\cos\alpha_c/\rc}\big)$. With
+$c_\chi^{2}=1296(1+\beta^{2})/(\rc^{4}\cos^{2}\alpha_c)$ this gives Eq.~\eqref{Seq:Cclosed}.
+Eq.~\eqref{Seq:SaC} is $S=c_\chi\sqrt C$.
+\end{proof}
+
+\subsection{The model oscillator}
+
+\begin{lemma}[Radial oscillator; proved]
+\label{Slem:radial}
+Let $a_1,b_1>0$ and let $f\in C^{1}([0,\infty))$ have compact support, or $f=e^{-s\rho}$ with
+$s>0$. Then
+$\int_0^\infty(a_1\rho f'^{2}+b_1\rho f^{2})\dd\rho\ge\sqrt{a_1b_1}\int_0^\infty f^{2}\dd\rho$,
+with equality for $f=e^{-\sqrt{b_1/a_1}\,\rho}$.
+\end{lemma}
+\begin{proof}
+With $s_1=\sqrt{b_1/a_1}$: $0\le\int a_1\rho(f'+s_1f)^{2}=\int(a_1\rho f'^{2}+b_1\rho f^{2})
++a_1s_1\int\rho(f^{2})'$, and $\int_0^\infty\rho(f^{2})'=-\int_0^\infty f^{2}$. The boundary term
+$[\rho f^{2}]_0^\infty$ vanishes because of the factor $\rho$, so no condition at $\rho=0$ is
+needed.
+\end{proof}
+
+\begin{lemma}[Angular oscillator; proved]
+\label{Slem:angular}
+Let $a_1,b_2>0$ and $f$ as in Lemma~\ref{Slem:radial} (in $\theta$; or
+$f=e^{-s\theta^{2}}$). Then
+$\int_0^\infty(a_1f'^{2}+b_2\theta^{2}f^{2})\theta\,\dd\theta\ge2\sqrt{a_1b_2}\int_0^\infty
+f^{2}\theta\,\dd\theta$, with equality for $f=e^{-\sqrt{b_2/a_1}\,\theta^{2}/2}$.
+\end{lemma}
+\begin{proof}
+With $s_2=\sqrt{b_2/a_1}$: $0\le\int a_1\theta(f'+s_2\theta f)^{2}=\int(a_1f'^{2}+b_2\theta^{2}
+f^{2})\theta+a_1s_2\int\theta^{2}(f^{2})'$, and $\int\theta^{2}(f^{2})'=-2\int\theta f^{2}$; the
+boundary term carries $\theta^{2}$.
+\end{proof}
+
+\begin{corollary}[Proved]
+\label{Scor:osc}
+Let $u\in C^{1}$ have compact support in $(0,\infty)^{2}$, let $a_1,b_1,b_2>0$ and
+$\varepsilon\in[0,1)$. Then
+\begin{equation}
+(1-\varepsilon)\!\int\!\!\int(a_1\rho u_\rho^{2}+u_\theta^{2})\theta\,\dd\rho\,\dd\theta
++\int\!\!\int(b_1\rho+b_2\theta^{2})u^{2}\theta\,\dd\rho\,\dd\theta
+\ge\sqrt{1-\varepsilon}\,\big(\sqrt{a_1b_1}+2\sqrt{b_2}\big)\int\!\!\int u^{2}\theta\,\dd\rho\,\dd\theta .
+\label{Seq:osc}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Lemma~\ref{Slem:radial} with $a_1\to(1-\varepsilon)a_1$ at fixed $\theta$, times $\theta$;
+Lemma~\ref{Slem:angular} with $a_1\to1-\varepsilon$ at fixed $\rho$; Fubini; add.
+\end{proof}
+
+\begin{lemma}[Gaussian moments; proved]
+\label{Slem:moments}
+Let $p_1,p_2>0$, $u_0=e^{-p_1\rho-p_2\theta^{2}}$ and $\dd\nu=u_0^{2}\,\theta\,\dd\rho\,\dd\theta$ on
+$(0,\infty)^{2}$. Then $N_0:=\nu((0,\infty)^{2})=1/(8p_1p_2)$. Under $\nu/N_0$, $\rho$ and
+$\theta^{2}$ are independent exponential variables with rates $2p_1$ and $2p_2$, so
+$\langle\rho\rangle=1/(2p_1)$, $\langle\rho^{2}\rangle=1/(2p_1^{2})$,
+$\langle\theta^{2}\rangle=1/(2p_2)$, $\langle\theta^{4}\rangle=1/(2p_2^{2})$. Also
+$\partial_\rho u_0=-p_1u_0$ and $\partial_\theta u_0=-2p_2\theta u_0$.
+\end{lemma}
+\begin{proof}
+$\theta\,\dd\theta=\frac12\dd(\theta^{2})$; the rest is the exponential distribution.
+\end{proof}
+
+\subsection{Proof of part (i)}
+If $\chi\le\chic(\beta)$, Theorem~1(ii) of the main text gives $V>0$ on $\Omega$. Then
+$W\ge0$ on $C_c^\infty(\Omega)$, hence on $\Hd$ by continuity, so $q_\eta\ge D\ge0$ and
+$\mathcal{U}=\emptyset$, i.e.\ $\etac=\infty$. If $\chi>\chic(\beta)$, Theorem~1(i) gives a point
+with $r>\rp$ where $V<0$. $V$ is a continuous function of $(r,\cos\theta)$, so $V<0$ on an open
+subset of $\Omega$. For $0\ne\varphi\in C_c^\infty$ supported there, $W[\varphi]<0$ and
+$\etac\le D[\varphi]/(-W[\varphi])<\infty$. The bound $\etac\ge1/C_W$ is
+Lemma~\ref{Slem:E}(iv). \hfill$\square$
+
+\subsection{Upper bound}
+\label{Ssec:upper}
+
+\begin{proposition}[Proved]
+\label{Sprop:upper}
+Let $\lambda>0$, $\eta=\lambda/\delta^{2}$, and $0<\delta\le\varepsilon_0$ with
+$c_\chi\delta\le\cmin/8$, where $\cmin=\min(c_\theta,c_\rho)$. Let $\phi_0\in C^\infty(\mathbb{R})$,
+$0\le\phi_0\le1$, $\phi_0=1$ on $(-\infty,1]$, $\phi_0=0$ on $[2,\infty)$, $\Phi_0=\|\phi_0'\|_\infty$,
+and define
+\begin{equation}
+p_1=\sqrt{\eta c_\rho/\kappa},\quad p_2=\tfrac12\sqrt{\eta c_\theta},\quad
+u_0=e^{-p_1\rho-p_2\theta^{2}},\quad v=u_0\,\phi_0(Z/Z_0),\quad Z=\rho+\theta^{2},\quad Z_0=\tfrac18 .
+\label{Seq:trial}
+\end{equation}
+Then $v\in\Hd$ and, with $N_0=1/(8p_1p_2)$ and $\mu_0=\min\big(\sqrt{\lambda c_\rho/\kappa_c},
+\tfrac12\sqrt{\lambda c_\theta}\big)$,
+\begin{equation}
+\frac{q_\eta[v]}{N_0}\le-\frac{c_\chi\sqrt\lambda(\sqrt\lambda-\sqrt C)}{\delta}+e(\lambda)
++8p_1p_2\Big(\frac{\Phi_0(p_1+p_2)}{2}+4\Phi_0^{2}\Big)e^{-\mu_0/(4\delta)},
+\label{Seq:upper}
+\end{equation}
+\begin{equation}
+e(\lambda):=\frac12+3H_2\Big(\lambda+\frac{\kappa_c}{2c_\rho}+\frac{2}{c_\theta}\Big)
++\frac{c_\chi\sqrt\lambda}{6\sqrt{c_\theta}} .
+\label{Seq:elambda}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The support of $v$ lies in $\{Z\le\frac14\}$, so $\rho\le\frac14$ and $\theta\le\frac12$; $v$ is
+smooth up to the horizon and the axis and vanishes for large $r$ and near $\theta=\pi$. So
+$v\in\mathcal{T}\subset\Hd$, and $D[v]$, $W[v]$ are the integrals (Lemma~\ref{Slem:capacity}).
+Since $\kappa\le\kappa_c$ ($\kappa$ decreases in $\chi$), $p_1,p_2\ge\mu_0/\delta$.
+
+\emph{Kinetic term.} On the support, $\sin\theta\le\theta$ and $\Delta=\kappa\rho+\rho^{2}\le1$.
+Write $v_\rho^{2}=\phi_0^{2}u_{0,\rho}^{2}+R_\rho$ and $v_\theta^{2}=\phi_0^{2}u_{0,\theta}^{2}
++R_\theta$, where $R_\rho,R_\theta$ contain $\phi_0'$ and vanish off the annulus
+$\{Z_0\le Z\le2Z_0\}$. There $u_0^{2}\le e^{-2\min(p_1,p_2)Z}\le e^{-\mu_0/(4\delta)}$, and by
+Lemma~\ref{Slem:moments} and $\theta^{2}\le\frac14$,
+$\Delta|R_\rho|+|R_\theta|\le\big(2\Phi_0(p_1+p_2)/Z_0+2\Phi_0^{2}/Z_0^{2}\big)u_0^{2}$. The annulus
+has $\int\!\!\int\theta\,\dd\rho\,\dd\theta\le\frac14\cdot\frac18$. Hence, extending the remaining
+non-negative integrand to $(0,\infty)^{2}$,
+\begin{equation}
+D[v]\le\int\!\!\int_{(0,\infty)^{2}}\big((\kappa\rho+\rho^{2})u_{0,\rho}^{2}+u_{0,\theta}^{2}\big)
+\theta\,\dd\rho\,\dd\theta+R_{\rm cut}
+=N_0\Big(\frac{\kappa p_1}{2}+\frac12+2p_2\Big)+R_{\rm cut},
+\label{Seq:kin}
+\end{equation}
+where $R_{\rm cut}:=\int\!\!\int(\Delta R_\rho+R_\theta)\theta\,\dd\rho\,\dd\theta$ satisfies
+$|R_{\rm cut}|\le\big(\Phi_0(p_1+p_2)/2+4\Phi_0^{2}\big)e^{-\mu_0/(4\delta)}$. The term
+$N_0/2=N_0p_1^{2}\langle\rho^{2}\rangle$ is the exact contribution of $\rho^{2}$ in $\Delta$.
+
+\emph{Potential term.} On the support, Lemma~\ref{Slem:taylor} gives
+$V\le\Vlin+H_2(\delta+Z)^{2}$ (here $\varpi=\theta^{2}$). Write
+$\sin\theta=\theta-(\theta-\sin\theta)$ with $0\le\theta-\sin\theta\le\theta^{3}/6$, and use
+$-\Vlin\le c_\chi\delta$:
+\begin{equation*}
+W[v]\le\int\Vlin v^{2}\theta+c_\chi\delta\int v^{2}\frac{\theta^{3}}{6}+H_2\int(\delta+Z)^{2}v^{2}\theta .
+\end{equation*}
+In the first integral, $\Vlin(\phi_0^{2}-1)\le0$ on $(0,\infty)^{2}$: where $\phi_0<1$ we have
+$Z>Z_0\ge c_\chi\delta/\cmin$, so $\Vlin\ge\cmin Z-c_\chi\delta>0$. Hence it is at most
+$\int_{(0,\infty)^{2}}\Vlin u_0^{2}\theta=N_0\big(-c_\chi\delta+c_\theta/(2p_2)+c_\rho/(2p_1)\big)$.
+The other two integrands are non-negative, so we may replace $v^{2}$ by $u_0^{2}$; with
+$(\delta+Z)^{2}\le3(\delta^{2}+\rho^{2}+\theta^{4})$ and Lemma~\ref{Slem:moments},
+\begin{equation}
+W[v]\le N_0\Big[-c_\chi\delta+\frac{c_\theta}{2p_2}+\frac{c_\rho}{2p_1}+\frac{c_\chi\delta}{12p_2}
++3H_2\Big(\delta^{2}+\frac{1}{2p_1^{2}}+\frac{1}{2p_2^{2}}\Big)\Big].
+\label{Seq:pot}
+\end{equation}
+
+\emph{Collecting.} With the choice \eqref{Seq:trial},
+$\kappa p_1/2+\eta c_\rho/(2p_1)=\sqrt{\eta\kappa c_\rho}$ and $2p_2+\eta c_\theta/(2p_2)
+=2\sqrt{\eta c_\theta}$, so the main terms sum to $\sqrt\eta\,S(\chi)-\eta c_\chi\delta$ with
+$S(\chi)=\sqrt{\kappa c_\rho}+2\sqrt{c_\theta}\le S$. With $\eta=\lambda/\delta^{2}$ and
+Eq.~\eqref{Seq:SaC} this is at most $-c_\chi\sqrt\lambda(\sqrt\lambda-\sqrt C)/\delta$. The
+error terms are: $\frac12$ ($\rho^{2}$ in $\Delta$); $\eta c_\chi\delta/(12p_2)=c_\chi\sqrt\lambda
+/(6\sqrt{c_\theta})$ ($\sin\theta\ne\theta$ in $W$); and $3\eta H_2(\delta^{2}+1/(2p_1^{2})
++1/(2p_2^{2}))=3H_2(\lambda+\kappa/(2c_\rho)+2/c_\theta)\le3H_2(\lambda+\kappa_c/(2c_\rho)+2/c_\theta)$
+(Taylor remainder). Finally $R_{\rm cut}/N_0=8p_1p_2R_{\rm cut}$.
+\end{proof}
+
+\begin{corollary}[Upper rate; proved]
+\label{Scor:upper}
+Let $e^*:=e(2C)=\max_{[C,2C]}e$. There is $\delta_0^{+}>0$ such that
+$\delta^{2}\etac\le C+K'\delta$ for $0<\delta\le\delta_0^{+}$, with $K'=4e^*/c_\chi+1$.
+\end{corollary}
+\begin{proof}
+Take $\sqrt\lambda=\sqrt C+2\delta e^*/(c_\chi\sqrt C)$. For small $\delta$, $\lambda\le2C$,
+and $c_\chi\sqrt\lambda(\sqrt\lambda-\sqrt C)\ge2\delta e^*$. For $\lambda\in[C,2C]$ we have
+$\mu_0\ge\mu_0|_{\lambda=C}>0$ and $p_1,p_2=O(\delta^{-1})$, so the last term of
+Eq.~\eqref{Seq:upper} is $O(\delta^{-3}e^{-\mu_0/(4\delta)})\le e^*/2$ for small $\delta$. Then
+$q_\eta[v]/N_0\le-2e^*+e^*+e^*/2<0$, so $\eta\in\mathcal{U}$ and $\etac<\lambda/\delta^{2}$.
+Finally $\lambda=C+4e^*\delta/c_\chi+4e^{*2}\delta^{2}/(c_\chi^{2}C)\le C+K'\delta$ for small
+$\delta$.
+\end{proof}
+
+\subsection{Lower bound for \texorpdfstring{$\beta>0$}{beta>0} (one cap)}
+\label{Ssec:lower}
+
+By Lemma~\ref{Slem:E}(ii) it suffices to show $q_\eta[v]\ge0$ for $v\in C_c^\infty(\Omega)$.
+
+\paragraph*{IMS localisation.} Let $g_0\in C^\infty(\mathbb{R})$, $0\le g_0\le1$, $g_0=0$ on
+$(-\infty,1]$, $g_0=1$ on $[2,\infty)$, $\Phi_1=\|g_0'\|_\infty$. For a scale $\Lambda\ge1$ put
+$s=Z/(\Lambda^{2}\delta)$ with $Z=\rho+\theta^{2}$, and $J_0=\cos(\frac\pi2g_0(s))$,
+$J_1=\sin(\frac\pi2g_0(s))$. These are smooth on $\Omega$ and $J_0^{2}+J_1^{2}=1$, so
+$\sum_kJ_k\nabla J_k=0$. Expanding $|\nabla(J_kv)|_A^{2}=J_k^{2}|\nabla v|_A^{2}
++2J_kv\langle\nabla J_k,\nabla v\rangle_A+v^{2}|\nabla J_k|_A^{2}$ and summing gives the pointwise
+identity $\sum_k|\nabla(J_kv)|_A^{2}=|\nabla v|_A^{2}+v^{2}\sum_k|\nabla J_k|_A^{2}$ (no
+integration by parts). Hence
+\begin{equation}
+q_\eta[v]=\sum_{k=0,1}\Big(D[J_kv]+\int(\eta V-\mathrm{err})(J_kv)^{2}\dd\mu\Big),\qquad
+\mathrm{err}=\sum_k|\nabla J_k|_A^{2}=\frac{\pi^{2}}{4}g_0'(s)^{2}\frac{\Delta+4\theta^{2}}{\Lambda^{4}\delta^{2}} .
+\label{Seq:IMS}
+\end{equation}
+$\mathrm{err}$ vanishes off the annulus $\mathcal{S}=\{\Lambda^{2}\delta\le Z\le2\Lambda^{2}\delta\}$.
+On $\mathcal{S}$, if $2\Lambda^{2}\delta\le\frac14$, then $\Delta\le3\rho$ and
+$\Delta+4\theta^{2}\le4Z\le8\Lambda^{2}\delta$, so
+\begin{equation}
+\mathrm{err}\le\frac{e_0}{\Lambda^{2}\delta},\qquad e_0:=2\pi^{2}\Phi_1^{2}.
+\label{Seq:err}
+\end{equation}
+
+\paragraph*{Conditions.} Let $\lambda\in[C/4,C]$, $\eta=\lambda/\delta^{2}$, and assume
+\begin{align}
+&\text{(L1)}\ \ \delta\le\min\big(\delta_1,\varepsilon_0,c_\chi/(2H_2)\big),\qquad
+\text{(L2)}\ \ 2\Lambda^{2}\delta\le\min\big(\tfrac14,\cmin/(4H_2)\big),\notag\\
+&\text{(L3)}\ \ \Lambda^{2}\ge8c_\chi/\cmin,\qquad
+\text{(L4)}\ \ \Lambda^{2}\ge A_1+A_2,\qquad
+\text{(L5)}\ \ \lambda\,\cmin\Lambda^{4}\ge4e_0 .
+\label{Seq:L}
+\end{align}
+(If $H_2=0$, drop the $H_2$ entries.)
+
+\paragraph*{Positivity of $V$ away from the cap.} (a) On $\mathcal{S}$ (inside $\TBox$ by (L1),
+(L2)), Lemma~\ref{Slem:taylor} and $(\delta+Z)^{2}\le2(\delta^{2}+Z^{2})$ give
+$V\ge\cmin Z-c_\chi\delta-2H_2\delta^{2}-2H_2Z^{2}$. By (L1), $2H_2\delta^{2}\le c_\chi\delta$; by
+(L2), $2H_2Z\le\cmin/2$. So $V\ge\frac{\cmin}{2}Z-2c_\chi\delta\ge\frac{\cmin}{4}Z
+\ge\frac{\cmin}{4}\Lambda^{2}\delta$, using (L3). (b) On $\{Z\ge\Lambda^{2}\delta\}$, (L4) and
+Lemma~\ref{Slem:box} give $V\ge0$, everywhere in $\Omega$ and not only near the pole.
+
+\paragraph*{Outer piece.} On $\mathrm{supp}J_1\subset\{Z\ge\Lambda^{2}\delta\}$: off $\mathcal{S}$,
+$\mathrm{err}=0$ and $V\ge0$; on $\mathcal{S}$,
+$\eta V\ge\lambda\cmin\Lambda^{2}/(4\delta)\ge e_0/(\Lambda^{2}\delta)\ge\mathrm{err}$ by (L5). So
+$D[J_1v]+\int(\eta V-\mathrm{err})(J_1v)^{2}\dd\mu\ge0$. No spectral information about the outer
+region is needed.
+
+\paragraph*{Inner piece.} $v_0:=J_0v\in C_c^\infty(\Omega)$ is supported in
+$\{Z\le2\Lambda^{2}\delta\}$; extend it by $0$ to $(0,\infty)^{2}$. There $\theta^{2}\le
+2\Lambda^{2}\delta\le\frac14$, so $\sin\theta\ge\theta(1-\theta^{2}/6)\ge\theta(1-\varepsilon_1)$
+with $\varepsilon_1:=\Lambda^{2}\delta/3$, and $\Delta\ge\kappa\rho$ (we drop $\rho^{2}$, which
+has the favourable sign). Thus
+$D[v_0]\ge(1-\varepsilon_1)\int\!\!\int(\kappa\rho\,v_{0,\rho}^{2}+v_{0,\theta}^{2})\theta$. For
+the potential: on the support $V\ge\Vlin-H_2(1+2\Lambda^{2})^{2}\delta^{2}$; $\Vlin\le
+(c_\theta+c_\rho)Z\le(c_\theta+c_\rho)2\Lambda^{2}\delta$ and $\theta-\sin\theta\le\theta\,
+\Lambda^{2}\delta/3$, so $\int\Vlin v_0^{2}\sin\theta\ge\int\Vlin v_0^{2}\theta
+-\frac23(c_\theta+c_\rho)\Lambda^{4}\delta^{2}\int v_0^{2}\theta$; and $\int\mathrm{err}\,v_0^{2}
+\dd\mu\le(e_0/\Lambda^{2}\delta)\int v_0^{2}\theta$. Corollary~\ref{Scor:osc} with
+$a_1=\kappa$, $b_1=\eta c_\rho$, $b_2=\eta c_\theta$, $\varepsilon=\varepsilon_1$ then gives
+\begin{equation}
+D[v_0]+\int(\eta V-\mathrm{err})v_0^{2}\dd\mu\ge\frac1\delta\Big[\sqrt{(1-\varepsilon_1)\lambda}\,
+S(\chi)-\lambda c_\chi-\frac{e_0}{\Lambda^{2}}-\delta\lambda\,\Gamma(\Lambda)\Big]
+\int\!\!\int v_0^{2}\theta\,\dd\rho\,\dd\theta,
+\label{Seq:inner}
+\end{equation}
+with $\Gamma(\Lambda):=H_2(1+2\Lambda^{2})^{2}+\frac23(c_\theta+c_\rho)\Lambda^{4}$.
+
+\begin{proposition}[Lower rate, $\beta>0$; proved]
+\label{Sprop:lower}
+Let $d_\kappa:=\sqrt{c_\rho}\,\max_{[\chic,\chic+\varepsilon_0]}|\dd\sqrt{\kappa}/\dd\chi|$, so that
+$S(\chi)\ge S-d_\kappa\delta$, and
+\begin{equation}
+K_9:=e_0+C\big[9H_2+\tfrac23(c_\theta+c_\rho)\big]+\sqrt C\,(S/3+d_\kappa) .
+\label{Seq:K9}
+\end{equation}
+There is $\delta_0^{-}>0$ such that $\delta^{2}\etac\ge C-K\delta^{1/3}$ for
+$0<\delta\le\delta_0^{-}$, with $K=4K_9/c_\chi$.
+\end{proposition}
+\begin{proof}
+Take $\Lambda=\delta^{-1/6}$, so $\Lambda^{2}\delta=\delta^{2/3}$, and
+$\sqrt\lambda=\sqrt C-2K_9\delta^{1/3}/(c_\chi\sqrt C)$. For small $\delta$: $\lambda\ge C/4$,
+and (L1)--(L5) hold, since $\Lambda^{2}\to\infty$, $\Lambda^{2}\delta\to0$ and
+$\lambda\cmin\Lambda^{4}\ge C\cmin\delta^{-2/3}/4$. For $\delta\le1$: $\sqrt{1-\varepsilon_1}\ge
+1-\varepsilon_1$ and $\varepsilon_1=\delta^{2/3}/3\le\delta^{1/3}/3$;
+$(1+2\Lambda^{2})^{2}\le9\Lambda^{4}=9\delta^{-2/3}$, so $\delta\lambda\Gamma(\Lambda)\le
+C\delta^{1/3}[9H_2+\frac23(c_\theta+c_\rho)]$; and $e_0/\Lambda^{2}=e_0\delta^{1/3}$. With
+Eq.~\eqref{Seq:SaC} the bracket in Eq.~\eqref{Seq:inner} is at least
+$c_\chi\sqrt\lambda(\sqrt C-\sqrt\lambda)-K_9\delta^{1/3}=K_9\delta^{1/3}(2\sqrt\lambda/\sqrt C-1)\ge0$.
+Both pieces of Eq.~\eqref{Seq:IMS} are then non-negative, so $q_\eta\ge0$ on $C_c^\infty(\Omega)$,
+hence on $\Hd$; $\eta\notin\mathcal{U}$ and $\etac\ge\lambda/\delta^{2}$. Finally
+$\lambda\ge C-2\sqrt C\cdot2K_9\delta^{1/3}/(c_\chi\sqrt C)=C-K\delta^{1/3}$.
+\end{proof}
+
+\subsection{Lower bound for \texorpdfstring{$\beta=0$}{beta=0} (two caps, three cut-offs)}
+\label{Ssec:beta0}
+
+At $\beta=0$ the negative set has two components, one at each horizon pole
+(Lemma~\ref{Slem:box}), exchanged by $\theta\mapsto\pi-\theta$, under which $V$, $D$ and $\dd\mu$
+are invariant. Put $Z_N=\rho+\theta^{2}$, $Z_S=\rho+(\pi-\theta)^{2}$,
+$s_{N,S}=Z_{N,S}/(\Lambda^{2}\delta)$, and
+\begin{equation}
+J_N=\cos\big(\tfrac\pi2g_0(s_N)\big),\quad J_S=\cos\big(\tfrac\pi2g_0(s_S)\big),\quad
+J_1=\begin{cases}\sin\big(\tfrac\pi2g_0(s_N)\big),&\theta<\pi/2,\\
+\sin\big(\tfrac\pi2g_0(s_S)\big),&\theta\ge\pi/2.\end{cases}
+\label{Seq:three}
+\end{equation}
+By (L2), $2\Lambda^{2}\delta\le\frac14<\pi^{2}/4$. So $\{g_0(s_N)<1\}\subset\{\theta^{2}<\pi^{2}/4\}
+=\{\theta<\pi/2\}$ and $\{g_0(s_S)<1\}\subset\{\theta>\pi/2\}$. Near $\theta=\pi/2$ both
+$g_0(s_N)$ and $g_0(s_S)$ equal $1$; hence $J_N=J_S=0$ and $J_1=1$ there, $J_1$ is smooth, and
+$J_N^{2}+J_S^{2}+J_1^{2}=1$ on $\Omega$ (on $\theta<\pi/2$, $J_S=0$ and $J_N^{2}+J_1^{2}=1$; similarly
+on $\theta\ge\pi/2$). The IMS identity \eqref{Seq:IMS} holds with three terms. The error
+$\mathrm{err}$ is supported on the two annuli $\mathcal{S}_{N,S}=\{\Lambda^{2}\delta\le
+Z_{N,S}\le2\Lambda^{2}\delta\}$ and obeys Eq.~\eqref{Seq:err} on each (on $\mathcal{S}_S$ use
+$\Delta+4(\pi-\theta)^{2}\le4Z_S$). The outer piece: $\mathrm{supp}J_1\subset\{Z_N\ge\Lambda^{2}
+\delta\}\cap\{Z_S\ge\Lambda^{2}\delta\}$, where $V\ge0$ by (L4) and Lemma~\ref{Slem:box}; on
+$\mathcal{S}_N$, $V\ge\frac{\cmin}{4}Z_N$ as before, and on $\mathcal{S}_S$ the same bound in $Z_S$
+follows by reflection (Lemma~\ref{Slem:taylor} at $\beta=0$ applied to $V(\rho,\pi-\theta)=
+V(\rho,\theta)$). The north inner piece is bounded by Eq.~\eqref{Seq:inner}. The south inner piece
+is the north one for the reflected function $(J_Sv)(\rho,\pi-\theta)$. All constants are those of
+Sec.~\ref{Ssec:lower} at $\gamma=0$, so Proposition~\ref{Sprop:lower} holds at $\beta=0$ with the
+same $K$. \hfill$\square$
+
+\subsection{Rates and constants}
+\label{Ssec:rates}
+
+Corollary~\ref{Scor:upper} and Proposition~\ref{Sprop:lower} (with Sec.~\ref{Ssec:beta0} at
+$\beta=0$, and Lemma~\ref{Slem:reflection} for $\beta<0$) give, for $0<\delta\le
+\delta_0:=\min(\delta_0^{+},\delta_0^{-})$,
+\begin{equation}
+C-K\delta^{1/3}\le\delta^{2}\etac\le C+K'\delta,\qquad K=\frac{4K_9}{c_\chi},\quad
+K'=\frac{4e(2C)}{c_\chi}+1 ,
+\label{Seq:rates}
+\end{equation}
+and hence Eq.~\eqref{Seq:Cosc}. With Lemma~\ref{Slem:C} this proves Theorem~3. Table~\ref{Stab:errors}
+lists every error term.
+
+\emph{The constants $K$, $K'$ and $\delta_0$ are not computed.} $K$ and $K'$ are given by the
+formulas above, but these contain the Taylor constant $H_2$, which is not computed; $\delta_0$ is
+defined by the smallness conditions in Corollary~\ref{Scor:upper}, (L1)--(L5) and the proof of
+Proposition~\ref{Sprop:lower}, which we have not evaluated. The exponent $\frac13$ comes from the
+fixed-shape IMS partition and is not expected to be optimal: the numerics of the main text
+indicate $\delta^{2}\etac=C+C_1\delta+O(\delta^{2})$.
+
+\begin{table}[h]
+\caption{Error terms in the proof of Theorem~3 (with $\eta=\lambda/\delta^{2}$, $\Lambda=
+\delta^{-1/6}$). ``Size'' is the bound in units of $N_0$ (upper bound) or of $\int v_0^{2}\theta$
+(lower bound); ``effect'' is the resulting change of $\delta^{2}\etac$.}
+\label{Stab:errors}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Source & Bound & Size & Effect on $\delta^{2}\etac$\\
+\hline
+\multicolumn{4}{l}{\emph{Upper bound} (Proposition~\ref{Sprop:upper}; leading term
+$-c_\chi\sqrt\lambda(\sqrt\lambda-\sqrt C)/\delta$)}\\
+$\rho^{2}$ in $\Delta$ & exact: $p_1^{2}\langle\rho^{2}\rangle$ & $\frac12$ & $O(\delta)$\\
+$\sin\theta\ne\theta$ (kinetic) & $\sin\theta\le\theta$ & $0$ (favourable) & none\\
+$\sin\theta\ne\theta$ (potential) & $\theta-\sin\theta\le\theta^{3}/6$ & $c_\chi\sqrt\lambda/(6\sqrt{c_\theta})$ & $O(\delta)$\\
+Taylor remainder & Lemma~\ref{Slem:taylor} & $3H_2(\lambda+\kappa_c/(2c_\rho)+2/c_\theta)$ & $O(\delta)$\\
+cut-off $\phi_0$ & Eq.~\eqref{Seq:kin} & $O(\delta^{-3}e^{-\mu_0/(4\delta)})$ & exponentially small\\
+$\kappa(\chi)$ vs $\kappa_c$ & $S(\chi)\le S$ & $0$ (favourable) & none\\
+\hline
+\multicolumn{4}{l}{\emph{Lower bound} (Proposition~\ref{Sprop:lower}; leading term
+$c_\chi\sqrt\lambda(\sqrt C-\sqrt\lambda)/\delta$)}\\
+$\rho^{2}$ in $\Delta$ & $\Delta\ge\kappa\rho$ & $0$ (favourable) & none\\
+$\sin\theta\ne\theta$ (kinetic) & factor $1-\Lambda^{2}\delta/3$ & $\sqrt C S\delta^{2/3}/(3\delta)$ & $O(\delta^{2/3})$\\
+$\sin\theta\ne\theta$ (potential) & $\frac23(c_\theta+c_\rho)\Lambda^{4}\delta^{2}$ per unit & $\frac23(c_\theta+c_\rho)C\delta^{1/3}/\delta$ & $O(\delta^{1/3})$\\
+Taylor remainder & $H_2(1+2\Lambda^{2})^{2}\delta^{2}$ per unit & $9H_2C\delta^{1/3}/\delta$ & $O(\delta^{1/3})$\\
+IMS localisation & $\mathrm{err}\le e_0/(\Lambda^{2}\delta)$ & $e_0\delta^{1/3}/\delta$ & $O(\delta^{1/3})$\\
+$\kappa(\chi)$ vs $\kappa_c$ & $S(\chi)\ge S-d_\kappa\delta$ & $\sqrt C d_\kappa\delta/\delta$ & $O(\delta)$\\
+outer region & $V\ge0$ (Lemma~\ref{Slem:box}), $\eta V\ge\mathrm{err}$ on $\mathcal{S}$ & $0$ & none
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{remark}[Uniformity]
+For $\beta>0$ the window $\delta_1$ of Lemma~\ref{Slem:box} shrinks as $\beta\to0^{+}$, because
+$d_*=2\gamma/3$: the second (southern) cap appears at $\sin(\pi/6+\gamma/3)\to\chic$. The estimates
+are for each fixed $\beta$ and are not uniform as $\beta\to0^{+}$; the two-cap version of
+Sec.~\ref{Ssec:beta0} applies only at $\beta=0$. The constants also degenerate as $\chic\to0$
+($|\beta|\to\infty$).
+\end{remark}
+
+%=====================================================================================
+\section{Theorem 4: spectral and dynamical meaning}
+\label{Ssec:spectral}
+
+\subsection{Operator and standard results used}
+\label{Ssec:standard}
+
+For axisymmetric $\Phi$ the main text (Sec.~IV~A) reduces $(\Box-\mu^{2}_{\rm eff})\Phi=0$ to
+$w\,\partial_t^{2}\Phi+\mathcal{A}_\eta\Phi=0$
+with $\mathcal{A}_\eta\Phi=-\partial_r(\Delta\sin\theta\,\partial_r\Phi)-\partial_\theta
+(\sin\theta\,\partial_\theta\Phi)+\eta V\sin\theta\,\Phi$ and
+$w=[(r^{2}+\chi^{2})^{2}-\chi^{2}\Delta\sin^{2}\theta]\sin\theta/\Delta$. For
+$\varphi\in C_c^\infty(\Omega)$, $\int\varphi\,\mathcal{A}_\eta\varphi\,\dd r\,\dd\theta=q_\eta[\varphi]$.
+
+\paragraph*{Weight bound (proved).} Since $\Delta>0$, $\sin^{2}\theta\le1$ and
+$(r^{2}+\chi^{2})^{2}-\chi^{2}\Delta=r^{4}+r^{2}\chi^{2}+2r\chi^{2}\ge r^{4}$,
+\begin{equation}
+\frac{r^{4}\sin\theta}{\Delta}\le w\le\frac{(r^{2}+\chi^{2})^{2}\sin\theta}{\Delta},\qquad
+\Upsilon:=\frac{V\sin\theta}{w},\qquad |\Upsilon|\le\frac{48\Bb\,\Delta}{r^{8}} .
+\label{Seq:weight}
+\end{equation}
+$\Upsilon$ is bounded and tends to $0$ at the horizon ($\propto\rho$) and at infinity
+($\propto r^{-6}$), uniformly in $\theta$. Also $W[\varphi]=\langle\Upsilon\varphi,\varphi
+\rangle_{\Lw}$, where $\Lw=L^{2}(\Omega,w\,\dd r\,\dd\theta)$, a complex Hilbert space ($D$, $W$
+and $q_\eta$ are extended to complex functions as Hermitian forms). Near the horizon $w\simeq
+(\rp^{2}+\chi^{2})^{2}\sin\theta/(\kappa\rho)$, so functions that do not vanish at $r=\rp$ are not in
+$\Lw$.
+
+\paragraph*{Spaces and operator.} $\Qf$ is the closure of $C_c^\infty(\Omega)$ in the norm
+$(D[u]+\|u\|_{\Lw}^{2})^{1/2}$. Let $T^{0}$ be the Friedrichs extension of $w^{-1}\mathcal{A}_0$
+on $C_c^\infty(\Omega)\subset\Lw$, i.e.\ the self-adjoint operator of the closed form $D$ with
+domain $\Qf$, and $T_\eta:=T^{0}+\eta\Upsilon$ on $D(T^{0})$.
+
+\begin{lemma}[Proved modulo the form--operator correspondence]
+\label{Slem:operator}
+(i) $T^{0}\ge0$, and $T_\eta$ is self-adjoint and bounded below by $-\eta\|\Upsilon\|_\infty$. Its
+closed form is $q_\eta$ on $\Qf$, and $T_\eta$ is the Friedrichs extension of
+$w^{-1}\mathcal{A}_\eta$ on $C_c^\infty(\Omega)$. (ii) The identity on $C_c^\infty(\Omega)$
+extends to a continuous injection $\Qf\hookrightarrow\Hd$, on which $D$ and $W$ agree with their
+$\Hd$ extensions. So $\Qf\subset\Hd$, and $C_c^\infty(\Omega)$ is a form core for both.
+\end{lemma}
+\begin{proof}
+(i) $w^{-1}\mathcal{A}_0$ is symmetric and non-negative on $C_c^\infty(\Omega)$ with form $D$;
+its Friedrichs extension is the operator of the closure of this form, whose domain is $\Qf$.
+$\eta\Upsilon$ is bounded and self-adjoint, so $T_\eta$ is self-adjoint on $D(T^{0})$ with form
+$D+\eta\langle\Upsilon\cdot,\cdot\rangle=q_\eta$. Because $\eta\Upsilon$ is bounded, the form
+norms of $q_\eta$ and $D$ are equivalent, so the closure of $q_\eta|_{C_c^\infty}$ has domain $\Qf$
+and its operator, the Friedrichs extension of $w^{-1}\mathcal{A}_\eta$, is $T_\eta$. (ii) By
+Eq.~\eqref{Seq:CW}, $\|\varphi\|_{\Hd}^{2}\le(1+C_L)D[\varphi]$, so Cauchy sequences in $\Qf$ are
+Cauchy in $\Hd$. If $\varphi_n\to u$ in $\Qf$ and $\varphi_n\to0$ in $\Hd$, then on every compact
+$\Omega'\subset\Omega$ both $w$ and $r^{-4}\sin\theta$ are bounded below, so $\varphi_n\to u$ and
+$\varphi_n\to0$ in $L^{2}(\Omega')$, and $u=0$. $W$ is continuous for both norms and the two extensions
+agree on the dense set $C_c^\infty(\Omega)$.
+\end{proof}
+
+\paragraph*{Standard results used, not proved here.}
+(S-a) The correspondence between closed semibounded quadratic forms and self-adjoint operators
+(first representation theorem), and the Friedrichs extension. (S-b) The spectral theorem and
+functional calculus. (S-c) Weyl's theorem: the essential spectrum is unchanged by a relatively
+form-compact perturbation~\cite{ReedSimonIV}. (S-d) The min--max principle and its consequence
+(Glazman's lemma) that the number of eigenvalues below $0$, counted with multiplicity, equals the
+largest dimension of a subspace of the form domain on which the form is negative~\cite{ReedSimonIV}.
+(S-e) The Rellich--Kondrachov theorem on bounded Lipschitz domains of $\mathbb{R}^{3}$. (S-f)
+Interior elliptic regularity for linear elliptic equations with smooth coefficients. (S-g)
+Well-posedness and finite speed of propagation for linear wave equations with smooth coefficients
+on the Kerr exterior (cf.~Ref.~\cite{DafermosRodnianski2013}); this is used only in
+Proposition~\ref{Sprop:classical}(ii).
+
+For $t\in\mathbb{R}$ let $c_t(\lambda)=\sum_{n\ge0}(-\lambda)^{n}t^{2n}/(2n)!$ and
+$s_t(\lambda)=\sum_{n\ge0}(-\lambda)^{n}t^{2n+1}/(2n+1)!$. These are entire in $\lambda$; for
+$\lambda\ge0$ they equal $\cos(t\sqrt\lambda)$ and $\sin(t\sqrt\lambda)/\sqrt\lambda$, and for
+$\lambda=-k^{2}<0$ they equal $\cosh kt$ and $\sinh(kt)/k$. Since $\sigma(T_\eta)$ is bounded
+below, $c_t(T_\eta)$ and $s_t(T_\eta)$ are bounded. For data $(u_0,u_1)\in\Lw^{2}$ we call
+\begin{equation}
+u(t)=c_t(T_\eta)u_0+s_t(T_\eta)u_1
+\label{Seq:solution}
+\end{equation}
+\emph{the solution}. This is the main text's ``$\cos(t\sqrt{T_\eta})u_0+\sin(t\sqrt{T_\eta})
+T_\eta^{-1/2}u_1$, suitably interpreted''. By (S-b), for $(u_0,u_1)\in\Qf\times\Lw$ it lies in
+$C(\mathbb{R};\Qf)\cap C^{1}(\mathbb{R};\Lw)$; for $(u_0,u_1)\in D(T_\eta)\times\Qf$ it lies in
+$C(\mathbb{R};D(T_\eta))\cap C^{1}(\mathbb{R};\Qf)\cap C^{2}(\mathbb{R};\Lw)$ and solves
+$u''+T_\eta u=0$.
+
+\subsection{Statement}
+
+\begin{theoremS}[Theorem~4 of the main text]
+\label{Sthm:spectral}
+Let $0<\chi<1$, $\beta\in\mathbb{R}$, $\eta>0$.
+\begin{enumerate}
+\item[(a)] $\sigma_{\rm ess}(T_\eta)\subset[0,\infty)$. $T_\eta$ has negative spectrum if and
+only if $\eta>\etac$. The negative spectrum consists of finitely many eigenvalues of finite
+multiplicity; their number, with multiplicity, equals the number of eigenvalues of $K_W$
+(Lemma~\ref{Slem:compact}) greater than $1/\eta$.
+\item[(b)] Let $\eta>\etac$ and $-k^{2}=\inf\sigma(T_\eta)$. There is a real eigenfunction
+$v\in D(T_\eta)$, smooth on $\{r>\rp\}\times S^{2}$ including the axis, such that $e^{kt}v$ solves
+$w\partial_t^{2}\Phi+\mathcal{A}_\eta\Phi=0$ with zero energy. Every unstable axisymmetric mode
+$e^{-i\omega t}v_\omega$ with $v_\omega\in D(T_\eta)$ has purely imaginary $\omega$. For
+axisymmetric data $(u_0,u_1)\in C_c^\infty(\Omega)^{2}$ with
+$\langle ku_0+u_1,v\rangle_{\Lw}\ne0$, an open dense condition, the solution satisfies
+$\|u(t)\|_{\Lw}\ge c\,e^{kt}$ for some $c>0$ and all $t\ge t_0$. Also $k(\eta)\to0$ as
+$\eta\downarrow\etac$.
+\item[(c)] Let $\eta<\etac$ (with $\eta/\etac:=0$ if $\etac=\infty$). Then
+$q_\eta[v]\ge(1-\eta/\etac)D[v]$ for all $v\in\Hd$, and $T_\eta\ge0$. For data
+$(u_0,u_1)\in\Qf\times\Lw$ the solution \eqref{Seq:solution} has energy
+$E=\frac12\big(\|\partial_tu(t)\|_{\Lw}^{2}+q_\eta[u(t)]\big)$ independent of $t$, and
+\begin{equation}
+D[u(t)]\le\frac{2E}{1-\eta/\etac}\qquad\text{for all }t\in\mathbb{R}.
+\label{Seq:Dbound}
+\end{equation}
+For $\eta=\etac$: $q_\eta\ge0$ on $\Hd$, $T_\eta\ge0$, $T_\eta$ has no negative eigenvalue (so no
+mode $e^{-i\omega t}v_\omega$ with $\mathrm{Im}\,\omega>0$ and $v_\omega\in D(T_\eta)$), and for data
+in $\Qf\times\Lw$, $\|u(t)\|_{\Lw}\le\|u_0\|_{\Lw}+|t|\,\|u_1\|_{\Lw}$ for all $t$.
+\end{enumerate}
+\end{theoremS}
+
+Parts (a) and (b) are those of the main text; in (a) we add the count of negative eigenvalues,
+and in (b) the ``open dense'' condition is made precise in the proof. Part (c) states the main
+text's (c) with the solution defined by Eq.~\eqref{Seq:solution}, the case $\etac=\infty$ included,
+and the linear bound written out.
+
+\noindent\emph{Status.} (a): proved modulo (S-a)--(S-e). (b): proved modulo (S-a)--(S-f). (c):
+proved modulo (S-a), (S-b). The paragraph after Theorem~4 in the main text makes two further
+statements, that the solution \eqref{Seq:solution} is the classical solution for
+$C_c^\infty$ data and that on the axis the Friedrichs extension excludes the logarithmic behaviour
+and keeps the solutions that are smooth on $S^{2}$ (Proposition~\ref{Sprop:axis}), and says that for $\eta<\etac$ the evolution extends to a unitary group on
+$\Hd\times\Lw$. These are treated in Sec.~\ref{Ssec:further}.
+
+\subsection{Proofs}
+
+\paragraph*{(a).} $\sigma(T^{0})\subset[0,\infty)$ since $D\ge0$. Let
+$K_n=[\rp+1/n,n]\times(0,\pi)$ and write $\Upsilon=\Upsilon\mathbf{1}_{K_n}+\Upsilon
+\mathbf{1}_{K_n^{c}}$. By Eq.~\eqref{Seq:weight}, $\|\Upsilon\mathbf{1}_{K_n^{c}}\|_\infty\le
+\sup_{r\notin[\rp+1/n,n]}48\Bb\Delta/r^{8}\to0$. The map $\mathbf{1}_{K_n}:(\Qf,\text{form
+norm})\to\Lw$ is compact: on $K_n$, $\Delta$ is bounded below, $r$ is bounded and $w\asymp
+\sin\theta$ (Eq.~\eqref{Seq:weight}), so $u\mapsto\tilde u(x)=u(|x|,\theta(x))$ is bounded from
+$\Qf$ into $H^{1}$ of the flat shell $\{\rp+1/n<|x|<n\}\subset\mathbb{R}^{3}$
+($|\nabla\tilde u|^{2}=u_r^{2}+u_\theta^{2}/r^{2}$, $\dd^{3}x=r^{2}\sin\theta\,\dd r\,\dd\theta\,\dd\phi$),
+$\|\mathbf{1}_{K_n}u\|_{\Lw}\lesssim\|\tilde u\|_{L^{2}}$, and (S-e) applies. Hence
+$(T^{0}+1)^{-1/2}\Upsilon\mathbf{1}_{K_n}(T^{0}+1)^{-1/2}$ is compact, and
+$(T^{0}+1)^{-1/2}\Upsilon(T^{0}+1)^{-1/2}$ is a norm limit of compact operators, hence compact.
+By (S-c), $\sigma_{\rm ess}(T_\eta)=\sigma_{\rm ess}(T^{0})\subset[0,\infty)$.
+
+By (S-d) with the form core $C_c^\infty(\Omega)$, $\inf\sigma(T_\eta)=\inf_{0\ne\varphi\in
+C_c^\infty}q_\eta[\varphi]/\|\varphi\|_{\Lw}^{2}$, which is negative iff some
+$\varphi\in C_c^\infty(\Omega)$ has $q_\eta[\varphi]<0$, iff $\eta\in\mathcal{U}=(\etac,\infty)$
+(Lemma~\ref{Slem:E}). The spectrum in $(-\infty,0)$ is discrete by the first part. Counting: by
+(S-d) the number $N$ of negative eigenvalues is the largest dimension of a subspace of $\Qf$ on
+which $q_\eta<0$. Negativity on a finite-dimensional subspace is preserved under small
+perturbations of a basis (the unit sphere is compact and $q_\eta$ is continuous), and
+$C_c^\infty(\Omega)$ is dense in both $\Qf$ and $\Hd$. So $N$ is also the largest dimension of a
+subspace of $\Hd$ on which $D+\eta W<0$, i.e.\ on which $D(K_Wv,v)>\eta^{-1}D(v,v)$. By min--max for
+the compact operator $K_W$ this is $\#\{\nu_j>1/\eta\}<\infty$. \hfill$\square$
+
+\paragraph*{(b).} By (a), $-k^{2}<0$ is an isolated eigenvalue of finite multiplicity. $T_\eta$
+commutes with complex conjugation, so we can choose a real eigenfunction $v$,
+$\|v\|_{\Lw}=1$.
+
+\emph{Regularity.} The eigenvalue equation means $q_\eta(v,\varphi)=-k^{2}\langle v,\varphi
+\rangle_{\Lw}$ for all $\varphi\in\Qf$. Every axisymmetric $\varphi\in C_c^\infty((\rp,\infty)
+\times S^{2})$ lies in $\Qf$: multiply by the axis cut-off $\iota_\varepsilon(\theta)\iota_\varepsilon
+(\pi-\theta)$ of Lemma~\ref{Slem:capacity} ($w\asymp\sin\theta$ on the support). In terms of the
+round measure $\dd\sigma$ on $S^{2}$, the identity reads
+\begin{equation*}
+\int\big(\Delta\,\partial_rv\,\partial_r\varphi+\nabla_{S^{2}}v\cdot\nabla_{S^{2}}\varphi
++\eta Vv\varphi+k^{2}\tfrac{w}{\sin\theta}v\varphi\big)\dd r\,\dd\sigma=0 .
+\end{equation*}
+For a general $\psi\in C_c^\infty((\rp,\infty)\times S^{2})$, replace $\psi$ by its average over
+$\phi$; this does not change the integral, because $v$ and the coefficients are axisymmetric.
+Moreover $v\in H^{1}_{\rm loc}((\rp,\infty)\times S^{2})$: $v$ is the $\Qf$-limit of
+$\varphi_n\in C_c^\infty(\Omega)$, which are smooth axisymmetric functions on
+$(\rp,\infty)\times S^{2}$, and for $\rp<R_1<R_2<\infty$,
+\begin{equation*}
+\int_{[R_1,R_2]\times S^{2}}\big(\varphi_r^{2}+|\nabla_{S^{2}}\varphi|^{2}+\varphi^{2}\big)\dd r\,\dd\sigma
+=2\pi\int_{R_1}^{R_2}\!\!\int_0^\pi\big(\varphi_r^{2}+\varphi_\theta^{2}+\varphi^{2}\big)\sin\theta\,
+\dd\theta\,\dd r\le C_{R_1,R_2}\big(D[\varphi]+\|\varphi\|_{\Lw}^{2}\big),
+\end{equation*}
+because $\Delta\ge\Delta(R_1)>0$ and $w\ge r^{4}\sin\theta/\Delta\ge c_{R_1,R_2}\sin\theta$ there
+(Eq.~\eqref{Seq:weight}). So $(\varphi_n)$ is Cauchy in $H^{1}([R_1,R_2]\times S^{2})$, and its
+limit is $v$. Hence $v$ is a weak solution on $(\rp,\infty)\times S^{2}$ of the elliptic
+equation $-\partial_r(\Delta\partial_rv)-\Delta_{S^{2}}v+\eta Vv+k^{2}(w/\sin\theta)v=0$. Its
+coefficients $\Delta$, $V$ and $w/\sin\theta=[(r^{2}+\chi^{2})^{2}-\chi^{2}\Delta(1-\cos^{2}\theta)]
+/\Delta$ are smooth functions on $(\rp,\infty)\times S^{2}$ (they depend on $\theta$ through
+$\cos\theta$), and $\Delta>0$. By (S-f), $v$ is smooth, including on the axis.
+
+\emph{Growing solution.} $u(t)=e^{kt}v$ satisfies $u''+T_\eta u=k^{2}u-k^{2}u=0$, and, since $v$
+is smooth, $w\partial_t^{2}u+\mathcal{A}_\eta u=0$ classically. Its energy is
+$\frac12e^{2kt}\big(k^{2}\|v\|^{2}+q_\eta[v]\big)=\frac12e^{2kt}(k^{2}-k^{2})=0$.
+
+\emph{Modes.} A mode $e^{-i\omega t}v_\omega$, $v_\omega\in D(T_\eta)$, solves $u''+T_\eta u=0$ iff
+$T_\eta v_\omega=\omega^{2}v_\omega$. Self-adjointness gives $\omega^{2}\in\mathbb{R}$. If
+$\mathrm{Im}\,\omega>0$, then $\omega^{2}=(\mathrm{Re}\,\omega)^{2}-(\mathrm{Im}\,\omega)^{2}
++2i\,\mathrm{Re}\,\omega\,\mathrm{Im}\,\omega$ is real only if $\mathrm{Re}\,\omega=0$.
+
+\emph{Generic data.} For $(u_0,u_1)\in C_c^\infty(\Omega)^{2}$, self-adjointness and
+$T_\eta v=-k^{2}v$ give
+\begin{equation*}
+\langle u(t),v\rangle_{\Lw}=c_t(-k^{2})\langle u_0,v\rangle+s_t(-k^{2})\langle u_1,v\rangle
+=c_+e^{kt}+c_-e^{-kt},\qquad c_\pm=\frac{\langle ku_0\pm u_1,v\rangle_{\Lw}}{2k}.
+\end{equation*}
+If $c_+\ne0$, then $\|u(t)\|_{\Lw}\ge|\langle u(t),v\rangle|\ge|c_+|e^{kt}-|c_-|e^{-kt}\ge
+\frac12|c_+|e^{kt}$ for $t\ge t_0$, where $e^{2kt_0}=\max(1,2|c_-|/|c_+|)$. The condition $c_+\ne0$
+is the complement of the kernel of the linear functional $\ell(u_0,u_1)=\langle ku_0+u_1,v\rangle_{\Lw}$
+on $C_c^\infty(\Omega)^{2}$. $\ell$ is continuous for the topology induced by $\Lw\times\Lw$ (and
+therefore for any finer one, such as that of $\Qf\times\Lw$ or of $C_c^\infty$), so its kernel is
+closed and the condition is open. $\ell\ne0$, because $C_c^\infty(\Omega)$ is dense in $\Lw$ and
+$v\ne0$; so the kernel is a proper hyperplane with empty interior (given $\ell(u_0,u_1)=0$ and
+$\ell(0,\varphi)\ne0$, the data $(u_0,u_1+\epsilon\varphi)$ satisfy the condition and tend to
+$(u_0,u_1)$), and the condition is dense.
+
+\emph{$k(\eta)\to0$.} $f(\eta):=\inf\sigma(T_\eta)=\inf_\varphi(D[\varphi]+\eta W[\varphi])/
+\|\varphi\|^{2}$ is an infimum of affine functions of $\eta$, finite since $f\ge-\eta\|\Upsilon\|_\infty$;
+so $f$ is concave, hence continuous on $(0,\infty)$. $f<0$ on $(\etac,\infty)$ and $f(\etac)\ge0$
+($\etac\notin\mathcal{U}$). By continuity $f(\eta)\to f(\etac)$ as $\eta\downarrow\etac$, which forces
+$f(\etac)=0$ and $k(\eta)=\sqrt{-f(\eta)}\to0$. \hfill$\square$
+
+\paragraph*{(c).} If $\etac<\infty$, Lemma~\ref{Slem:E}(iii) gives $-W\le\nu_{\max}D=D/\etac$ on
+$\Hd$, so $q_\eta=D+\eta W\ge(1-\eta/\etac)D$. If $\etac=\infty$, $\nu_{\max}\le0$, $W\ge0$ and
+$q_\eta\ge D$. In both cases $q_\eta\ge0$ on $\Qf\subset\Hd$ (Lemma~\ref{Slem:operator}(ii)), so
+$T_\eta\ge0$. For $T_\eta\ge0$ and $(u_0,u_1)\in\Qf\times\Lw$, the spectral theorem reduces energy
+conservation to the scalar identity
+\begin{equation*}
+\big(\sqrt\lambda\,c_t(\lambda)a+\sqrt\lambda\,s_t(\lambda)b\big)^{2}
++\big(-\lambda s_t(\lambda)a+c_t(\lambda)b\big)^{2}=\lambda a^{2}+b^{2}\qquad(\lambda\ge0),
+\end{equation*}
+i.e.\ $\|T_\eta^{1/2}u(t)\|^{2}+\|u'(t)\|^{2}=\|T_\eta^{1/2}u_0\|^{2}+\|u_1\|^{2}$, and
+$q_\eta[u]=\|T_\eta^{1/2}u\|^{2}$ on $\Qf$ by (S-a). Hence
+$(1-\eta/\etac)D[u(t)]\le q_\eta[u(t)]\le2E$, which is Eq.~\eqref{Seq:Dbound}. For $\eta=\etac$:
+$\etac\notin\mathcal{U}$, so $q_{\etac}\ge0$ on $\Hd$ and $T_{\etac}\ge0$, and there is no negative
+eigenvalue; the modes statement follows as in (b). Finally $|c_t(\lambda)|\le1$ and
+$|s_t(\lambda)|\le|t|$ for $\lambda\ge0$ give the linear bound. The same linear bound holds for
+$\eta<\etac$. \hfill$\square$
+
+\subsection{Unitary group, classical solutions and the axis}
+\label{Ssec:further}
+
+\begin{proposition}[Unitary group on the finite-energy space; proved modulo (S-a), (S-b)]
+\label{Sprop:unitary}
+Let $\eta<\etac$. On $\mathcal{X}_\eta:=\Hd\times\Lw$ define
+$\langle(\psi_0,\psi_1),(\varphi_0,\varphi_1)\rangle_{\mathcal{X}_\eta}=q_\eta(\psi_0,\varphi_0)
++\langle\psi_1,\varphi_1\rangle_{\Lw}$.
+This is an inner product whose norm is equivalent to $(D[\psi_0]+\|\psi_1\|^{2}_{\Lw})^{1/2}$, and
+$\mathcal{X}_\eta$ is a Hilbert space. The map $U(t):(u_0,u_1)\mapsto(u(t),\partial_tu(t))$,
+defined on $\Qf\times\Lw$ by Eq.~\eqref{Seq:solution}, extends uniquely to a strongly continuous
+unitary group on $\mathcal{X}_\eta$, and Eq.~\eqref{Seq:Dbound} holds on $\mathcal{X}_\eta$ with
+$2E=\|U(t)x\|^{2}_{\mathcal{X}_\eta}$. $\Hd$ contains functions that do not vanish at $r=\rp$
+(Lemma~\ref{Slem:capacity}), i.e.\ data that do not vanish on the bifurcation sphere.
+\end{proposition}
+\begin{proof}
+$(1-\eta/\etac)D\le q_\eta\le(1+\eta C_W)D$ on $\Hd$ (Theorem~\ref{Sthm:spectral}(c),
+Lemma~\ref{Slem:hardy}), and $D^{1/2}$ is a complete norm on $\Hd$. $\Qf\times\Lw$ is dense in
+$\mathcal{X}_\eta$ (it contains $C_c^\infty(\Omega)\times\Lw$). On it, $U(t)$ is isometric
+(energy conservation, part (c)), satisfies $U(t+s)=U(t)U(s)$ and $U(0)=1$ (functional calculus),
+and $t\mapsto U(t)x$ is continuous in $\Qf\times\Lw$, hence in $\mathcal{X}_\eta$. Isometries extend
+uniquely by continuity; the group law persists, so $U(-t)$ inverts $U(t)$ and each $U(t)$ is
+unitary. Strong continuity on $\mathcal{X}_\eta$ follows from continuity on a dense set and
+$\|U(t)\|=1$.
+\end{proof}
+
+For $x\in\mathcal{X}_\eta\setminus(\Qf\times\Lw)$ we do not discuss in what sense $U(t)x$ solves the
+wave equation; it is the limit, uniformly for $t$ in compact sets, of energy-class solutions.
+
+\begin{lemma}[Axis-regular functions lie in $D(T_\eta)$; proved modulo (S-a)]
+\label{Slem:axis}
+Let $f$ be smooth and axisymmetric on $(\rp,\infty)\times S^{2}$ with support in
+$[R_1,R_2]\times S^{2}$, $\rp<R_1<R_2<\infty$. Then $f\in D(T_\eta)$ and
+$T_\eta f=w^{-1}\mathcal{A}_\eta f$.
+\end{lemma}
+\begin{proof}
+$f\in\Qf$ by the axis cut-off, as in (b). $\mathcal{A}_\eta f/\sin\theta$ is smooth on $S^{2}$ and
+$\sin\theta/w$ is bounded on the support, so $\tilde f:=w^{-1}\mathcal{A}_\eta f\in\Lw$. For
+$\varphi\in C_c^\infty(\Omega)$, integration by parts has no boundary terms, so
+$q_\eta(f,\varphi)=\langle\tilde f,\varphi\rangle_{\Lw}$. Both sides are continuous on $\Qf$, and
+$C_c^\infty(\Omega)$ is a form core, so the identity holds for all $\varphi\in\Qf$. By (S-a),
+$f\in D(T_\eta)$ and $T_\eta f=\tilde f$.
+\end{proof}
+
+\begin{proposition}[Spectral and classical solutions]
+\label{Sprop:classical}
+Let $\eta>0$ and $(u_0,u_1)\in C_c^\infty(\Omega)^{2}$.
+(i) \emph{Proved modulo (S-a), (S-b).} Let $u_{\rm cl}$ be a smooth axisymmetric solution of
+$w\partial_t^{2}u+\mathcal{A}_\eta u=0$ on $\mathbb{R}\times(\rp,\infty)\times S^{2}$ with
+$u_{\rm cl}(0)=u_0$, $\partial_tu_{\rm cl}(0)=u_1$, such that for every $T_0>0$ there are
+$\rp<R_1<R_2<\infty$ with $u_{\rm cl}(t)$ supported in $[R_1,R_2]\times S^{2}$ for $|t|\le T_0$. Then
+$u_{\rm cl}(t)=u(t)$, the solution \eqref{Seq:solution}, for all $t$.
+(ii) \emph{Standard, not proved here.} Such a $u_{\rm cl}$ exists, by (S-g): the Cauchy problem
+for $(\Box-\mu^{2}_{\rm eff})\Phi=0$ on the Kerr exterior is well posed for smooth data, the
+solution with axisymmetric data is axisymmetric by uniqueness, and finite speed of propagation keeps
+the support away from the horizon and from infinity for finite Boyer--Lindquist time.
+\end{proposition}
+\begin{proof}[Proof of (i)]
+By Lemma~\ref{Slem:axis} and the uniform support bound, $u_{\rm cl}\in C(\mathbb{R};D(T_\eta))\cap
+C^{1}(\mathbb{R};\Qf)\cap C^{2}(\mathbb{R};\Lw)$ (all norms involved are dominated by $C^{2}$ norms on
+$[R_1,R_2]\times S^{2}$) and $u_{\rm cl}''+T_\eta u_{\rm cl}=0$. The same holds for $u$, since
+$C_c^\infty(\Omega)\subset D(T_\eta)$. Let $z=u-u_{\rm cl}$ and fix $c$ with $T_\eta+c\ge1$. Then
+$\mathcal{N}(t)=\|z'(t)\|^{2}+\|(T_\eta+c)^{1/2}z(t)\|^{2}$ satisfies $\mathcal{N}(0)=0$ and
+$\mathcal{N}'=2\,\mathrm{Re}\langle z''+(T_\eta+c)z,z'\rangle=2c\,\mathrm{Re}\langle z,z'\rangle
+\le c\,\mathcal{N}$, because $\|z\|^{2}\le\|(T_\eta+c)^{1/2}z\|^{2}$. Gronwall's inequality (in both
+time directions) gives $\mathcal{N}\equiv0$.
+\end{proof}
+
+\emph{Motivation.} Near $\theta=0$ the angular operator $-(\sin\theta)^{-1}\partial_\theta(\sin\theta\,
+\partial_\theta\,\cdot)$ has the two local solutions $1$ and $\ln\tan(\theta/2)\sim\ln\theta$ of the homogeneous equation,
+both square-integrable for $\theta\,\dd\theta$. In the reduced $(r,\theta)$ chart a self-adjoint
+realisation therefore has to choose a behaviour at the axis. Part (i) of the next proposition makes
+this precise without separating variables.
+
+\begin{proposition}[What the Friedrichs extension selects on the axis; proved modulo (S-a), (S-f)]
+\label{Sprop:axis}
+Let $T_{\min}$ be the closure of $w^{-1}\mathcal{A}_\eta$ on $C_c^\infty(\Omega)\subset\Lw$.
+(i) $w^{-1}\mathcal{A}_\eta$ on $C_c^\infty(\Omega)$ is not essentially self-adjoint, that is,
+$T_{\min}\ne T_{\min}^{*}$; $T_\eta$ is a self-adjoint extension of $T_{\min}$ with domain in $\Qf$. (ii) A function equal to $\varphi(r)\ln\theta$ near $\theta=0$, with
+$0\ne\varphi\in C_c^\infty((\rp,\infty))$, is not in $\Qf\supset D(T_\eta)$. (iii) Every smooth
+axisymmetric function on $(\rp,\infty)\times S^{2}$ with compact support lies in $D(T_\eta)$, and
+$T_\eta$ acts on it as the differential operator (Lemma~\ref{Slem:axis}). (iv) Every eigenfunction
+of $T_\eta$ is smooth across the axis.
+\end{proposition}
+\begin{proof}
+(ii) If $f\in\Qf$, then $f$ is the $\Qf$-limit of $\varphi_n\in C_c^\infty(\Omega)$, and for every
+compact $\Omega'\subset\Omega$ the integral of $(\Delta f_r^{2}+f_\theta^{2})\sin\theta$ over $\Omega'$
+is the limit of the same integral for $\varphi_n$, hence at most $\sup_nD[\varphi_n]<\infty$.
+(On $\Omega'$ the weights $\Delta$, $\sin\theta$ and $w$ are bounded above and below by positive
+constants, so $\varphi_n\to f$ in $H^{1}(\Omega')$, and the limit of the gradients is the
+classical gradient of $f$, which is smooth on $\Omega$.) For
+$f=\varphi(r)\ln\theta$ near $\theta=0$ the integral over $\mathrm{supp}\,\varphi\times[\varepsilon,
+\theta_0]$ is at least $\int|\varphi|^{2}\dd r\int_\varepsilon^{\theta_0}\theta^{-2}\sin\theta\,
+\dd\theta\to\infty$ as $\varepsilon\to0$. So $f\notin\Qf$.
+(i) Let $c\in C^\infty([0,\pi])$ equal $1$ on $[0,\pi/8]$ and $0$ on $[\pi/4,\pi]$, and
+$f=\varphi(r)c(\theta)\ln\theta$. On $\mathrm{supp}\,\varphi$, $w\asymp\sin\theta$, so $f\in\Lw$
+($\int\ln^{2}\theta\,\theta\,\dd\theta<\infty$). $f$ is smooth on $\Omega$, and
+$\tilde f:=w^{-1}\mathcal{A}_\eta f=(\sin\theta/w)\,(\mathcal{A}_\eta f/\sin\theta)$ lies in $\Lw$:
+the radial and potential terms of $\mathcal{A}_\eta f/\sin\theta$ are bounded functions times
+$c(\theta)\ln\theta$; the angular term is smooth where $c'\ne0$, and where $c=1$ it is
+$-\varphi(r)(\sin\theta)^{-1}\partial_\theta(\sin\theta/\theta)=-\varphi(r)\,(\theta\cos\theta
+-\sin\theta)/(\theta^{2}\sin\theta)$, which is bounded (it tends to $\varphi(r)/3$ as $\theta\to0$).
+For $\psi\in C_c^\infty(\Omega)$, integration by parts has no boundary terms, so
+$\langle f,w^{-1}\mathcal{A}_\eta\psi\rangle_{\Lw}=\int f\,\mathcal{A}_\eta\psi\,\dd r\,\dd\theta=
+\langle\tilde f,\psi\rangle_{\Lw}$. Hence $f\in D(T_{\min}^{*})$. Suppose
+$T_{\min}=T_{\min}^{*}$. By Lemma~\ref{Slem:operator}(i), $T_\eta$ extends
+$w^{-1}\mathcal{A}_\eta$ on $C_c^\infty(\Omega)$ and is closed, so $T_{\min}\subset T_\eta$. Taking
+adjoints gives $T_\eta=T_\eta^{*}\subset T_{\min}^{*}=T_{\min}$, hence $T_\eta=T_{\min}^{*}$ and
+$f\in D(T_\eta)\subset\Qf$, contradicting (ii). That $D(T_\eta)\subset\Qf$
+is (S-a). (iii) is Lemma~\ref{Slem:axis}. (iv) is the regularity step in the proof of
+Theorem~\ref{Sthm:spectral}(b), which applies to every eigenvalue, not only the lowest; it uses
+(S-f).
+\end{proof}
+
+So the Friedrichs extension excludes the $\ln\theta$ behaviour (ii) and contains the axis-regular
+functions (iii), (iv). We do not classify the other self-adjoint extensions.
+
+\subsection{Scope; what is not claimed}
+\label{Ssec:scope}
+All statements concern the $m=0$ sector. $\etac$ is the threshold for axisymmetric instability and
+hence an upper bound on the coupling at which Kerr first becomes unstable; modes with $m\ne0$ are
+not studied. We make no claim about the regularity of $e^{kt}v$ across the future event horizon in
+horizon-penetrating coordinates; Theorem~\ref{Sthm:spectral}(b) states growth for generic
+compactly supported data instead. We do not claim that the lowest eigenvalue is simple or that $v$
+is positive (this would follow from a Perron--Frobenius argument, which is not written out). At
+$\eta=\etac$ we do not claim that $0$ is an eigenvalue: the maximiser of Lemma~\ref{Slem:compact}
+lies in $\Hd$ but need not lie in $\Lw$.
+
+\begin{remark}[Expectation at $\eta=\etac$; not proved]
+Finite $D$ does not force a function to vanish at the horizon (Lemma~\ref{Slem:capacity}), while
+near the horizon $w\simeq(\rp^{2}+\chi^{2})^{2}\sin\theta/(\kappa\rho)$, so a function that tends to
+a non-zero limit there is not in $\Lw$. We expect the maximiser of Lemma~\ref{Slem:compact} to have
+a non-zero horizon limit, so that $0$ is a threshold resonance of $T_{\etac}$ rather than an
+eigenvalue. We have not proved this.
+\end{remark}
+
+%=====================================================================================
+\section{Proposition 6: Kerr--Newman onset and monotonicity}
+\label{Ssec:kn}
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\noindent\textbf{Proposition 6 of the main text} (Onset location and monotonicity).
+{\itshape For $0\le q<q_{\rm RN}$ and every $\beta$:
+\begin{enumerate}
+\item[(a)] at threshold, the only zero of $\GB+\beta\Pont$ on the closed exterior is the horizon
+pole with $\mathrm{sign}(a\cos\theta)=\mathrm{sign}\,\beta$ (both poles if $\beta=0$);
+\item[(b)] the set of $\chi$ with a negative region is an interval
+$(\chic(q;\beta),\sqrt{1-q^{2}}]$, where $\chic^{2}<(1-q^{2})/2$;
+\item[(c)] $\chic(0;\beta)=\chic(\beta)$, and $\chic(q;\beta)$ decreases strictly on
+$[0,q_{\rm RN})$, with $\partial_q\chic(0;\beta)=0$ and $\chic\to0$ as $q\uparrow q_{\rm RN}$.
+That is, charge lowers the critical spin for every $\beta$.
+\end{enumerate}}
+\end{minipage}
+\end{center}
+
+\noindent\emph{Status: proved} (all parts; (b) and (a) use the Lean-verified Theorems~1 and~5 of
+the main text). See the table in Sec.~\ref{Ssec:knstatus}. In this section $\alpha_q$ denotes the
+zero of $h_+$ at fixed $q$ (Sec.~\ref{Ssec:knb}), so $\chic(q;\beta)=\varrho\sin\alpha_q$; at $q=0$,
+$\alpha_0$ is the Kerr angle $\alpha_c$ of Sec.~\ref{Ssec:sharp}.
+
+\subsection{Setting and identities (proved)}
+\label{Ssec:knsetting}
+Take $M=1$, $q=|Q|\in[0,1)$, $\chi=|a|$, $\chi^{2}+q^{2}\le1$, $\varrho=\sqrt{1-q^{2}}$, $y=a\cos
+\theta$, $\zeta=r+iy$, $\Sigma=r^{2}+y^{2}$, and $q_{\rm RN}=\sqrt{18+2\sqrt6}/5$. The polynomial
+$\Sigma^{6}(\GB+\beta\Pont)$ of the main text is invariant under $(\beta,y)\to(-\beta,-y)$, and
+$a\to-a$ is $y\to-y$; so we take $a\ge0$ and $\beta\ge0$, and put $\gamma=\arctan\beta\in[0,\pi/2)$.
+The closed exterior is $\Ext=\{r\ge\rp,\ |y|\le\chi\}$; on it $\Sigma\ge\rp^{2}>0$, so the sign of
+$\GB+\beta\Pont$ (extended by continuity to the horizon and the axis) is that of the polynomial.
+
+\paragraph*{Polar form.} Let $\xi=\zeta-q^{2}$, $g=\xi^{2}\zeta^{4}/\Sigma^{2}$,
+$\Fc=\mathrm{Re}[(1+i\beta)g]$ and $h=6\Fc-q^{4}$. The main-text closed form
+$\Sigma^{6}(\GB+\beta\Pont)=48\,\mathrm{Re}[(1+i\beta)\xi^{2}\zeta^{4}]-8q^{4}\Sigma^{2}$ (Lean) gives
+$\Sigma^{6}(\GB+\beta\Pont)=8\Sigma^{2}h$. On $\Ext$,
+$r\ge\rp\ge1>q^{2}$, so $\zeta$ and $\xi$ have positive real part, $|g|=|\xi|^{2}$ and
+$\arg g=\Psi:=4\arctan(y/r)+2\arctan\big(y/(r-q^{2})\big)$. Hence
+\begin{equation}
+\Fc=\Bb\,|\xi|^{2}\cos(\Psi+\gamma),\qquad h=6\Bb\,|\xi|^{2}\cos(\Psi+\gamma)-q^{4}.
+\label{Seq:knpolar}
+\end{equation}
+
+\paragraph*{Horizon poles.} At $y=\chi$, $\bar\zeta(\zeta-1)-\xi=r^{2}-2r+\chi^{2}+q^{2}=\Delta$, so at
+the north pole $\zeta_+=\rp+i\chi$ we have $\xi_+=\bar\zeta_+(\zeta_+-1)$ and
+$g(\rp,\chi)=\Wc^{2}$ with
+\begin{equation}
+\Wc:=\zeta_+(\zeta_+-1)=A+iB,\qquad A=\rp-q^{2}-2\chi^{2},\quad B=\chi(2\rp-1)\ge0,
+\label{Seq:Wc}
+\end{equation}
+using $\rp^{2}=2\rp-\chi^{2}-q^{2}$. The south pole gives $\bar\Wc^{2}$. So
+$h(\rp,\pm\chi)=h_\pm=6(A^{2}-B^{2})\mp12\beta AB-q^{4}$, and $h_--h_+=24\beta AB$.
+
+\paragraph*{Angle parametrisation.} Write $\chi=\varrho\sin\alpha$, $\rp=1+\varrho\cos\alpha$,
+$\alpha\in[0,\pi/2]$ (at $q=0$ this is the main text's $\alpha$). Then $\zeta_+-1=\varrho e^{i\alpha}$,
+$\Wc=\varrho e^{i\alpha}(1+\varrho e^{i\alpha})$, $\Sigma_+:=|\zeta_+|^{2}=1+2\varrho\cos\alpha+
+\varrho^{2}$, $|\Wc|^{2}=\varrho^{2}\Sigma_+$, and $\arg\Wc=\alpha+\varphi_+$ with
+$\varphi_+=\arctan(\chi/\rp)\in[0,\pi/4]$ (since $\chi\le1\le\rp$). Also $\arg\xi_+=\alpha-\varphi_+
+\in(-\pi/2,\pi/2)$, so the pole phase is $\Psi_+:=\Psi(\rp,\chi)=4\varphi_++2(\alpha-\varphi_+)=
+2\arg\Wc$ without $2\pi$ ambiguity, and
+\begin{equation}
+h_\pm=6\Bb\,\varrho^{2}\Sigma_+\cos(\Psi_+\pm\gamma)-q^{4},\qquad \Psi_+=2\alpha+2\varphi_+ .
+\label{Seq:hpm}
+\end{equation}
+At fixed $q$: $\dd\varphi_+/\dd\alpha=\varrho(\varrho+\cos\alpha)/\Sigma_+>0$, so
+$\dd\Psi_+/\dd\alpha\ge2$; $\dd\Sigma_+/\dd\alpha=-2\varrho\sin\alpha<0$ for $\alpha>0$;
+$\Psi_+(0)=0$; $\Psi_+\le3\pi/2$, with equality only for $\alpha=\pi/2$, $\chi=\rp=1$, i.e.\ at extremal
+Kerr. At $\alpha=0$,
+\begin{equation}
+h_\pm(\alpha=0)=6\varrho^{2}(1+\varrho)^{2}-(1-\varrho^{2})^{2}=(1+\varrho)^{2}\big[6\varrho^{2}
+-(1-\varrho)^{2}\big],
+\label{Seq:h0}
+\end{equation}
+which is positive iff $\varrho>1/(1+\sqrt6)$, i.e.\ iff $q<q_{\rm RN}$.
+
+\paragraph*{Derivative identities.} Differentiating Eq.~\eqref{Seq:knpolar} with
+$\partial_y|\xi|^{2}=2y$, $\partial_r|\xi|^{2}=2(r-q^{2})$, $\partial_y\Psi=4r/\Sigma
++2(r-q^{2})/|\xi|^{2}$, $\partial_r\Psi=-y(4/\Sigma+2/|\xi|^{2})$:
+\begin{align}
+\partial_y\Fc&=2\Bb\big[y\cos(\Psi+\gamma)-\Xi\sin(\Psi+\gamma)\big],\qquad
+\Xi:=r-q^{2}+2r|\xi|^{2}/\Sigma\ \ge\ r-q^{2}>0,\label{Seq:dyF}\\
+\partial_r\Fc&=2\Bb\big[(r-q^{2})\cos(\Psi+\gamma)+y\big(1+2|\xi|^{2}/\Sigma\big)\sin(\Psi+\gamma)\big].
+\label{Seq:drF}
+\end{align}
+As a check on the algebra, we compared these identities, Eq.~\eqref{Seq:hpm} and
+Eq.~\eqref{Seq:dqh} below numerically with direct evaluation and finite differences of the
+polynomial; they agree to about $10^{-9}$.
+
+\paragraph*{Charge derivative.} At fixed $\chi$, $\partial_q\rp=-q/(\rp-1)$ (for $\rp>1$) and
+$\partial_q\Wc=(2\zeta_+-1)\partial_q\rp$, so
+\begin{equation}
+\partial_qh_+\big|_\chi=-\frac{12q}{\rp-1}\,\mathrm{Re}\big[(1+i\beta)\Wc(2\zeta_+-1)\big]-4q^{3}.
+\label{Seq:dqh}
+\end{equation}
+
+\subsection{Phase bound and the strict converse (proved)}
+
+\begin{lemma}[Phase bound]
+\label{Slem:phase}
+Let $q\in[0,1)$, $(q,\chi,\beta)\ne(0,1,0)$, and $h_+\ge0$, $h_-\ge0$. Then $\Psi_++\gamma\le\pi/2$,
+strictly if $q>0$. Consequently $A\ge B\ge0$ and $h_-\ge h_+$. Moreover, on $\Ext\cap\{y\ge0\}$,
+$\Psi$ increases strictly in $y$ and, for $y>0$, decreases strictly in $r$, so
+$0\le\Psi(r,y)\le\Psi_+$ with equality on the right only at the north pole $(\rp,\chi)$ (if
+$\chi>0$); hence $\gamma\le\Psi+\gamma\le\pi/2$ there.
+\end{lemma}
+\begin{proof}
+The monotonicity follows from the signs of $\partial_y\Psi$ and $\partial_r\Psi$ above. Since
+$|\xi_+|^{2}=\varrho^{2}\Sigma_+>0$, $h_-\ge0$ gives $\cos(\Psi_+-\gamma)\ge0$. As
+$\Psi_+-\gamma\in(-\pi/2,3\pi/2]$, this forces $\Psi_+-\gamma\le\pi/2$ or $\Psi_+-\gamma=3\pi/2$; the
+latter needs $\Psi_+=3\pi/2$ and $\gamma=0$, the excluded point. Then
+$\Psi_++\gamma\le\pi/2+2\gamma<3\pi/2$, and $h_+\ge0$ forces $\Psi_++\gamma\le\pi/2$; if $q>0$, then
+$\cos(\Psi_++\gamma)\ge q^{4}/(6\Bb|\xi_+|^{2})>0$ and the inequality is strict. So
+$\arg\Wc=\Psi_+/2\le\pi/4$, hence $A\ge B\ge0$, and $h_--h_+=24\beta AB\ge0$.
+\end{proof}
+
+\begin{lemma}[Strict converse]
+\label{Slem:strict}
+Under the hypotheses of Lemma~\ref{Slem:phase}, and $\chi>0$: $h(r,y)\ge h_+$ on $\Ext$, with
+equality only at the north pole if $\beta>0$, and only at the two poles if $\beta=0$.
+\end{lemma}
+\begin{proof}
+\emph{$y$-monotonicity.} Fix $r\ge\rp$ and $y\in(0,\chi]$. By Lemma~\ref{Slem:phase},
+$\Psi+\gamma\le\pi/2$, with equality only at the north pole. If $\Psi+\gamma=\pi/2$,
+Eq.~\eqref{Seq:dyF} gives $\partial_y\Fc=-2\Bb\,\Xi<0$. Otherwise put $x=y/(r-q^{2})>0$. Then
+$2\arctan x<\Psi<\pi/2$, so $x<1$, and
+$\tan(\Psi+\gamma)\ge\tan\Psi>\tan(2\arctan x)=2x/(1-x^{2})>x\ge y/\Xi$; since
+$\cos(\Psi+\gamma)>0$, Eq.~\eqref{Seq:dyF} gives $\partial_y\Fc<0$. Hence $\Fc(r,y)>\Fc(r,\chi)$ for
+$0\le y<\chi$.
+
+\emph{$r$-monotonicity.} At $y=\chi>0$, $\Psi+\gamma\in[\gamma,\pi/2]$, so $\cos$ and $\sin$ in
+Eq.~\eqref{Seq:drF} are non-negative and not both zero, and $\partial_r\Fc>0$. Hence
+$\Fc(r,\chi)>\Fc(\rp,\chi)$ for $r>\rp$.
+
+\emph{Southern half.} For $y'\in(0,\chi]$, $g(r,-y')=\overline{g(r,y')}$, so
+$\Fc(r,-y')-\Fc(r,y')=2\beta\,\mathrm{Im}\,g(r,y')=2\beta|\xi|^{2}\sin\Psi(r,y')\ge0$, because
+$\Psi(r,y')\in[0,\pi/2]$.
+
+\emph{Conclusion.} For $y\ge0$, $h(r,y)\ge h(\rp,\chi)=h_+$ with equality only at the north pole.
+For $y<0$, $h(r,y)\ge h(r,|y|)\ge h_+$, and the second inequality is strict unless $(r,y)$ is the
+south pole, where $h=h_-=h_++24\beta AB$. Since $A\ge B=\chi(2\rp-1)>0$, this is $>h_+$ iff
+$\beta>0$.
+\end{proof}
+
+The non-strict statement $h\ge h_+$ is the converse half of Theorem~5 of the main text (Lean).
+The strict form is used for part~(a).
+
+\subsection{Proof of part (b) (proved)}
+\label{Ssec:knb}
+Fix $q\in[0,q_{\rm RN})$ and $\beta\ge0$, and use $\alpha\in[0,\pi/2]$, which parametrises
+$\chi\in[0,\varrho]$ increasingly. Since $\Psi_+(0)+\gamma=\gamma<\pi/2<\pi\le\Psi_+(\pi/2)$ and
+$\Psi_+$ is strictly increasing, there is a unique $\alpha^*$ with $\Psi_+(\alpha^*)+\gamma=\pi/2$.
+As $\Psi_+(\alpha)>2\alpha$ for $\alpha>0$, $\alpha^*<\pi/4$.
+
+\emph{Below $\alpha^*$.} On $[0,\alpha^*]$, $\cos(\Psi_++\gamma)\ge0$ is strictly decreasing and
+$\Sigma_+>0$ is strictly decreasing, so $h_+$ is strictly decreasing (Eq.~\eqref{Seq:hpm}). It goes
+from $h_+(0)>0$ (Eq.~\eqref{Seq:h0}) to $h_+(\alpha^*)=-q^{4}\le0$. So $h_+$ has a unique zero
+$\alpha_q\in(0,\alpha^*]$ ($\alpha_q=\alpha^*$ iff $q=0$), with $h_+>0$ on $[0,\alpha_q)$. On
+$[0,\alpha^*]$, $\arg\Wc\le\pi/4$, so $A\ge B\ge0$ and $h_-\ge h_+$.
+
+\emph{Above $\alpha_q$.} If $\alpha\in(\alpha_q,\alpha^*]$, then $h_+<h_+(\alpha_q)=0$. If
+$\Psi_++\gamma\in(\pi/2,3\pi/2)$, then $h_+<-q^{4}\le0$. If $\Psi_++\gamma\ge3\pi/2$, then
+$\Psi_+-\gamma\ge3\pi/2-2\gamma>\pi/2$ and $\Psi_+-\gamma\le\Psi_+\le3\pi/2$, so $\cos(\Psi_+-\gamma)<0$
+and $h_-<0$, unless $\Psi_+-\gamma=3\pi/2$, i.e.\ $(q,\chi,\beta)=(0,1,0)$. This is why negativity
+persists up to extremality.
+
+\emph{Conclusion.} By Theorem~5 of the main text, $\GB+\beta\Pont<0$ somewhere outside the horizon
+iff $\min(h_+,h_-)<0$, except at $(0,1,0)$, where it is negative by Theorem~1 ($1>\frac12$). So the
+set of $\chi$ with a negative region is $(\chic(q;\beta),\varrho]$ with
+$\chic(q;\beta)=\varrho\sin\alpha_q$. Finally, $\alpha_q\le\alpha^*<\pi/4$ gives
+$\chic(q;\beta)^{2}<\varrho^{2}/2=(1-q^{2})/2$. The one-line reason: at threshold
+$2\alpha_q<2\alpha_q+2\varphi_+=\Psi_+\le\pi/2-\gamma$. \hfill$\square$
+
+\subsection{Proof of part (a) (proved)}
+Let $q\in[0,q_{\rm RN})$ and $\chi=\chic(q;\beta)$. By the proof of (b), $\chi>0$, $h_+=0$,
+$h_-\ge h_+$, and $(q,\chi,\beta)\ne(0,1,0)$ (at $q=0$, $\chic(0;\beta)\le\frac12$). Lemma~\ref{Slem:strict}
+gives $h>0$ on $\Ext$ except at the north pole $(\rp,y=\chi)$ if $\beta>0$, and except at both poles
+if $\beta=0$. With $a\ge0$, $\beta\ge0$, the north pole is $\mathrm{sign}(a\cos\theta)=
+\mathrm{sign}\,\beta$; undoing the normalisation gives the statement for all signs.
+\hfill$\square$
+
+\subsection{Proof of part (c) (proved)}
+
+\begin{lemma}[Sign of $\partial_qh_+$; proved]
+\label{Slem:dqh}
+Let $0<q<1$, $\chi>0$, $\chi^{2}+q^{2}<1$, and suppose the pole phase satisfies
+$\Psi_++\gamma\le\pi/2$. Then $\partial_qh_+|_\chi<0$. The hypothesis holds on the threshold surface
+(the boundary of the negativity region, where $h_+=0\le h_-$), because there both pole values are
+non-negative and Lemma~\ref{Slem:phase} applies.
+\end{lemma}
+\begin{proof}
+$\arg[(1+i\beta)\Wc(2\zeta_+-1)]=\gamma+\arg\Wc+\arctan\big(\chi/(\rp-\frac12)\big)$. Since
+$\rp>1$, $\arctan(\chi/(\rp-\frac12))<\arctan(\chi/(\rp-1))=\alpha\le\arg\Wc$. So the argument lies in
+$[0,\gamma+2\arg\Wc)=[0,\Psi_++\gamma)\subset[0,\pi/2)$, the real part in Eq.~\eqref{Seq:dqh} is
+positive, and $\partial_qh_+<0$.
+\end{proof}
+
+Without the phase hypothesis the sign claim is false. At $\chi=0.1$, $q=0.9$, $\beta=3$ (above
+threshold; pole phase $\Psi_++\gamma\approx1.18\cdot\pi/2$, $h_+\approx-2.70$), Eq.~\eqref{Seq:dqh}
+gives $\partial_qh_+\approx+5.23$ (verified numerically, by Eq.~\eqref{Seq:dqh} and by finite
+differences). So the sign is used only on the threshold surface.
+
+\emph{$\chic(0;\beta)=\chic(\beta)$ (proved).} At $q=0$: $\varrho=1$, $\varphi_+=\alpha/2$, $\Psi_+=3\alpha$,
+and $\alpha_0=\alpha^*=(\pi/2-\gamma)/3$, i.e.\ $\chic(0;\beta)=\sin(\pi/6-\gamma/3)=\chic(\beta)$,
+as in Theorem~1.
+
+\emph{$\partial_\chi h_+<0$ at threshold (proved).} At fixed $q$, by Eq.~\eqref{Seq:hpm},
+$\partial_\alpha h_+=6\Bb\varrho^{2}\big[\Sigma_+'\cos(\Psi_++\gamma)-\Sigma_+\Psi_+'\sin(\Psi_++\gamma)
+\big]$. At $\alpha=\alpha_q\in(0,\alpha^*]$, $\Psi_++\gamma\in(0,\pi/2]$, $\Sigma_+'<0$,
+$\Psi_+'\ge2$; the first term is $\le0$ and the second is $<0$. Since $\dd\chi/\dd\alpha=\varrho\cos
+\alpha>0$ ($\alpha_q<\pi/4$), $\partial_\chi h_+<0$.
+
+\emph{Strict decrease and $\partial_q\chic(0;\beta)=0$ (proved).} At threshold $\alpha_q<\pi/4$, so
+$\chic^{2}+q^{2}<1$, $\rp>1$, and $h_+$ is real-analytic in $(\chi,q)$ near $(\chic(q;\beta),q)$
+(including $q=0$, where $\rp$ is even in $q$). $\chic(\cdot\,;\beta)$ is continuous on $[0,q_{\rm RN})$:
+by (b), $\min(h_+,h_-)>0$ at $(\chic(q_0)-\epsilon,q_0)$ and $<0$ at $(\chic(q_0)+\epsilon,q_0)$; both
+signs persist for $q$ near $q_0$, and by (b) again $|\chic(q)-\chic(q_0)|\le\epsilon$. Hence
+$\chic(q;\beta)$ is the branch given by the implicit function theorem, which is $C^{1}$, and
+\begin{equation}
+\frac{\dd\chic}{\dd q}=-\frac{\partial_qh_+}{\partial_\chi h_+}\bigg|_{\chi=\chic}
+\begin{cases}<0,&0<q<q_{\rm RN}\ \ \text{(Lemma~\ref{Slem:dqh})},\\ =0,&q=0\ \ \text{(factor $q$ in Eq.~\eqref{Seq:dqh})}.\end{cases}
+\label{Seq:dchic}
+\end{equation}
+So $\chic(q;\beta)$ decreases strictly on $[0,q_{\rm RN})$, from $\chic(\beta)$ at $q=0$.
+
+\begin{lemma}[Endpoint; proved]
+\label{Slem:endpoint}
+For every $\beta$, $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$.
+\end{lemma}
+\begin{proof}
+Take $\beta\ge0$. The identities of Sec.~\ref{Ssec:knsetting} hold for every $q\in[0,1)$. So do the following
+parts of the proof of (b): the existence of $\alpha^*$, the strict decrease of $h_+$ on
+$[0,\alpha^*]$, and the second and third cases of ``Above $\alpha^*$'. (The claims there that
+$h_+(0)>0$ and that $h_+$ has a zero $\alpha_q$ are not used here; they fail at $q_{\rm RN}$.)
+In particular these hold at $q=q_{\rm RN}$, where
+$\varrho_{\rm RN}:=\sqrt{1-q_{\rm RN}^{2}}=1/(1+\sqrt6)>0$. There Eq.~\eqref{Seq:h0} gives
+$h_+(\alpha=0)=0$. On $(0,\alpha^*]$, $h_+$ is strictly decreasing (``Below $\alpha^*$''), so
+$h_+<0$ there. For $\alpha\in(\alpha^*,\pi/2]$, $\Psi_++\gamma>\pi/2$, and the ``Above'' paragraph
+gives $h_+<0$ or $h_-<0$; its exceptional point has $q=0$ and does not occur. Hence
+$\min(h_+,h_-)<0$ at $(\chi,q_{\rm RN})$ for every $\chi\in(0,\varrho_{\rm RN}]$.
+
+Fix $\chi'\in(0,\varrho_{\rm RN})$. Then $\chi'^{2}+q^{2}<1$ for $q$ near $q_{\rm RN}$, and $h_\pm$
+are continuous in $(\chi,q)$ there ($\rp=1+\sqrt{1-\chi^{2}-q^{2}}$). So there is $\epsilon>0$ with
+$\min(h_+,h_-)(\chi',q)<0$ for $q\in(q_{\rm RN}-\epsilon,q_{\rm RN})$. For such $q<q_{\rm RN}$, the
+proof of (b) gives $h_-\ge h_+>0$ for $\chi<\chic(q;\beta)$ and $h_+=0\le h_-$ at
+$\chi=\chic(q;\beta)$, so $\chi'>\chic(q;\beta)$. Since $\chi'$ was arbitrary and $\chic\ge0$,
+$\chic(q;\beta)\to0$. For $\beta<0$ use the symmetry $(\beta,y)\to(-\beta,-y)$.
+\end{proof}
+
+Together with Eq.~\eqref{Seq:dchic} this proves part~(c). \hfill$\square$
+
+\subsection{Status of Proposition 6}
+\label{Ssec:knstatus}
+\begin{center}
+\begin{tabular}{p{0.56\linewidth}p{0.36\linewidth}}
+\hline
+Statement & Status\\
+\hline
+Polar form, pole identity, Eqs.~\eqref{Seq:hpm}--\eqref{Seq:dqh} & proved (algebra; also checked numerically)\\
+Phase bound, strict converse (Lemmas~\ref{Slem:phase}, \ref{Slem:strict}) & proved; non-strict converse is Lean (Theorem~5)\\
+(a) only zero at threshold is the onset pole(s) & proved\\
+(b) interval $(\chic,\varrho]$, persistence to extremality, $\chic^{2}<(1-q^{2})/2$ & proved (uses Theorem~5)\\
+(c) $\chic(0;\beta)=\chic(\beta)$, strict decrease on $[0,q_{\rm RN})$, $\partial_q\chic(0;\beta)=0$ & proved\\
+(c) $\chic(q;\beta)\to0$ as $q\uparrow q_{\rm RN}$ (Lemma~\ref{Slem:endpoint}) & proved\\
+$\partial_qh_+<0$ & proved where $\Psi_++\gamma\le\pi/2$ (incl.\ threshold surface); false in general\\
+\hline
+\end{tabular}
+\end{center}
+Independent numerical checks of all parts are listed after Proposition~6 in the main text.
+
+%=====================================================================================
+\section{What remains open}
+\label{Ssec:gaps}
+
+The following points are not proved in this Supplement or in the main text.
+\begin{enumerate}
+\item[G1.] \emph{Modes and the horizon.} Theorem~\ref{Sthm:spectral}(b),(c) treat modes
+$e^{-i\omega t}v_\omega$ only for $v_\omega\in D(T_\eta)$. We do not show that an unstable mode
+that is regular across the future horizon lies in $D(T_\eta)$, and we make no claim about the
+regularity of $e^{kt}v$ across the future horizon (the H\"older behaviour mentioned in Sec.~IV~D of
+the main text is an expectation). Part (b) states growth for generic compactly supported data
+instead.
+\item[G2.] \emph{Uniformity in $\beta$.} The estimates of Sec.~\ref{Ssec:sharp} hold for each fixed
+$\beta$. They are not uniform as $\beta\to0^{+}$, because the window $\delta_1(\beta)$ of
+Lemma~\ref{Slem:box} tends to $0$ (the second cap appears at $\sin(\pi/6+\gamma/3)\to\chic$); so
+Theorem~3 gives no information on the joint limit $\beta\to0^{+}$, $\delta\to0$. The constants also
+degenerate as $|\beta|\to\infty$.
+\item[G3.] \emph{The Taylor constant.} $H_2$ (Lemma~\ref{Slem:taylor}) is finite but has not been
+computed with a certified bound. Hence $K$, $K'$ and $\delta_0$ in Eq.~\eqref{Seq:rates} have no
+numerical value; Theorem~3 is a statement about the limit and the orders of the corrections only.
+\item[G4.] \emph{Rates.} The exponent $\frac13$ of the lower rate comes from the fixed-shape IMS
+partition and is not expected to be optimal. The main-text numerics indicate
+$\delta^{2}\etac=C+C_1\delta+O(\delta^{2})$, with $C_1$ known numerically only; a proof of an
+$O(\delta)$ lower rate, or a formula for $C_1$, is not given.
+\item[G5.] \emph{Scope of Theorem~4.} Only the $m=0$ sector is treated. Simplicity and positivity of
+the ground state are not shown. At $\eta=\etac$ we do not decide whether $0$ is an eigenvalue (the
+Remark in Sec.~\ref{Ssec:scope} states the expectation). Existence of the classical solution
+(Proposition~\ref{Sprop:classical}(ii)) is taken as standard, and for data in
+$\mathcal{X}_\eta\setminus(\Qf\times\Lw)$ the sense in which $U(t)x$ solves the wave equation is not
+discussed.
+\end{enumerate}
+
+\bibliography{references}
+
+\end{document}
