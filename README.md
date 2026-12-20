@@ -1,6 +1,7 @@
 # Exact geometric thresholds for mixed Gauss–Bonnet and Chern–Pontryagin couplings on Kerr and Kerr–Newman black holes
 
-**Author:** David S. Edgeley, Independent Researcher
+**Author:** David S. Edgeley, Independent Researcher<br>
+[ORCID](https://orcid.org/0009-0005-9120-0802) · [Google Scholar](https://scholar.google.com/citations?user=j99-vIsAAAAJ&hl=en) · [GitHub](https://github.com/drdedge)
 
 **Version 3** · [Previous version](https://doi.org/10.5281/zenodo.25128213)
 
